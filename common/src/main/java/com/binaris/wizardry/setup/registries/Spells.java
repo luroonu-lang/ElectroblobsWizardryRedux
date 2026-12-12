@@ -57,7 +57,7 @@ public final class Spells {
     public static final Spell ICE_SHARD;
     // ice_statue
     public static final Spell FROST_SIGIL;
-    //lightning_ray
+    public static final Spell LIGHTNING_RAY;
     public static final Spell SPARK_BOMB;
     public static final Spell HOMING_SPARK;
     public static final Spell LIGHTNING_SIGIL;
@@ -94,8 +94,8 @@ public final class Spells {
     public static final Spell ICE_CHARGE;
     public static final Spell FROST_AXE;
     public static final Spell INVOKE_WEATHER;
-    // chain lightning
-    // lightning bolt
+    public static final Spell CHAIN_LIGHTNING;
+    public static final Spell LIGHTNING_BOLT;
     public static final Spell SUMMON_LIGHTNING_WRAITH;
     public static final Spell STATIC_AURA;
     // lightning disc
@@ -170,7 +170,7 @@ public final class Spells {
     public static final Spell ARCANE_JAMMER;
     public static final Spell GROUP_HEAL;
     public static final Spell HAILSTORM;
-    // lightning web
+    public static final Spell LIGHTNING_WEB;
     // summon storm elemental
     public static final Spell EARTHQUAKE;
     public static final Spell FONT_OF_MANA;
@@ -841,6 +841,14 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         ARC = spell("arc", Arc::new);
+
+        LIGHTNING_RAY = spell("lightning_ray", LightningRay::new);
+
+        CHAIN_LIGHTNING = spell("chain_lightning", ChainLightning::new);
+
+        LIGHTNING_BOLT = spell("lightning_bolt", LightningBoltSpell::new);
+
+        LIGHTNING_WEB = spell("lightning_web", LightningWeb::new);
 
         SUMMON_LIGHTNING_WRAITH = spell("summon_lightning_wraith", () -> new MinionSpell<>((l) -> new LightningWraith(EBEntities.LIGHTNING_WRAITH.get(), l)))
                 .soundValues(1, 1.1f, 0.2f)
