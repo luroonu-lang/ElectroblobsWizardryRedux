@@ -58,7 +58,7 @@ public final class Spells {
     public static final Spell FROST_RAY;
     public static final Spell SUMMON_SNOW_GOLEM;
     public static final Spell ICE_SHARD;
-    // ice_statue
+    public static final Spell ICE_STATUE;
     public static final Spell FROST_SIGIL;
     public static final Spell LIGHTNING_RAY;
     public static final Spell SPARK_BOMB;
@@ -93,7 +93,7 @@ public final class Spells {
     public static final Spell FLAMING_AXE;
     public static final Spell BLIZZARD;
     public static final Spell SUMMON_ICE_WRAITH;
-    // ice_shroud
+    public static final Spell ICE_SHROUD;
     public static final Spell ICE_CHARGE;
     public static final Spell FROST_AXE;
     public static final Spell INVOKE_WEATHER;
@@ -177,15 +177,13 @@ public final class Spells {
     public static final Spell FONT_OF_MANA;
     public static final Spell MINE;
     public static final Spell CONJURE_BLOCK;
-    // muffle
+    public static final Spell MUFFLE;
     public static final Spell WARD;
     public static final Spell EVADE;
     public static final Spell ICE_BALL;
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
     public static final Spell GRAPPLE;
-    public static final Spell ICE_STATUE;
-    public static final Spell FOREST_OF_THORNS;
     public static final Spell CELESTIAL_SMITE;
     public static final Spell THUNDERSTORM;
     public static final Spell GLIDE;
@@ -208,7 +206,7 @@ public final class Spells {
     public static final Spell REMOVE_CURSE;
     // possession
     public static final Spell CURSE_OF_ENFEEBLEMENT;
-    // forest_of_thorns
+    public static final Spell FOREST_OF_THORNS;
     public static final Spell SPEED_TIME;
     // slow time
     // resurrection
@@ -492,6 +490,24 @@ public final class Spells {
                         .add(BuffSpell.getEffectDurationProperty(EBMobEffects.STATIC_AURA.get()), 600)
                         .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.STATIC_AURA.get()), 0)
                         .add(DefaultProperties.DAMAGE, 4F)
+                        .build()
+        ));
+
+        ICE_SHROUD = spell("ice_shroud", () -> new BuffSpell(0.3f, 0.5f, 1, EBMobEffects.ICE_SHROUD).soundValues(1, 1.6f, 0.4f).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.ICE, SpellTypes.DEFENCE, SpellAction.POINT_UP, 40, 0, 250)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.ICE_SHROUD.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.ICE_SHROUD.get()), 0)
+                        .add(DefaultProperties.EFFECT_DURATION, 100)
+                        .add(DefaultProperties.EFFECT_STRENGTH, 0)
+                        .build()
+        ));
+
+        MUFFLE = spell("muffle", () -> new BuffSpell(0.3f, 0.4f, 0.8f, EBMobEffects.MUFFLE).soundValues(0.7f, 1.2f, 0.4f).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.NOVICE, Elements.SORCERY, SpellTypes.BUFF, SpellAction.POINT_UP, 5, 0, 25)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.MUFFLE.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.MUFFLE.get()), 0)
                         .build()
         ));
 

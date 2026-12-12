@@ -11,6 +11,7 @@
     "CommandsMixin",
     "ConjureMixin",
     "EnchantmentHelperMixin",
+    "EntityMixin",
     "ExplosionMixin",
     "ItemEntityMixin",
     "ItemStackMixin",

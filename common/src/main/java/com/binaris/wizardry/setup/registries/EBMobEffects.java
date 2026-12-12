@@ -40,6 +40,8 @@ public final class EBMobEffects {
     public static final DeferredObject<MobEffect> SIXTH_SENSE = mobEffect("sixth_sense", SixthSenseMobEffect::new);
     public static final DeferredObject<MobEffect> FROZEN_SOLID = mobEffect("frozen_solid", FrozenSolidMobEffect::new);
     public static final DeferredObject<MobEffect> MIND_CONTROL = mobEffect("mind_control", MindControlMobEffect::new);
+    public static final DeferredObject<MobEffect> ICE_SHROUD = mobEffect("ice_shroud", IceShroudMobEffect::new);
+    public static final DeferredObject<MobEffect> MUFFLE = mobEffect("muffle", MuffleMobEffect::new);
 
     // ======= Registry =======
     public static void register(RegisterFunction<MobEffect> function) {
