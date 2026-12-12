@@ -1,5 +1,6 @@
 package com.binaris.wizardry.core.networking;
 
+import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.client.util.ClientUtils;
 import com.binaris.wizardry.api.client.util.GlyphClientHandler;
 import com.binaris.wizardry.api.content.effect.MagicMobEffectInstance;
@@ -21,13 +22,18 @@ import com.binaris.wizardry.core.config.option.ConfigOption;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.networking.s2c.*;
 import com.binaris.wizardry.core.platform.Services;
+import com.binaris.wizardry.setup.registries.EBSounds;
+import com.binaris.wizardry.setup.registries.client.EBParticles;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -117,6 +123,31 @@ public final class ClientMessageHandler {
                 continue;
             }
             spell.get().assignProperties(entry.getValue());
+        }
+    }
+
+    /// Arrival effects of the transportation spell. The sound is played here at the destination, rather than by the
+    /// server, so the teleported player hears it too.
+    public static void transportation(TransportationS2C m) {
+        Level level = Minecraft.getInstance().level;
+        if (level == null) return;
+        BlockPos pos = m.getDestination();
+
+        level.playLocalSound(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, EBSounds.SPELL_TRANSPORTATION_TRAVEL.get(),
+                SoundSource.PLAYERS, 1, 1, false);
+
+        for (int i = 0; i < 60; i++) {
+            float angle = level.random.nextFloat() * (float) Math.PI * 2;
+            double x = pos.getX() + 0.5 + Mth.cos(angle);
+            double y = pos.getY() + level.random.nextDouble() * 2;
+            double z = pos.getZ() + 0.5 + Mth.sin(angle);
+
+            switch (i % 3) {
+                case 0 -> ParticleBuilder.create(EBParticles.SPARKLE).pos(x, y, z).velocity(0, 0.02, 0).color(0.6f, 1, 0.6f)
+                        .time(80 + level.random.nextInt(10)).spawn(level);
+                case 1 -> level.addParticle(ParticleTypes.HAPPY_VILLAGER, x, y, z, 0, 0.02, 0);
+                default -> level.addParticle(ParticleTypes.ENCHANT, x, y, z, 0, 0.02, 0);
+            }
         }
     }
 

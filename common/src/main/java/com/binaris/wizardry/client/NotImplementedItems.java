@@ -10,7 +10,6 @@ public final class NotImplementedItems {
             EBItems.AMULET_AUTO_SHIELD.get(),
             EBItems.CHARM_BLACK_HOLE.get(),
             EBItems.CHARM_STOP_TIME.get(),
-            EBItems.CHARM_TRANSPORTATION.get(),
             EBItems.AMULET_ANCHORING.get(),
             EBItems.AMULET_RESURRECTION.get(),
             EBItems.RING_DEFENDER.get(),

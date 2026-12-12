@@ -4,6 +4,7 @@ import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.client.effect.ArcaneLockRender;
 import com.binaris.wizardry.client.effect.BookshelfHighlightRender;
 import com.binaris.wizardry.client.effect.ContainmentFieldRender;
+import com.binaris.wizardry.client.effect.TransportationMarkerRender;
 import com.binaris.wizardry.client.effect.WingsRender;
 import com.binaris.wizardry.core.config.ConfigManager;
 import com.binaris.wizardry.core.networking.c2s.RequestPlayerDataSyncC2S;
@@ -88,5 +89,6 @@ public final class WizardryFabricClient implements ClientModInitializer {
         ArcaneLockRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         WingsRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         BookshelfHighlightRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
+        TransportationMarkerRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
     }
 }

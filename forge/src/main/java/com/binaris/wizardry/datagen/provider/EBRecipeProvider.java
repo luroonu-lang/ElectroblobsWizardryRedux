@@ -205,6 +205,15 @@ public final class EBRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_flower_pot", has(Items.FLOWER_POT))
                 .save(consumer);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, EBBlocks.TRANSPORTATION_STONE.get(), 2)
+                .pattern(" x ")
+                .pattern("xyx")
+                .pattern(" x ")
+                .define('x', Ingredient.of(Items.STONE, Items.GRANITE, Items.DIORITE, Items.ANDESITE))
+                .define('y', EBTags.MAGIC_CRYSTAL_ITEM)
+                .unlockedBy("has_magic_crystal", has(EBTags.MAGIC_CRYSTAL_ITEM))
+                .save(consumer);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EBItems.POISON_BOMB.get(), 3)
                 .requires(Items.SPIDER_EYE, 2)
                 .requires(Items.GLASS_BOTTLE)

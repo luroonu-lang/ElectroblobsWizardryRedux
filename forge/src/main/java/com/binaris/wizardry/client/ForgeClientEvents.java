@@ -4,6 +4,7 @@ import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.client.effect.ArcaneLockRender;
 import com.binaris.wizardry.client.effect.BookshelfHighlightRender;
 import com.binaris.wizardry.client.effect.ContainmentFieldRender;
+import com.binaris.wizardry.client.effect.TransportationMarkerRender;
 import com.binaris.wizardry.client.effect.WingsRender;
 import com.binaris.wizardry.core.config.ConfigManager;
 import com.binaris.wizardry.core.networking.c2s.RequestPlayerDataSyncC2S;
@@ -28,6 +29,7 @@ public class ForgeClientEvents {
         ArcaneLockRender.render(event.getCamera(), event.getPoseStack(), event.getPartialTick());
         WingsRender.render(event.getCamera(), event.getPoseStack(), event.getPartialTick());
         BookshelfHighlightRender.render(event.getCamera(), event.getPoseStack(), event.getPartialTick());
+        TransportationMarkerRender.render(event.getCamera(), event.getPoseStack(), event.getPartialTick());
     }
 
     @SubscribeEvent

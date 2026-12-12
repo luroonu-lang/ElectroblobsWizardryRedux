@@ -57,6 +57,7 @@ public final class EBBlockTagProvider extends BlockTagsProvider {
                 .add(EBBlocks.IMBUEMENT_ALTAR.get());
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(EBBlocks.TRANSPORTATION_STONE.get())
                 .add(EBBlocks.IMBUEMENT_ALTAR.get())
                 .add(EBBlocks.ARCANE_WORKBENCH.get())
                 .add(EBBlocks.RECEPTACLE.get())
