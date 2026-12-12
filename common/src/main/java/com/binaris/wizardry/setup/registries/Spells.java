@@ -75,7 +75,7 @@ public final class Spells {
     public static final Spell WHIRLWIND;
     public static final Spell POISON_BOMB;
     //summon spirit wolf
-    // blink
+    public static final Spell BLINK;
     public static final Spell AGILITY;
     public static final Spell CONJURE_SWORD;
     public static final Spell CONJURE_PICKAXE;
@@ -107,7 +107,7 @@ public final class Spells {
     public static final Spell ENTRAPMENT;
     public static final Spell WITHER_SKULL;
     public static final Spell DARKNESS_ORB;
-    // shadow ward
+    public static final Spell SHADOW_WARD;
     public static final Spell DECAY;
     public static final Spell WATER_BREATHING;
     public static final Spell TORNADO;
@@ -187,7 +187,7 @@ public final class Spells {
     public static final Spell CELESTIAL_SMITE;
     public static final Spell THUNDERSTORM;
     public static final Spell GLIDE;
-    // divination
+    public static final Spell DIVINATION;
     // empowering presence
     public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
@@ -858,6 +858,12 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        BLINK = spell("blink", Blink::new);
+
+        SHADOW_WARD = spell("shadow_ward", ShadowWard::new);
+
+        DIVINATION = spell("divination", Divination::new);
 
         GLIDE = spell("glide", Glide::new);
 

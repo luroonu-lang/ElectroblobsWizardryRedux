@@ -38,6 +38,9 @@ public final class EBTags {
     /// Blocks that count as bookshelves for the lectern's spell index. Addon shelves can join by adding themselves to
     /// this tag and exposing a {@link net.minecraft.world.Container} block entity.
     public static final TagKey<Block> BOOKSHELF = createBlockTag("bookshelf");
+    /// Blocks the divination spell looks for. Includes the vanilla ores, magic crystal ores and, if present, the
+    /// common `c:ores` (Fabric) and `forge:ores` (Forge) tags so ores from other mods are found too.
+    public static final TagKey<Block> DIVINATION_ORES = createBlockTag("divination_ores");
 
     // Banner pattern tags: each stencil item references one of these; the loom shows every
     // banner pattern contained in the referenced tag.
