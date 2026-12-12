@@ -15,6 +15,7 @@
     "ExplosionMixin",
     "ItemEntityMixin",
     "ItemStackMixin",
+    "LevelMixin",
     "LivingEntityMixin",
     "MobMixin",
     "PersistentEntitySectionManagerMixin",

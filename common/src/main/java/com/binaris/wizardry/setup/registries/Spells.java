@@ -208,7 +208,7 @@ public final class Spells {
     public static final Spell CURSE_OF_ENFEEBLEMENT;
     public static final Spell FOREST_OF_THORNS;
     public static final Spell SPEED_TIME;
-    // slow time
+    public static final Spell SLOW_TIME;
     // resurrection
     public static final Spell FROST_BARRIER;
     public static final Spell BLINDING_FLASH;
@@ -878,6 +878,8 @@ public final class Spells {
         GRAPPLE = spell("grapple", Grapple::new);
 
         POSSESSION = spell("possession", Possession::new);
+
+        SLOW_TIME = spell("slow_time", SlowTime::new);
 
         TRANSPORTATION = spell("transportation", Transportation::new);
 
