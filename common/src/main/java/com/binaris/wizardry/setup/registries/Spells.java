@@ -157,13 +157,13 @@ public final class Spells {
     public static final Spell DARK_VISION;
     public static final Spell CLAIRVOYANCE;
     public static final Spell POCKET_WORKBENCH;
-    // imbue weapon
+    public static final Spell IMBUE_WEAPON;
     public static final Spell INVIGORATING_PRESENCE;
     public static final Spell OAK_FLESH;
     public static final Spell GREATER_FIREBALL;
     public static final Spell FLAMING_WEAPON;
     public static final Spell ICE_LANCE;
-    // freezing weapon
+    public static final Spell FREEZING_WEAPON;
     public static final Spell ICE_SPIKES;
     public static final Spell LIGHTNING_PULSE;
     public static final Spell CURSE_OF_SOULBINDING;
@@ -878,6 +878,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        IMBUE_WEAPON = spell("imbue_weapon", ImbueWeapon::new);
+
+        FREEZING_WEAPON = spell("freezing_weapon", FreezingWeapon::new);
 
         LIGHTNING_DISC = spell("lightning_disc", () -> new ProjectileSpell<>(LightningDiscEntity::new)
                 .soundValues(1, 0.95f, 0.3f).assignProperties(

@@ -16,6 +16,7 @@ import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
 import com.binaris.wizardry.content.spell.fire.Disintegration;
+import com.binaris.wizardry.content.spell.ice.FreezingWeapon;
 import com.binaris.wizardry.content.spell.lightning.Charge;
 import com.binaris.wizardry.content.spell.lightning.Paralysis;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
@@ -23,6 +24,7 @@ import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
 import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
+import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
 import com.binaris.wizardry.core.DataEvents;
@@ -77,6 +79,7 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, Paralysis::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, CurseOfSoulbinding::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, BubbleConstruct::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, FreezingWeapon::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onHurtEntity);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onPlayerHurt);
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callHurtEntityEvent);
@@ -122,6 +125,7 @@ public final class EBEventHelper {
 
     private static void onEntityJoinLevel(WizardryEventBus bus) {
         bus.register(EBEntityJoinLevelEvent.class, DataEvents::onMinionJoinLevel);
+        bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onArrowJoinLevel);
     }
 
     private static void onItemTossEvent(WizardryEventBus bus) {
