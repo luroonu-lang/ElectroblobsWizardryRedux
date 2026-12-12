@@ -9,7 +9,9 @@ import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.entity.construct.*;
 import com.binaris.wizardry.content.entity.living.IceWraith;
 import com.binaris.wizardry.content.entity.living.LightningWraith;
+import com.binaris.wizardry.content.entity.living.Phoenix;
 import com.binaris.wizardry.content.entity.living.ShadowWraith;
+import com.binaris.wizardry.content.entity.living.SpectralGolem;
 import com.binaris.wizardry.content.entity.living.StormElemental;
 import com.binaris.wizardry.content.entity.projectile.*;
 import com.binaris.wizardry.content.spell.necromancy.BlockWithSurprise;
@@ -128,7 +130,7 @@ public final class Spells {
     public static final Spell TRANSIENCE;
     public static final Spell METEOR;
     public static final Spell FIRE_BREATH;
-    // summon phoenix
+    public static final Spell SUMMON_PHOENIX;
     public static final Spell ICE_AGE;
     public static final Spell WALL_OF_FROST;
     public static final Spell SUMMON_ICE_GIANT;
@@ -141,7 +143,7 @@ public final class Spells {
     public static final Spell SILVERFISH_SWARM;
     // black hole
     public static final Spell SHOCKWAVE;
-    // summon iron golem
+    public static final Spell SUMMON_IRON_GOLEM;
     public static final Spell ARROW_RAIN;
     public static final Spell DIAMONDFLESH;
     public static final Spell FONT_OF_VITALITY;
@@ -876,6 +878,26 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        SUMMON_PHOENIX = spell("summon_phoenix", () -> new MinionSpell<>((l) -> new Phoenix(EBEntities.PHOENIX.get(), l))
+                .flying(true).soundValues(1, 1.1f, 0.1f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.FIRE, SpellTypes.MINION, SpellAction.SUMMON, 150, 20, 400)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                ));
+
+        SUMMON_IRON_GOLEM = spell("summon_iron_golem", () -> new MinionSpell<>((l) -> new SpectralGolem(EBEntities.SPECTRAL_GOLEM.get(), l))
+                .soundValues(1, 1.1f, 0.1f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.SORCERY, SpellTypes.MINION, SpellAction.SUMMON, 175, 20, 400)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                ));
 
         SUMMON_SPIRIT_WOLF = spell("summon_spirit_wolf", SummonSpiritWolf::new);
 

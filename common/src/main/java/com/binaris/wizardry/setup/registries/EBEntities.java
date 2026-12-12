@@ -12,6 +12,7 @@ import com.binaris.wizardry.core.mixin.invoker.SpawnPlacementsInvoker;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.Monster;
@@ -76,6 +77,8 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<EvilWizard>> EVIL_WIZARD = entity(EvilWizard::new, "evil_wizard", MobCategory.MONSTER, 0.6f, 1.8f, MagicType.LIVING);
     public static final DeferredObject<EntityType<SpiritWolf>> SPIRIT_WOLF = entity(SpiritWolf::new, "spirit_wolf", MobCategory.CREATURE, 0.6f, 0.85f, MagicType.LIVING);
     public static final DeferredObject<EntityType<SpiritHorse>> SPIRIT_HORSE = entity(SpiritHorse::new, "spirit_horse", MobCategory.CREATURE, 1.3965f, 1.6f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<SpectralGolem>> SPECTRAL_GOLEM = entity(SpectralGolem::new, "spectral_golem", MobCategory.MISC, 1.4f, 2.7f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<Phoenix>> PHOENIX = entityFireImmune(Phoenix::new, "phoenix", MobCategory.MISC, 0.6f, 2.0f, MagicType.LIVING);
 
     private EBEntities() {
     }
@@ -99,6 +102,8 @@ public final class EBEntities {
         consumer.accept(ICE_GIANT.get(), IceGiant.createAttributes().build());
         consumer.accept(SPIRIT_WOLF.get(), Wolf.createAttributes().build());
         consumer.accept(SPIRIT_HORSE.get(), SpiritHorse.createAttributes().build());
+        consumer.accept(SPECTRAL_GOLEM.get(), IronGolem.createAttributes().build());
+        consumer.accept(PHOENIX.get(), Phoenix.createAttributes().build());
     }
 
     public static void registerSpawns() {

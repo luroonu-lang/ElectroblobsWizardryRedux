@@ -178,7 +178,7 @@ public class MinionSpell<T extends Mob> extends Spell {
 
             if (flying) {
                 if (pos != null) {
-                    pos = pos.atY(2);
+                    pos = pos.above(2); // Make sure the flying entity spawns above the ground
                 } else {
                     pos = BlockPos.containing(ctx.caster().position().relative(Direction.NORTH, ctx.world().random.nextInt(range * 2) - range)
                             .relative(Direction.EAST, ctx.world().random.nextInt(range * 2) - range));
