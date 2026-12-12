@@ -81,7 +81,7 @@ public final class Spells {
     public static final Spell CONJURE_PICKAXE;
     public static final Spell CONJURE_BOW;
     public static final Spell FORCE_ARROW;
-    // shield
+    public static final Spell SHIELD;
     public static final Spell REPLENISH_HUNGER;
     public static final Spell CURE_EFFECTS;
     public static final Spell HEAL_ALLY;
@@ -876,6 +876,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        SHIELD = spell("shield", Shield::new);
 
         POSSESSION = spell("possession", Possession::new);
 
