@@ -15,6 +15,7 @@
     "ItemEntityMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
+    "MobMixin",
     "PersistentEntitySectionManagerMixin",
     "PlayerMixin",
     "ReloadCommandMixin",

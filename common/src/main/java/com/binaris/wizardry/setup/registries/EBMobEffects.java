@@ -32,6 +32,10 @@ public final class EBMobEffects {
     public static final DeferredObject<MobEffect> CURSE_OF_SOULBINDING = mobEffect("curse_of_soulbinding", () -> new CurseMobEffect(MobEffectCategory.HARMFUL, 0x0f000f));
     public static final DeferredObject<MobEffect> FROST_STEP = mobEffect("frost_step", FrostStepEffect::new);
     public static final DeferredObject<MobEffect> DISINTEGRATION = mobEffect("disintegration", DisintegrationMobEffect::new);
+    public static final DeferredObject<MobEffect> EMPOWERMENT = mobEffect("empowerment", EmpowermentMobEffect::new);
+    public static final DeferredObject<MobEffect> MARK_OF_SACRIFICE = mobEffect("mark_of_sacrifice", MarkOfSacrificeMobEffect::new);
+    public static final DeferredObject<MobEffect> MIND_TRICK = mobEffect("mind_trick", MindTrickMobEffect::new);
+    public static final DeferredObject<MobEffect> FEAR = mobEffect("fear", FearMobEffect::new);
 
     // ======= Registry =======
     public static void register(RegisterFunction<MobEffect> function) {

@@ -146,10 +146,10 @@ public final class Spells {
     public static final Spell DIAMONDFLESH;
     public static final Spell FONT_OF_VITALITY;
     public static final Spell SMOKE_BOMB;
-    // mind trick
+    public static final Spell MIND_TRICK;
     public static final Spell LEAP;
     public static final Spell POCKET_FURNACE;
-    // intimidate
+    public static final Spell INTIMIDATE;
     public static final Spell BANISH;
     // sixth sense
     public static final Spell DARK_VISION;
@@ -188,7 +188,7 @@ public final class Spells {
     public static final Spell THUNDERSTORM;
     public static final Spell GLIDE;
     public static final Spell DIVINATION;
-    // empowering presence
+    public static final Spell EMPOWERING_PRESENCE;
     public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
     public static final Spell FROST_STEP;
@@ -213,7 +213,7 @@ public final class Spells {
     // frost barrier
     public static final Spell BLINDING_FLASH;
     public static final Spell ENRAGE;
-    // mark sacrifice
+    public static final Spell MARK_SACRIFICE;
     public static final Spell PERMAFROST;
     // storm cloud
     // withering totem
@@ -858,6 +858,14 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        EMPOWERING_PRESENCE = spell("empowering_presence", EmpoweringPresence::new);
+
+        MARK_SACRIFICE = spell("mark_sacrifice", MarkSacrifice::new);
+
+        INTIMIDATE = spell("intimidate", Intimidate::new);
+
+        MIND_TRICK = spell("mind_trick", MindTrick::new);
 
         PARALYSIS = spell("paralysis", Paralysis::new);
 
