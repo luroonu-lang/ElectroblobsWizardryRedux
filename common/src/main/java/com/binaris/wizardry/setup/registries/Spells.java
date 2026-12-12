@@ -74,7 +74,7 @@ public final class Spells {
     public static final Spell BUBBLE;
     public static final Spell WHIRLWIND;
     public static final Spell POISON_BOMB;
-    //summon spirit wolf
+    public static final Spell SUMMON_SPIRIT_WOLF;
     public static final Spell BLINK;
     public static final Spell AGILITY;
     public static final Spell CONJURE_SWORD;
@@ -111,7 +111,7 @@ public final class Spells {
     public static final Spell DECAY;
     public static final Spell WATER_BREATHING;
     public static final Spell TORNADO;
-    // summon spirit horse
+    public static final Spell SUMMON_SPIRIT_HORSE;
     public static final Spell SPIDER_SWARM;
     public static final Spell SLIME;
     public static final Spell INVISIBILITY;
@@ -876,6 +876,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        SUMMON_SPIRIT_WOLF = spell("summon_spirit_wolf", SummonSpiritWolf::new);
+
+        SUMMON_SPIRIT_HORSE = spell("summon_spirit_horse", SummonSpiritHorse::new);
 
         SHIELD = spell("shield", Shield::new);
 

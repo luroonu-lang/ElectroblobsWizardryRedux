@@ -116,6 +116,8 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.BOULDER, BoulderRenderer::new);
         registerEntityRender(EBEntities.ICE_BARRIER, IceBarrierRenderer::new);
         registerEntityRender(EBEntities.SHIELD, BlankRenderer::new);
+        registerEntityRender(EBEntities.SPIRIT_WOLF, SpiritWolfRenderer::new);
+        registerEntityRender(EBEntities.SPIRIT_HORSE, SpiritHorseRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }

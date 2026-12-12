@@ -12,6 +12,7 @@ import com.binaris.wizardry.core.mixin.invoker.SpawnPlacementsInvoker;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -73,6 +74,8 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<Remnant>> REMNANT = entity(Remnant::new, "remnant", MobCategory.CREATURE, 0.8f, 0.8f, MagicType.LIVING);
     public static final DeferredObject<EntityType<Wizard>> WIZARD = entity(Wizard::new, "wizard", MobCategory.CREATURE, 0.6f, 1.8f, MagicType.LIVING);
     public static final DeferredObject<EntityType<EvilWizard>> EVIL_WIZARD = entity(EvilWizard::new, "evil_wizard", MobCategory.MONSTER, 0.6f, 1.8f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<SpiritWolf>> SPIRIT_WOLF = entity(SpiritWolf::new, "spirit_wolf", MobCategory.CREATURE, 0.6f, 0.85f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<SpiritHorse>> SPIRIT_HORSE = entity(SpiritHorse::new, "spirit_horse", MobCategory.CREATURE, 1.3965f, 1.6f, MagicType.LIVING);
 
     private EBEntities() {
     }
@@ -94,6 +97,8 @@ public final class EBEntities {
         consumer.accept(STORM_ELEMENTAL.get(), Blaze.createAttributes().build());
         consumer.accept(SHADOW_WRAITH.get(), Blaze.createAttributes().build());
         consumer.accept(ICE_GIANT.get(), IceGiant.createAttributes().build());
+        consumer.accept(SPIRIT_WOLF.get(), Wolf.createAttributes().build());
+        consumer.accept(SPIRIT_HORSE.get(), SpiritHorse.createAttributes().build());
     }
 
     public static void registerSpawns() {
