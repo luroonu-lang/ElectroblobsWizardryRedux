@@ -175,7 +175,7 @@ public final class Spells {
     public static final Spell SUMMON_STORM_ELEMENTAL;
     public static final Spell EARTHQUAKE;
     public static final Spell FONT_OF_MANA;
-    // mine
+    public static final Spell MINE;
     public static final Spell CONJURE_BLOCK;
     // muffle
     public static final Spell WARD;
@@ -192,7 +192,7 @@ public final class Spells {
     public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
     public static final Spell FROST_STEP;
-    // paralysis
+    public static final Spell PARALYSIS;
     public static final Spell SHULKER_BULLET;
     public static final Spell CURSE_OF_UNDEATH;
     public static final Spell DRAGON_FIREBALL;
@@ -858,6 +858,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        PARALYSIS = spell("paralysis", Paralysis::new);
+
+        MINE = spell("mine", Mine::new);
 
         BLINK = spell("blink", Blink::new);
 

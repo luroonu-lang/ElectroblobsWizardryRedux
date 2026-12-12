@@ -298,7 +298,7 @@ public final class EBItems {
     public static final DeferredObject<Item> CHARM_MINION_VARIANTS = charmArtifact("charm_minion_variants", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_MOUNT_TELEPORTING = charmArtifact("charm_mount_teleporting", Rarity.RARE, null);
     public static final DeferredObject<Item> CHARM_MOVE_SPEED = charmArtifact("charm_move_speed", Rarity.RARE, null);
-    public static final DeferredObject<Item> CHARM_SILK_TOUCH = charmArtifact("charm_silk_touch", Rarity.EPIC, null); // TODO
+    public static final DeferredObject<Item> CHARM_SILK_TOUCH = charmArtifact("charm_silk_touch", Rarity.EPIC, null);
     public static final DeferredObject<Item> CHARM_SIXTH_SENSE = charmArtifact("charm_sixth_sense", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_SPELL_DISCOVERY = charmArtifact("charm_spell_discovery", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_STOP_TIME = charmArtifact("charm_stop_time", Rarity.EPIC, null);
