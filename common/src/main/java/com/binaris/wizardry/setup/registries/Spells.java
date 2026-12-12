@@ -184,6 +184,7 @@ public final class Spells {
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
     public static final Spell GRAPPLE;
+    public static final Spell FOREST_OF_THORNS;
     public static final Spell CELESTIAL_SMITE;
     public static final Spell THUNDERSTORM;
     public static final Spell GLIDE;
@@ -858,6 +859,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        FOREST_OF_THORNS = spell("forest_of_thorns", ForestOfThorns::new);
 
         SNARE = spell("snare", Snare::new);
 
