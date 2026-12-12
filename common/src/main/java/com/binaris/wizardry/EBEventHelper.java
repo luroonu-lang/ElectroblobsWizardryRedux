@@ -10,6 +10,7 @@ import com.binaris.wizardry.content.WizardryAttributeModifier;
 import com.binaris.wizardry.content.data.SpellGlyphData;
 import com.binaris.wizardry.content.effect.ContainmentEffect;
 import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
+import com.binaris.wizardry.content.effect.TransienceMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
@@ -156,14 +157,17 @@ public final class EBEventHelper {
 
     private static void onPlayerInteractEntity(WizardryEventBus bus) {
         bus.register(EBPlayerInteractEntityEvent.class, DataEvents::onPlayerInteractMinion);
+        bus.register(EBPlayerInteractEntityEvent.class, TransienceMobEffect::onPlayerInteractEntity);
     }
 
     private static void onPlayerUseBlock(WizardryEventBus bus) {
         bus.register(EBPlayerUseBlockEvent.class, ArcaneLockSpell::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
     }
 
     private static void onPlayerBreakBlock(WizardryEventBus bus) {
         bus.register(EBPlayerBreakBlockEvent.class, ArcaneLockSpell::onPlayerBreakBlock);
+        bus.register(EBPlayerBreakBlockEvent.class, TransienceMobEffect::onPlayerBreakBlock);
     }
 
     private static void onItemPickup(WizardryEventBus bus) {

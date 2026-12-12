@@ -36,6 +36,8 @@ public final class EBMobEffects {
     public static final DeferredObject<MobEffect> MARK_OF_SACRIFICE = mobEffect("mark_of_sacrifice", MarkOfSacrificeMobEffect::new);
     public static final DeferredObject<MobEffect> MIND_TRICK = mobEffect("mind_trick", MindTrickMobEffect::new);
     public static final DeferredObject<MobEffect> FEAR = mobEffect("fear", FearMobEffect::new);
+    public static final DeferredObject<MobEffect> TRANSIENCE = mobEffect("transience", TransienceMobEffect::new);
+    public static final DeferredObject<MobEffect> SIXTH_SENSE = mobEffect("sixth_sense", SixthSenseMobEffect::new);
 
     // ======= Registry =======
     public static void register(RegisterFunction<MobEffect> function) {

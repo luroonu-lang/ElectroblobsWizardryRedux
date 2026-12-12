@@ -44,6 +44,7 @@
     "client.EffectRenderingInventoryScreenMixin",
     "client.GuiMixin",
     "client.ItemInHandRendererMixin",
+    "client.LevelRendererMixin",
     "client.LocalPlayerMixin",
     "client.MouseHandlerMixin",
     "client.LivingEntityRendererMixin"

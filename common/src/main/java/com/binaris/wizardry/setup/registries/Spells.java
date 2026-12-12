@@ -125,7 +125,7 @@ public final class Spells {
     public static final Spell HEALING_AURA;
     // force field
     public static final Spell IRONFLESH;
-    // transience
+    public static final Spell TRANSIENCE;
     public static final Spell METEOR;
     public static final Spell FIRE_BREATH;
     // summon phoenix
@@ -151,7 +151,7 @@ public final class Spells {
     public static final Spell POCKET_FURNACE;
     public static final Spell INTIMIDATE;
     public static final Spell BANISH;
-    // sixth sense
+    public static final Spell SIXTH_SENSE;
     public static final Spell DARK_VISION;
     // clairvoyance
     public static final Spell POCKET_WORKBENCH;
@@ -858,6 +858,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        SIXTH_SENSE = spell("sixth_sense", SixthSense::new);
+
+        TRANSIENCE = spell("transience", Transience::new);
 
         EMPOWERING_PRESENCE = spell("empowering_presence", EmpoweringPresence::new);
 
