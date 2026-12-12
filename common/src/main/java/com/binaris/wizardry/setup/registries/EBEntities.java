@@ -81,6 +81,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<SpiritHorse>> SPIRIT_HORSE = entity(SpiritHorse::new, "spirit_horse", MobCategory.CREATURE, 1.3965f, 1.6f, MagicType.LIVING);
     public static final DeferredObject<EntityType<SpectralGolem>> SPECTRAL_GOLEM = entity(SpectralGolem::new, "spectral_golem", MobCategory.MISC, 1.4f, 2.7f, MagicType.LIVING);
     public static final DeferredObject<EntityType<Phoenix>> PHOENIX = entityFireImmune(Phoenix::new, "phoenix", MobCategory.MISC, 0.6f, 2.0f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<Decoy>> DECOY = entity(Decoy::new, "decoy", MobCategory.MISC, 0.6f, 1.8f, MagicType.LIVING);
 
     private EBEntities() {
     }
@@ -106,6 +107,7 @@ public final class EBEntities {
         consumer.accept(SPIRIT_HORSE.get(), SpiritHorse.createAttributes().build());
         consumer.accept(SPECTRAL_GOLEM.get(), IronGolem.createAttributes().build());
         consumer.accept(PHOENIX.get(), Phoenix.createAttributes().build());
+        consumer.accept(DECOY.get(), Decoy.createAttributes().build());
     }
 
     public static void registerSpawns() {

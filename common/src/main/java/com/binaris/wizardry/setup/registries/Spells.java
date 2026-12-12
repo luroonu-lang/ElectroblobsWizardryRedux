@@ -168,7 +168,7 @@ public final class Spells {
     public static final Spell LIGHTNING_PULSE;
     public static final Spell CURSE_OF_SOULBINDING;
     public static final Spell COBWEBS;
-    // decoy
+    public static final Spell DECOY;
     public static final Spell CONJURE_ARMOR;
     public static final Spell ARCANE_JAMMER;
     public static final Spell GROUP_HEAL;
@@ -878,6 +878,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        DECOY = spell("decoy", Decoy::new);
 
         IMBUE_WEAPON = spell("imbue_weapon", ImbueWeapon::new);
 

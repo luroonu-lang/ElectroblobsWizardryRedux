@@ -124,6 +124,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.SPIRIT_HORSE, SpiritHorseRenderer::new);
         registerEntityRender(EBEntities.SPECTRAL_GOLEM, SpectralGolemRenderer::new);
         registerEntityRender(EBEntities.PHOENIX, PhoenixRenderer::new);
+        registerEntityRender(EBEntities.DECOY, DecoyRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }
