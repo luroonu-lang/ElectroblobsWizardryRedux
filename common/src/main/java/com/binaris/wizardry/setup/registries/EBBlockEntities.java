@@ -44,6 +44,10 @@ public final class EBBlockEntities {
             "thorns", () -> BlockEntityType.Builder.of(ThornsBlockEntity::new, EBBlocks.THORNS.get()).build(null)
     );
 
+    public static final DeferredObject<BlockEntityType<MagicLightBlockEntity>> MAGIC_LIGHT = blockEntity(
+            "magic_light", () -> BlockEntityType.Builder.of(MagicLightBlockEntity::new, EBBlocks.MAGIC_LIGHT.get()).build(null)
+    );
+
     public static final DeferredObject<BlockEntityType<ArcaneWorkbenchBlockEntity>> ARCANE_WORKBENCH = blockEntity(
             "arcane_workbench", () -> BlockEntityType.Builder.of(ArcaneWorkbenchBlockEntity::new, EBBlocks.ARCANE_WORKBENCH.get()).build(null)
     );

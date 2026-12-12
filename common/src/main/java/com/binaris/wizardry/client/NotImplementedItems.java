@@ -9,7 +9,6 @@ public final class NotImplementedItems {
     static List<Item> ITEMS = List.of(
             EBItems.AMULET_AUTO_SHIELD.get(),
             EBItems.CHARM_BLACK_HOLE.get(),
-            EBItems.CHARM_LIGHT.get(),
             EBItems.CHARM_STOP_TIME.get(),
             EBItems.CHARM_TRANSPORTATION.get(),
             EBItems.AMULET_ANCHORING.get(),

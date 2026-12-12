@@ -46,7 +46,7 @@ public final class Spells {
     public static final Spell SUMMON_ZOMBIE;
     public static final Spell SNARE;
     public static final Spell DART;
-    // light
+    public static final Spell LIGHT;
     public static final Spell TELEKINESIS;
     public static final Spell HEAL;
 
@@ -859,6 +859,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        LIGHT = spell("light", Light::new);
 
         FOREST_OF_THORNS = spell("forest_of_thorns", ForestOfThorns::new);
 
