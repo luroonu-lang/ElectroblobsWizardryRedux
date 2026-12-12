@@ -67,6 +67,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<BubbleConstruct>> BUBBLE = entity("bubble", EntityType.Builder.<BubbleConstruct>of(BubbleConstruct::new, MobCategory.MISC).sized(0.6f, 1.8f).updateInterval(3).clientTrackingRange(160));
     public static final DeferredObject<EntityType<HailstormConstruct>> HAILSTORM = entity(HailstormConstruct::new, "hailstorm", MobCategory.MISC, 5, 5, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<DecayConstruct>> DECAY = entity(DecayConstruct::new, "decay", MobCategory.MISC, 2f, 0.2f, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<BlackHoleConstruct>> BLACK_HOLE = entity(BlackHoleConstruct::new, "black_hole", MobCategory.MISC, 6.0f, 3.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ShieldEntity>> SHIELD = entity(ShieldEntity::new, "shield", MobCategory.MISC, 1.2f, 1.4f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<IceGiant>> ICE_GIANT = entity(IceGiant::new, "ice_giant", MobCategory.CREATURE, 1.4f, 2.9f, MagicType.LIVING);
     public static final DeferredObject<EntityType<LightningWraith>> LIGHTNING_WRAITH = entity(LightningWraith::new, "lightning_wraith", MobCategory.MONSTER, 0.6F, 1.8F, MagicType.LIVING);

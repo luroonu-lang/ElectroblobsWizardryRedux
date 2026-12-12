@@ -141,7 +141,7 @@ public final class Spells {
     public static final Spell FOREST_CURSE;
     public static final Spell FLIGHT;
     public static final Spell SILVERFISH_SWARM;
-    // black hole
+    public static final Spell BLACK_HOLE;
     public static final Spell SHOCKWAVE;
     public static final Spell SUMMON_IRON_GOLEM;
     public static final Spell ARROW_RAIN;
@@ -878,6 +878,16 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        BLACK_HOLE = spell("black_hole", () -> new ConstructRangedSpell<>(BlackHoleConstruct::new, false)
+                .soundValues(2, 0.7f, 0).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.SORCERY, SpellTypes.CONSTRUCT, SpellAction.POINT, 150, 25, 400)
+                                .add(DefaultProperties.DURATION, 400)
+                                .add(DefaultProperties.RANGE, 10F)
+                                .add(DefaultProperties.EFFECT_RADIUS, 3)
+                                .build()
+                ));
 
         DECOY = spell("decoy", Decoy::new);
 
