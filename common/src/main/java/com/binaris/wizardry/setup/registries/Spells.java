@@ -44,7 +44,7 @@ public final class Spells {
     public static final Spell ARC;
     public static final Spell THUNDERBOLT;
     public static final Spell SUMMON_ZOMBIE;
-    // snare
+    public static final Spell SNARE;
     public static final Spell DART;
     // light
     public static final Spell TELEKINESIS;
@@ -858,6 +858,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        SNARE = spell("snare", Snare::new);
 
         CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
 
