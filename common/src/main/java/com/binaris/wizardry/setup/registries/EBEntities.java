@@ -46,6 +46,8 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<ThunderboltEntity>> THUNDERBOLT = entity(ThunderboltEntity::new, "thunderbolt", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<IceChargeEntity>> ICE_CHARGE = entity(IceChargeEntity::new, "ice_charge", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<DarknessOrbEntity>> DARKNESS_ORB = entity(DarknessOrbEntity::new, "darkness_orb", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
+    public static final DeferredObject<EntityType<LightningDiscEntity>> LIGHTNING_DISC = entity(LightningDiscEntity::new, "lightning_disc", MobCategory.MISC, 2.0f, 0.5f, MagicType.PROJECTILE);
+    public static final DeferredObject<EntityType<LargeMagicFireballEntity>> LARGE_MAGIC_FIREBALL = entity(LargeMagicFireballEntity::new, "large_magic_fireball", MobCategory.MISC, 1.0f, 1.0f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<MeteorEntity>> METEOR = entity(MeteorEntity::new, "meteor", MobCategory.MISC, 0.98f, 0.98f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ArrowRainConstruct>> ARROW_RAIN = entity(ArrowRainConstruct::new, "arrow_rain", MobCategory.MISC, 3, 3, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ForceOrbEntity>> FORCE_ORB = entity(ForceOrbEntity::new, "force_orb", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);

@@ -103,7 +103,7 @@ public final class Spells {
     public static final Spell LIGHTNING_BOLT;
     public static final Spell SUMMON_LIGHTNING_WRAITH;
     public static final Spell STATIC_AURA;
-    // lightning disc
+    public static final Spell LIGHTNING_DISC;
     public static final Spell MIND_CONTROL;
     public static final Spell SUMMON_WITHER_SKELETON;
     public static final Spell ENTRAPMENT;
@@ -160,7 +160,7 @@ public final class Spells {
     // imbue weapon
     public static final Spell INVIGORATING_PRESENCE;
     public static final Spell OAK_FLESH;
-    // greater fireball
+    public static final Spell GREATER_FIREBALL;
     public static final Spell FLAMING_WEAPON;
     public static final Spell ICE_LANCE;
     // freezing weapon
@@ -878,6 +878,18 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        LIGHTNING_DISC = spell("lightning_disc", () -> new ProjectileSpell<>(LightningDiscEntity::new)
+                .soundValues(1, 0.95f, 0.3f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.ADVANCED, Elements.LIGHTNING, SpellTypes.PROJECTILE, SpellAction.POINT, 25, 5, 60)
+                                .add(DefaultProperties.RANGE, 30f)
+                                .add(DefaultProperties.DAMAGE, 12f)
+                                .add(DefaultProperties.SEEKING_STRENGTH, 5)
+                                .build()
+                ));
+
+        GREATER_FIREBALL = spell("greater_fireball", GreaterFireball::new);
 
         SUMMON_PHOENIX = spell("summon_phoenix", () -> new MinionSpell<>((l) -> new Phoenix(EBEntities.PHOENIX.get(), l))
                 .flying(true).soundValues(1, 1.1f, 0.1f).assignProperties(
