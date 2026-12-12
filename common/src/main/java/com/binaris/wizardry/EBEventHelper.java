@@ -12,6 +12,7 @@ import com.binaris.wizardry.content.effect.ContainmentEffect;
 import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
 import com.binaris.wizardry.content.effect.TransienceMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
+import com.binaris.wizardry.content.entity.construct.ForcefieldConstruct;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
@@ -80,6 +81,7 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, CurseOfSoulbinding::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, BubbleConstruct::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, FreezingWeapon::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, ForcefieldConstruct::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onHurtEntity);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onPlayerHurt);
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callHurtEntityEvent);
@@ -167,6 +169,7 @@ public final class EBEventHelper {
         bus.register(EBPlayerInteractEntityEvent.class, DataEvents::onPlayerInteractMinion);
         bus.register(EBPlayerInteractEntityEvent.class, TransienceMobEffect::onPlayerInteractEntity);
         bus.register(EBPlayerInteractEntityEvent.class, Possession::onPlayerInteractEntity);
+        bus.register(EBPlayerInteractEntityEvent.class, ForcefieldConstruct::onPlayerInteractEntity);
     }
 
     private static void onPlayerUseBlock(WizardryEventBus bus) {
@@ -174,6 +177,7 @@ public final class EBEventHelper {
         bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, Possession::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, Clairvoyance::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, ForcefieldConstruct::onPlayerUseBlock);
     }
 
     private static void onPlayerBreakBlock(WizardryEventBus bus) {

@@ -125,7 +125,7 @@ public final class Spells {
     public static final Spell VANISHING_BOX;
     public static final Spell GREATER_HEAL;
     public static final Spell HEALING_AURA;
-    // force field
+    public static final Spell FORCEFIELD;
     public static final Spell IRONFLESH;
     public static final Spell TRANSIENCE;
     public static final Spell METEOR;
@@ -878,6 +878,14 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.THRUST, 45, 15, 200)
+                        .add(DefaultProperties.DURATION, 600)
+                        .add(DefaultProperties.EFFECT_RADIUS, 3)
+                        .build()
+        ));
 
         BLACK_HOLE = spell("black_hole", () -> new ConstructRangedSpell<>(BlackHoleConstruct::new, false)
                 .soundValues(2, 0.7f, 0).assignProperties(
