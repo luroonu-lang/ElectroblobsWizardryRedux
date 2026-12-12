@@ -27,6 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 /// Calls down a lightning bolt on the block the caster is pointing at, as long as that block can see the sky.
 ///
@@ -62,35 +63,38 @@ public class LightningBoltSpell extends RaySpell {
         if (!world.canSeeSky(pos.above())) return false;
         if (world.isClientSide) return true;
 
-        LightningBolt lightning = new LightningBolt(EntityType.LIGHTNING_BOLT, world);
-        lightning.moveTo(Vec3.atBottomCenterOf(pos.above()));
-        lightning.setVisualOnly(true);
-        world.addFreshEntity(lightning);
-
-        strike(ctx, lightning);
-        placeFire(ctx, pos.above());
+        float damage = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE));
+        strike(world, Vec3.atBottomCenterOf(pos.above()), ctx.caster(), damage);
         return true;
     }
 
-    private void strike(CastContext ctx, LightningBolt lightning) {
-        float damage = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE));
-        AABB area = new AABB(lightning.getX() - STRIKE_RADIUS, lightning.getY() - STRIKE_RADIUS, lightning.getZ() - STRIKE_RADIUS,
-                lightning.getX() + STRIKE_RADIUS, lightning.getY() + STRIKE_HEIGHT + STRIKE_RADIUS, lightning.getZ() + STRIKE_RADIUS);
+    /// Server only: calls down a lightning bolt at `pos`. Spawns a visual-only vanilla bolt, deals `damage` as magic
+    /// shock damage (attributed to `caster` if there is one) to living entities in vanilla's strike area, sets them on
+    /// fire and may start a fire on the ground. Also used by [Thunderstorm].
+    public static void strike(Level world, Vec3 pos, @Nullable LivingEntity caster, float damage) {
+        LightningBolt lightning = new LightningBolt(EntityType.LIGHTNING_BOLT, world);
+        lightning.moveTo(pos);
+        lightning.setVisualOnly(true);
+        world.addFreshEntity(lightning);
 
-        for (LivingEntity target : ctx.world().getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
-            DamageSource source = ctx.caster() != null
-                    ? MagicDamageSource.causeIndirectMagicDamage(lightning, ctx.caster(), EBDamageSources.SHOCK)
+        AABB area = new AABB(pos.x - STRIKE_RADIUS, pos.y - STRIKE_RADIUS, pos.z - STRIKE_RADIUS,
+                pos.x + STRIKE_RADIUS, pos.y + STRIKE_HEIGHT + STRIKE_RADIUS, pos.z + STRIKE_RADIUS);
+
+        for (LivingEntity target : world.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isAlive)) {
+            DamageSource source = caster != null
+                    ? MagicDamageSource.causeIndirectMagicDamage(lightning, caster, EBDamageSources.SHOCK)
                     : target.damageSources().lightningBolt();
             EntityUtil.attackEntityWithoutKnockback(target, source, damage);
             if (!target.fireImmune()) target.setSecondsOnFire(8);
         }
+
+        placeFire(world, BlockPos.containing(pos), caster);
     }
 
-    private void placeFire(CastContext ctx, BlockPos pos) {
-        Level world = ctx.world();
+    private static void placeFire(Level world, BlockPos pos, @Nullable LivingEntity caster) {
         if (!EBServerConfig.PLAYER_BLOCK_DAMAGE.get()) return;
         if (!world.getGameRules().getBoolean(GameRules.RULE_DOFIRETICK)) return;
-        if (ctx.caster() != null && !EntityUtil.canDamageBlocks(ctx.caster(), world)) return;
+        if (caster != null && !EntityUtil.canDamageBlocks(caster, world)) return;
 
         BlockState fire = BaseFireBlock.getState(world, pos);
         if (world.getBlockState(pos).isAir() && fire.canSurvive(world, pos)) {

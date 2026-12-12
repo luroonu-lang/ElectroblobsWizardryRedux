@@ -111,7 +111,6 @@ public final class Spells {
     public static final Spell DECAY;
     public static final Spell WATER_BREATHING;
     public static final Spell TORNADO;
-    // glide
     // summon spirit horse
     public static final Spell SPIDER_SWARM;
     public static final Spell SLIME;
@@ -133,7 +132,6 @@ public final class Spells {
     public static final Spell ICE_AGE;
     // wall of frost
     public static final Spell SUMMON_ICE_GIANT;
-    // thunderstorm
     // lightning hammer
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
@@ -186,6 +184,9 @@ public final class Spells {
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
     public static final Spell GRAPPLE;
+    public static final Spell CELESTIAL_SMITE;
+    public static final Spell THUNDERSTORM;
+    public static final Spell GLIDE;
     // divination
     // empowering presence
     public static final Spell DISINTEGRATION;
@@ -223,7 +224,6 @@ public final class Spells {
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
     public static final Spell BOULDER;
-    // celestial smite
 
     // TEST SPELLS (SENSIBLES)
     public static final Spell OJOSPOCOS;
@@ -858,6 +858,12 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        GLIDE = spell("glide", Glide::new);
+
+        THUNDERSTORM = spell("thunderstorm", Thunderstorm::new);
+
+        CELESTIAL_SMITE = spell("celestial_smite", CelestialSmite::new);
 
         ARC = spell("arc", Arc::new);
 
