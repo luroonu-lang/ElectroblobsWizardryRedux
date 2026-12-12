@@ -210,7 +210,7 @@ public final class Spells {
     public static final Spell SPEED_TIME;
     // slow time
     // resurrection
-    // frost barrier
+    public static final Spell FROST_BARRIER;
     public static final Spell BLINDING_FLASH;
     public static final Spell ENRAGE;
     public static final Spell MARK_SACRIFICE;
@@ -694,7 +694,7 @@ public final class Spells {
                         .add(DefaultProperties.HEALTH, 1F)
                         .build()));
 
-        //FROST_BARRIER = spell("frost_barrier", FrostBarrier::new);
+        FROST_BARRIER = spell("frost_barrier", FrostBarrier::new);
 
         COMBUSTION_RUNE = spell("combustion_rune", () -> new ConstructRangedSpell<>(CombustionRuneConstruct::new, true).floor(true)
                 .assignProperties(SpellProperties.builder()
