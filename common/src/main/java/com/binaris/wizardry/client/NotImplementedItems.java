@@ -12,7 +12,6 @@ public final class NotImplementedItems {
             EBItems.AMULET_RESURRECTION.get(),
             EBItems.RING_DISINTEGRATION.get(),
             EBItems.RING_HAMMER.get(),
-            EBItems.RING_STORMCLOUD.get(),
             EBItems.WIZARD_HANDBOOK.get(),
             EBItems.LIGHTNING_HAMMER.get(),
             EBItems.AMULET_FIRE_CLOAKING.get(),

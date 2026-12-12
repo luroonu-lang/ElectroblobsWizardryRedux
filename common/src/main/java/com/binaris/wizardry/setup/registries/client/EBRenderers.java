@@ -127,6 +127,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.DECOY, DecoyRenderer::new);
         registerEntityRender(EBEntities.BLACK_HOLE, BlackHoleRenderer::new);
         registerEntityRender(EBEntities.FORCEFIELD, ForcefieldRenderer::new);
+        registerEntityRender(EBEntities.STORMCLOUD, BlankRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }

@@ -217,7 +217,7 @@ public final class Spells {
     public static final Spell ENRAGE;
     public static final Spell MARK_SACRIFICE;
     public static final Spell PERMAFROST;
-    // storm cloud
+    public static final Spell STORMCLOUD;
     // withering totem
     public static final Spell FANGS;
     public static final Spell GUARDIAN_BEAM;
@@ -878,6 +878,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        STORMCLOUD = spell("stormcloud", Stormcloud::new);
 
         FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
                 SpellProperties.builder()
