@@ -130,7 +130,7 @@ public final class Spells {
     public static final Spell FIRE_BREATH;
     // summon phoenix
     public static final Spell ICE_AGE;
-    // wall of frost
+    public static final Spell WALL_OF_FROST;
     public static final Spell SUMMON_ICE_GIANT;
     // lightning hammer
     public static final Spell PLAGUE_DARKNESS;
@@ -184,6 +184,7 @@ public final class Spells {
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
     public static final Spell GRAPPLE;
+    public static final Spell ICE_STATUE;
     public static final Spell FOREST_OF_THORNS;
     public static final Spell CELESTIAL_SMITE;
     public static final Spell THUNDERSTORM;
@@ -859,6 +860,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        ICE_STATUE = spell("ice_statue", IceStatue::new);
+
+        WALL_OF_FROST = spell("wall_of_frost", WallOfFrost::new);
 
         LIGHT = spell("light", Light::new);
 

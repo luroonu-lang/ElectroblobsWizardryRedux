@@ -1,6 +1,7 @@
 package com.binaris.wizardry.core.mixin.client;
 
 import com.binaris.wizardry.client.renderer.entity.layers.LayerDisintegrateAnimation;
+import com.binaris.wizardry.client.renderer.entity.layers.LayerFrost;
 import com.binaris.wizardry.client.renderer.entity.layers.LayerSummonAnimation;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.RenderType;
@@ -17,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 
-/// Adds the summon appear/disappear overlay and disintegration layers to every living entity renderer, and hides the
+/// Adds the summon appear/disappear overlay, disintegration and frost layers to every living entity renderer, and hides the
 /// normal model while one of those animations is playing.
 ///
 /// This is a common mixin loaded by both Fabric and Forge, so no per-loader registration is needed: minions and
@@ -33,6 +34,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, M extend
         RenderLayerParent<T, M> parent = (RenderLayerParent<T, M>) (Object) this;
         this.layers.add(new LayerSummonAnimation<T, M>(parent));
         this.layers.add(new LayerDisintegrateAnimation<T, M>(parent));
+        this.layers.add(new LayerFrost<T, M>(parent));
     }
 
     @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)

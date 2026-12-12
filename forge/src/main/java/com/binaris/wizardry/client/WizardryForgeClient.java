@@ -43,6 +43,7 @@ public class WizardryForgeClient {
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.VANISHING_COBWEB.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.SNARE.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.THORNS.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(EBBlocks.DRY_FROSTED_ICE.get(), RenderType.translucent());
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.CRYSTAL_FLOWER.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.POTTED_CRYSTAL_FLOWER.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(EBBlocks.OAK_LECTERN.get(), RenderType.cutout());
