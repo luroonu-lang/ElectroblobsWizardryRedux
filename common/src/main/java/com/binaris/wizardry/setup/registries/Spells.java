@@ -7,7 +7,10 @@ import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.entity.construct.*;
+import com.binaris.wizardry.content.entity.living.IceWraith;
 import com.binaris.wizardry.content.entity.living.LightningWraith;
+import com.binaris.wizardry.content.entity.living.ShadowWraith;
+import com.binaris.wizardry.content.entity.living.StormElemental;
 import com.binaris.wizardry.content.entity.projectile.*;
 import com.binaris.wizardry.content.spell.necromancy.BlockWithSurprise;
 import com.binaris.wizardry.content.spell.DefaultProperties;
@@ -89,7 +92,7 @@ public final class Spells {
     public static final Spell FIRE_SKIN;
     public static final Spell FLAMING_AXE;
     public static final Spell BLIZZARD;
-    // summon ice wraith
+    public static final Spell SUMMON_ICE_WRAITH;
     // ice_shroud
     public static final Spell ICE_CHARGE;
     public static final Spell FROST_AXE;
@@ -122,7 +125,7 @@ public final class Spells {
     public static final Spell GREATER_HEAL;
     public static final Spell HEALING_AURA;
     // force field
-    // iron flesh
+    public static final Spell IRONFLESH;
     // transience
     public static final Spell METEOR;
     public static final Spell FIRE_BREATH;
@@ -134,7 +137,7 @@ public final class Spells {
     // lightning hammer
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
-    // summon shadow wraith
+    public static final Spell SUMMON_SHADOW_WRAITH;
     public static final Spell FOREST_CURSE;
     public static final Spell FLIGHT;
     public static final Spell SILVERFISH_SWARM;
@@ -142,7 +145,7 @@ public final class Spells {
     public static final Spell SHOCKWAVE;
     // summon iron golem
     public static final Spell ARROW_RAIN;
-    // diamond flesh
+    public static final Spell DIAMONDFLESH;
     public static final Spell FONT_OF_VITALITY;
     public static final Spell SMOKE_BOMB;
     // mind trick
@@ -171,7 +174,7 @@ public final class Spells {
     public static final Spell GROUP_HEAL;
     public static final Spell HAILSTORM;
     public static final Spell LIGHTNING_WEB;
-    // summon storm elemental
+    public static final Spell SUMMON_STORM_ELEMENTAL;
     public static final Spell EARTHQUAKE;
     public static final Spell FONT_OF_MANA;
     // mine
@@ -557,6 +560,20 @@ public final class Spells {
                         .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.OAKFLESH.get()), 0)
                         .build()));
 
+        IRONFLESH = spell("ironflesh", () -> new BuffSpell(0.4f, 0.5f, 0.6f, EBMobEffects.IRONFLESH).soundValues(0.7f, 1.2f, 0.4f)
+                .assignProperties(SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 30, 15, 100)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.IRONFLESH.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.IRONFLESH.get()), 0)
+                        .build()));
+
+        DIAMONDFLESH = spell("diamondflesh", () -> new BuffSpell(0.1f, 0.7f, 1, EBMobEffects.DIAMONDFLESH).soundValues(0.7f, 1.2f, 0.4f)
+                .assignProperties(SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.MASTER, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 100, 25, 300)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.DIAMONDFLESH.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.DIAMONDFLESH.get()), 0)
+                        .build()));
+
         FROST_STEP = spell("frost_step", () -> new BuffSpell(0.3f, 0.4f, 0.8f, EBMobEffects.FROST_STEP).soundValues(0.7f, 1.2f, 0.4f)
                 .assignProperties(SpellProperties.builder()
                         .assignBaseProperties(SpellTiers.ADVANCED, Elements.ICE, SpellTypes.UTILITY, SpellAction.POINT_UP, 50, 0, 250)
@@ -857,6 +874,39 @@ public final class Spells {
                 .assignProperties(
                         SpellProperties.builder()
                                 .assignBaseProperties(SpellTiers.ADVANCED, Elements.LIGHTNING, SpellTypes.MINION, SpellAction.SUMMON, 40, 10, 200)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_ICE_WRAITH = spell("summon_ice_wraith", () -> new MinionSpell<>((l) -> new IceWraith(EBEntities.ICE_WRAITH.get(), l)))
+                .soundValues(1, 1.1f, 0.2f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.ADVANCED, Elements.ICE, SpellTypes.MINION, SpellAction.SUMMON, 40, 10, 200)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_STORM_ELEMENTAL = spell("summon_storm_elemental", () -> new MinionSpell<>((l) -> new StormElemental(EBEntities.STORM_ELEMENTAL.get(), l)))
+                .soundValues(1, 1.1f, 0.1f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.LIGHTNING, SpellTypes.MINION, SpellAction.SUMMON, 100, 20, 400)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_SHADOW_WRAITH = spell("summon_shadow_wraith", () -> new MinionSpell<>((l) -> new ShadowWraith(EBEntities.SHADOW_WRAITH.get(), l)))
+                .soundValues(1, 1.1f, 0.1f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.NECROMANCY, SpellTypes.MINION, SpellAction.SUMMON, 100, 20, 400)
                                 .add(DefaultProperties.MINION_COUNT, 1)
                                 .add(DefaultProperties.MINION_LIFETIME, 600)
                                 .add(DefaultProperties.SUMMON_RADIUS, 2)
