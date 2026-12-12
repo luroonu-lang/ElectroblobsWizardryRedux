@@ -19,6 +19,7 @@ import com.binaris.wizardry.content.spell.fire.Disintegration;
 import com.binaris.wizardry.content.spell.lightning.Charge;
 import com.binaris.wizardry.content.spell.lightning.Paralysis;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
+import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
 import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
@@ -82,6 +83,7 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callUserHurtEvent);
         bus.register(EBLivingHurtEvent.class, AllyDesignation::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, WandUpgradeItem::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, Possession::onLivingHurt);
     }
 
     private static void onLivingTickEvent(WizardryEventBus bus) {
@@ -128,6 +130,7 @@ public final class EBEventHelper {
 
     private static void onLivingDeathEvent(WizardryEventBus bus) {
         bus.register(EBLivingDeathEvent.class, ArtifactItem::onKillEntity);
+        bus.register(EBLivingDeathEvent.class, Possession::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, MagicMobEffect.EventCaller::callKillEntity);
         bus.register(EBLivingDeathEvent.class, DataEvents::onConjureEntityDeath);
         bus.register(EBLivingDeathEvent.class, WandUpgradeItem::onPlayerKillMob);
@@ -159,17 +162,20 @@ public final class EBEventHelper {
     private static void onPlayerInteractEntity(WizardryEventBus bus) {
         bus.register(EBPlayerInteractEntityEvent.class, DataEvents::onPlayerInteractMinion);
         bus.register(EBPlayerInteractEntityEvent.class, TransienceMobEffect::onPlayerInteractEntity);
+        bus.register(EBPlayerInteractEntityEvent.class, Possession::onPlayerInteractEntity);
     }
 
     private static void onPlayerUseBlock(WizardryEventBus bus) {
         bus.register(EBPlayerUseBlockEvent.class, ArcaneLockSpell::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, Possession::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, Clairvoyance::onPlayerUseBlock);
     }
 
     private static void onPlayerBreakBlock(WizardryEventBus bus) {
         bus.register(EBPlayerBreakBlockEvent.class, ArcaneLockSpell::onPlayerBreakBlock);
         bus.register(EBPlayerBreakBlockEvent.class, TransienceMobEffect::onPlayerBreakBlock);
+        bus.register(EBPlayerBreakBlockEvent.class, Possession::onPlayerBreakBlock);
     }
 
     private static void onItemPickup(WizardryEventBus bus) {

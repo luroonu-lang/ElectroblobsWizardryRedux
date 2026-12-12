@@ -4,6 +4,7 @@ import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.api.content.item.ICastItem;
 import com.binaris.wizardry.content.menu.ArcaneWorkbenchMenu;
+import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.networking.abst.Message;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -68,12 +69,16 @@ public class ControlInputPacketC2S implements Message {
                 } else {
                     menu.onClearButtonPressed(player);
                 }
+                break;
+            case POSSESSION_PROJECTILE:
+                Possession.shootProjectile(player);
+                break;
         }
     }
 
     public enum ControlType {
         APPLY_BUTTON, NEXT_SPELL_KEY,
         PREVIOUS_SPELL_KEY, RESURRECT_BUTTON,
-        CLEAR_BUTTON
+        CLEAR_BUTTON, POSSESSION_PROJECTILE
     }
 }

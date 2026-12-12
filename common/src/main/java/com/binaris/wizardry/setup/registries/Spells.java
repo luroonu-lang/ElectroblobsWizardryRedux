@@ -204,7 +204,7 @@ public final class Spells {
     public static final Spell GREATER_WARD;
     public static final Spell RAY_OF_PURIFICATION;
     public static final Spell REMOVE_CURSE;
-    // possession
+    public static final Spell POSSESSION;
     public static final Spell CURSE_OF_ENFEEBLEMENT;
     public static final Spell FOREST_OF_THORNS;
     public static final Spell SPEED_TIME;
@@ -876,6 +876,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        POSSESSION = spell("possession", Possession::new);
 
         TRANSPORTATION = spell("transportation", Transportation::new);
 

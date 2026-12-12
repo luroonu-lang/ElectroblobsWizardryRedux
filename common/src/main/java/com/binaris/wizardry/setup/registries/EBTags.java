@@ -46,6 +46,7 @@ public final class EBTags {
     // ======= Entity types =======
     /// Creatures that can't be mind controlled
     public static final TagKey<EntityType<?>> MIND_CONTROL_BLACKLIST = createEntityTypeTag("mind_control_blacklist");
+    public static final TagKey<EntityType<?>> POSSESSION_BLACKLIST = createEntityTypeTag("possession_blacklist");
 
     // Banner pattern tags: each stencil item references one of these; the loom shows every
     // banner pattern contained in the referenced tag.

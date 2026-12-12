@@ -48,7 +48,8 @@
     "client.LevelRendererMixin",
     "client.LocalPlayerMixin",
     "client.MouseHandlerMixin",
-    "client.LivingEntityRendererMixin"
+    "client.LivingEntityRendererMixin",
+    "client.PlayerRendererMixin"
   ],
   "server": [
   ],
