@@ -102,7 +102,7 @@ public final class Spells {
     public static final Spell SUMMON_LIGHTNING_WRAITH;
     public static final Spell STATIC_AURA;
     // lightning disc
-    // mind control
+    public static final Spell MIND_CONTROL;
     public static final Spell SUMMON_WITHER_SKELETON;
     public static final Spell ENTRAPMENT;
     public static final Spell WITHER_SKULL;
@@ -860,6 +860,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        MIND_CONTROL = spell("mind_control", MindControl::new);
 
         ICE_STATUE = spell("ice_statue", IceStatue::new);
 

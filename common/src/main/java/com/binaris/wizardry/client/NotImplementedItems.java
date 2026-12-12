@@ -17,7 +17,6 @@ public final class NotImplementedItems {
             EBItems.RING_DISINTEGRATION.get(),
             EBItems.RING_HAMMER.get(),
             EBItems.RING_INTERDICTION.get(),
-            EBItems.RING_MIND_CONTROL.get(),
             EBItems.RING_STORMCLOUD.get(),
             EBItems.WIZARD_HANDBOOK.get(),
             EBItems.LIGHTNING_HAMMER.get(),

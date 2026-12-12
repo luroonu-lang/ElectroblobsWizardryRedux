@@ -1,5 +1,6 @@
 package com.binaris.wizardry.core.mixin;
 
+import com.binaris.wizardry.content.effect.MindControlMobEffect;
 import com.binaris.wizardry.content.effect.MindTrickMobEffect;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -11,9 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mob.class)
 public abstract class MobMixin {
-    /// Mind-tricked or frightened mobs can't choose a new attack target (clearing it is still allowed).
+    /// Mind-tricked or frightened mobs can't choose a new attack target (clearing it is still allowed), and
+    /// mind-controlled mobs only target their controller's enemies.
     @Inject(method = "setTarget", at = @At("HEAD"), cancellable = true)
-    private void wizardry$blockTargeting(@Nullable LivingEntity target, CallbackInfo ci) {
-        if (target != null && MindTrickMobEffect.isTargetingBlocked((Mob) (Object) this)) ci.cancel();
+    private void wizardry$controlTargeting(@Nullable LivingEntity target, CallbackInfo ci) {
+        if (target == null) return;
+        Mob mob = (Mob) (Object) this;
+        if (MindTrickMobEffect.isTargetingBlocked(mob) || !MindControlMobEffect.onSetTarget(mob, target)) ci.cancel();
     }
 }
