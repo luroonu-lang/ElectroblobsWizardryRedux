@@ -153,7 +153,7 @@ public final class Spells {
     public static final Spell BANISH;
     public static final Spell SIXTH_SENSE;
     public static final Spell DARK_VISION;
-    // clairvoyance
+    public static final Spell CLAIRVOYANCE;
     public static final Spell POCKET_WORKBENCH;
     // imbue weapon
     public static final Spell INVIGORATING_PRESENCE;
@@ -858,6 +858,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
 
         SIXTH_SENSE = spell("sixth_sense", SixthSense::new);
 

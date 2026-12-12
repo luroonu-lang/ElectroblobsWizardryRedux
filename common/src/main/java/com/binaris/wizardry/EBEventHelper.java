@@ -21,6 +21,7 @@ import com.binaris.wizardry.content.spell.lightning.Paralysis;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
 import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
+import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
 import com.binaris.wizardry.core.DataEvents;
@@ -163,6 +164,7 @@ public final class EBEventHelper {
     private static void onPlayerUseBlock(WizardryEventBus bus) {
         bus.register(EBPlayerUseBlockEvent.class, ArcaneLockSpell::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, Clairvoyance::onPlayerUseBlock);
     }
 
     private static void onPlayerBreakBlock(WizardryEventBus bus) {
