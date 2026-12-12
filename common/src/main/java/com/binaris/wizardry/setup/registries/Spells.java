@@ -182,7 +182,7 @@ public final class Spells {
     public static final Spell ICE_BALL;
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
-    // grapple
+    public static final Spell GRAPPLE;
     // divination
     // empowering presence
     public static final Spell DISINTEGRATION;
@@ -839,6 +839,8 @@ public final class Spells {
         METAMORPHOSIS = spell("metamorphosis", Metamorphosis::new);
 
         SLIME = spell("slime", TrapSlime::new);
+
+        GRAPPLE = spell("grapple", Grapple::new);
 
         ARC = spell("arc", Arc::new);
 

@@ -36,6 +36,7 @@ public final class EBParticles {
     @Deprecated
     public static final DeferredObject<SimpleParticleType> PATH = particle("path");
     public static final DeferredObject<SimpleParticleType> LIGHTNING = particle("lightning");
+    public static final DeferredObject<SimpleParticleType> VINE = particle("vine");
 
     private EBParticles() {
     }
