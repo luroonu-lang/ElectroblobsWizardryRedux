@@ -26,6 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -167,10 +168,13 @@ public class GreaterTelekinesis extends RaySpell {
         return true;
     }
 
-    /// Doors, beds, tall plants and the like: picking up one half would make the other half drop a duplicate.
+    /// Doors, beds, tall plants and the like: picking up one half would make the other half drop a duplicate. Extended
+    /// pistons too, as a piston put down without its head deletes whatever block is in front of it when it retracts.
     private static boolean isMultiBlock(BlockState state) {
         return state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) || state.hasProperty(BlockStateProperties.BED_PART)
-                || state.hasProperty(BlockStateProperties.CHEST_TYPE) && state.getValue(BlockStateProperties.CHEST_TYPE) != ChestType.SINGLE;
+                || state.hasProperty(BlockStateProperties.CHEST_TYPE) && state.getValue(BlockStateProperties.CHEST_TYPE) != ChestType.SINGLE
+                || state.hasProperty(BlockStateProperties.EXTENDED) && state.getValue(BlockStateProperties.EXTENDED)
+                || state.is(Blocks.PISTON_HEAD);
     }
 
     private static boolean isArcaneLocked(Level level, BlockPos pos) {

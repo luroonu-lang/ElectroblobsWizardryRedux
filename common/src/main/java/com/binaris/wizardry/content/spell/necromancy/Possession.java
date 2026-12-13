@@ -116,7 +116,9 @@ import java.util.function.Function;
 /// - The caster's inventory is kept and locked (items can't be used, blocks can't be broken or used) instead of being
 ///   swapped for the creature's held item, so nothing can be lost if something goes wrong. Skeletons and strays shoot
 ///   arrows with right click instead of using a bow, and melee damage is always the creature's own attack damage.
-/// - The possessed creature is stored as NBT in the caster's spell data, so it survives logging out or a restart.
+/// - The possessed creature is stored as NBT in the caster's spell data, so it survives logging out or a restart. The
+///   saved copy is brought up to date every time the body is hurt, and if the body dies (dropping its loot) the
+///   possession ends right away, so logging out can never bring back a body, or the items it carried, that are gone.
 /// - The possession shader isn't ported; dark particles surround the caster instead.
 ///
 /// Ported from the 1.12.2 version of Electroblob's Wizardry.
@@ -294,6 +296,8 @@ public class Possession extends RaySpell {
         target.stopRiding();
         target.ejectPassengers();
         target.setTarget(null);
+        // The leash snaps, so the lead isn't lost if the body dies
+        if (target.isLeashed()) target.dropLeash(true, true);
         CompoundTag tag = saveMob(target);
         // Remember the effects the player already had, so only the ones picked up while possessing go to the body
         ListTag ownEffects = new ListTag();
@@ -302,21 +306,26 @@ public class Possession extends RaySpell {
             if (id != null) ownEffects.add(StringTag.valueOf(id.toString()));
         }
         tag.put(POSSESSOR_EFFECTS_TAG, ownEffects);
+
+        // The body is a copy made from the saved data, the same as after logging in, so it always behaves the same:
+        // if it dies it drops its loot once, and the possession ends there and then
+        Mob body = createMob(tag, level);
+        if (body == null) return false;
         target.discard(); // The creature lives on inside the player until the possession ends
 
         SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
         data.setVariable(POSSESSEE_KEY, tag);
         data.setVariable(TIMER_KEY, duration);
         data.sync();
-        SERVER_POSSESSEES.put(player, target);
+        SERVER_POSSESSEES.put(player, body);
 
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.connection.teleport(target.getX(), target.getY(), target.getZ(), target.getYRot(), target.getXRot());
         }
         player.refreshDimensions();
-        applyAttributes(player, target);
+        applyAttributes(player, body);
 
-        if (canFly(target)) {
+        if (canFly(body)) {
             player.getAbilities().mayfly = true;
             player.getAbilities().flying = true;
             player.onUpdateAbilities();
@@ -324,7 +333,7 @@ public class Possession extends RaySpell {
 
         // Mobs are dumb: if a player possesses something they're like "Huh?! Where'd you go?"
         for (Mob creature : EntityUtil.getEntitiesWithinRadius(TARGET_RESET_RADIUS, player.getX(), player.getY(), player.getZ(), level, Mob.class)) {
-            if (creature.getTarget() == player && !wouldTarget(creature, target)) creature.setTarget(null);
+            if (creature.getTarget() == player && !wouldTarget(creature, body)) creature.setTarget(null);
         }
 
         playSound(player, EBSounds.SPELL_POSSESSION_POSSESS.get());
@@ -341,6 +350,7 @@ public class Possession extends RaySpell {
         if (level.isClientSide) return null;
 
         Mob victim = getPossessee(player);
+        if (victim == null) return null; // Not possessing anything (or it already ended)
         SERVER_POSSESSEES.remove(player);
 
         SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
@@ -364,7 +374,8 @@ public class Possession extends RaySpell {
         data.sync();
 
         removeAttributes(player);
-        if (!player.isCreative() && !player.isSpectator() && player.getAbilities().mayfly) {
+        // Only takes away the flight the body gave, not flight from somewhere else
+        if (canFly(victim) && !player.isCreative() && !player.isSpectator()) {
             player.getAbilities().mayfly = false;
             player.getAbilities().flying = false;
             player.onUpdateAbilities();
@@ -372,7 +383,7 @@ public class Possession extends RaySpell {
         player.refreshDimensions();
 
         Mob released = null;
-        if (victim != null && victim.getHealth() > 0) {
+        if (victim.getHealth() > 0) {
             released = createMob(saveMob(victim), level);
             if (released != null) {
                 released.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
@@ -392,7 +403,7 @@ public class Possession extends RaySpell {
     }
 
     /// Returns the creature the player is possessing, or null if none. Keeps the live instance in step with the synced
-    /// data, recreating it from NBT if needed (after logging in, or on the client).
+    /// data, recreating it from NBT if needed (after logging in or changing dimension, or on the client).
     public static @Nullable Mob getPossessee(Player player) {
         Map<Player, Mob> live = player.level().isClientSide ? CLIENT_POSSESSEES : SERVER_POSSESSEES;
         CompoundTag tag = Services.OBJECT_DATA.getSpellManagerData(player).getVariable(POSSESSEE_KEY);
@@ -410,12 +421,37 @@ public class Possession extends RaySpell {
             return null;
         }
 
+        if (mob != null && mob.level() != player.level()) {
+            // The player changed dimension: the body is made again in the new one from its saved data (which is kept
+            // up to date), so anything it drops ends up where the player is
+            mob = null;
+        }
+
         if (mob == null) {
             mob = createMob(tag, player.level());
-            if (mob == null) return null;
+            if (mob == null) {
+                live.remove(player);
+                // The creature can't be loaded any more (its mod was removed, for example), so the possession is over
+                if (!player.level().isClientSide) {
+                    SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
+                    data.setVariable(POSSESSEE_KEY, null);
+                    data.setVariable(TIMER_KEY, 0);
+                    data.sync();
+                    removeAttributes(player);
+                    player.refreshDimensions();
+                }
+                return null;
+            }
             live.put(player, mob);
-            // Attribute modifiers are transient, so they're gone after logging in or a restart
-            if (!player.level().isClientSide) applyAttributes(player, mob);
+            if (!player.level().isClientSide) {
+                // Attribute modifiers are transient, so they're gone after logging in or a restart, and flight is lost
+                // when the game makes a new player object (when leaving the End, for example)
+                applyAttributes(player, mob);
+                if (canFly(mob) && !player.getAbilities().mayfly && player instanceof ServerPlayer serverPlayer && serverPlayer.connection != null) {
+                    player.getAbilities().mayfly = true;
+                    player.onUpdateAbilities();
+                }
+            }
             player.refreshDimensions();
             if (player.level().isClientSide) {
                 spawnPossessionParticles(player);
@@ -510,6 +546,17 @@ public class Possession extends RaySpell {
         if (speed != null) speed.removeModifier(SPEED_MODIFIER);
         AttributeInstance knockback = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
         if (knockback != null) knockback.removeModifier(KNOCKBACK_MODIFIER);
+    }
+
+    /// Saves the body as it is now in the player's data, which is what comes back after logging in, keeping the list of
+    /// the possessor's own effects.
+    private static void saveBody(Player player, Mob body) {
+        SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
+        CompoundTag old = data.getVariable(POSSESSEE_KEY);
+        CompoundTag tag = saveMob(body);
+        Tag ownEffects = old == null ? null : old.get(POSSESSOR_EFFECTS_TAG);
+        if (ownEffects != null) tag.put(POSSESSOR_EFFECTS_TAG, ownEffects.copy());
+        data.setVariable(POSSESSEE_KEY, tag);
     }
 
     private static CompoundTag saveMob(Mob mob) {
@@ -620,7 +667,16 @@ public class Possession extends RaySpell {
         }
 
         possessee.invulnerableTime = 0; // It doesn't tick on its own, so the invulnerability would never wear off
+        possessee.setPos(player.getX(), player.getY(), player.getZ()); // Anything it drops lands where the player is
         possessee.hurt(source, event.getAmount());
+
+        // Straight away, before the player can log out or the server can save: if the body died (dropping its loot) the
+        // possession ends, otherwise the saved copy is brought up to date. Either way the saved data can never bring
+        // back a body, or the items it was carrying, that are gone.
+        if (getLivePossessee(player) == possessee) {
+            if (possessee.isDeadOrDying()) endPossession(player);
+            else saveBody(player, possessee);
+        }
 
         if (player.isCreative()) {
             event.setCanceled(true);
@@ -630,7 +686,7 @@ public class Possession extends RaySpell {
         float damage = event.getAmount() / 2;
         float criticalHealth = Spells.POSSESSION.property(CRITICAL_HEALTH);
         if (player.getHealth() - damage <= criticalHealth) {
-            // Forced out of the body instead of dying
+            // Forced out of the body instead of dying (if it's still there)
             event.setAmount(Math.max(0, player.getHealth() - criticalHealth));
             endPossession(player);
         } else {

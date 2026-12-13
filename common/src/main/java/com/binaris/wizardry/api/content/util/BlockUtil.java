@@ -238,13 +238,15 @@ public final class BlockUtil {
         }
     }
 
-    /// Checks whether the block at the given position in the given level is unbreakable (i.e. bedrock or air).
+    /// Checks whether the block at the given position in the given level is unbreakable: bedrock and end portal frames,
+    /// for example. Air isn't.
     ///
     /// @param world The level
     /// @param pos   The position to check
     /// @return True if the block is unbreakable, false otherwise
     public static boolean isBlockUnbreakable(Level world, BlockPos pos) {
-        return !world.isEmptyBlock(new BlockPos(pos)) && world.getBlockState(pos).isSolid();
+        // As in 1.12; the first port checked isSolid() here, which made every solid block count as unbreakable
+        return !world.isEmptyBlock(pos) && world.getBlockState(pos).getDestroySpeed(world, pos) < 0;
     }
 
     /// Returns a list of BlockPos in a sphere around a center position.

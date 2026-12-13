@@ -8,6 +8,7 @@ import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.setup.registries.EBBlockEntities;
 import com.binaris.wizardry.setup.registries.EBBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -72,6 +73,10 @@ public class ImbuementAltarBlock extends BaseEntityBlock {
         }
 
         if (currentStack.getItem() instanceof RandomSpellBookItem) {
+            // Take the book off through setStack first: shrinking it in place doesn't mark the chunk for saving, so the
+            // book came back after a reload (endless random books)
+            entity.setStack(ItemStack.EMPTY, false);
+            entity.setLastUser(null);
             RandomSpellBookItem.create(level, player, currentStack);
             return InteractionResult.SUCCESS;
         }
@@ -86,6 +91,17 @@ public class ImbuementAltarBlock extends BaseEntityBlock {
         entity.setLastUser(null);
 
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void onRemove(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean movedByPiston) {
+        // Drops the item on the altar if the altar is destroyed (by a wither, for example) instead of deleting it. Same
+        // block = only ACTIVE changed (neighborChanged does that), which keeps the block entity and its item
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ImbuementAltarBlockEntity entity) {
+            ItemStack stack = entity.getStack();
+            if (!stack.isEmpty()) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

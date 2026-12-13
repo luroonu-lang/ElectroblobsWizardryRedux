@@ -60,14 +60,14 @@ public class ControlInputPacketC2S implements Message {
             case APPLY_BUTTON:
                 if (!(player.containerMenu instanceof ArcaneWorkbenchMenu menu)) {
                     EBLogger.warn("Received a ControlInputPacketC2S, but the player that sent it was not currently using an arcane workbench. This should not happen!");
-                } else {
+                } else if (menu.stillValid(player)) { // Not once the workbench is gone or out of reach
                     menu.onApplyButtonPressed(player);
                 }
                 break;
             case CLEAR_BUTTON:
                 if (!(player.containerMenu instanceof ArcaneWorkbenchMenu menu)) {
                     EBLogger.warn("Received a ControlInputPacketC2S, but the player that sent it was not currently using an arcane workbench. This should not happen!");
-                } else {
+                } else if (menu.stillValid(player)) { // Not once the workbench is gone or out of reach
                     menu.onClearButtonPressed(player);
                 }
                 break;

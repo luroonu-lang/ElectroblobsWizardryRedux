@@ -210,6 +210,9 @@ public class MinionSpell<T extends Mob> extends Spell {
 
             minion.setHealth(minion.getMaxHealth());
             minion.finalizeSpawn((ServerLevelAccessor) ctx.world(), ctx.world().getCurrentDifficultyAt(pos), MobSpawnType.MOB_SUMMONED, null, null);
+            // As in 1.12, minions never pick up items: they drop nothing when they die or vanish, so anything they picked
+            // up (a dead player's gear, for example) would be lost
+            minion.setCanPickUpLoot(false);
             this.addMinionExtras(minion, ctx, i);
 
             if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(minion, data, this, ctx.caster(), ctx))) continue;

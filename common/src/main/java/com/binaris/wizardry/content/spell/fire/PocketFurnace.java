@@ -15,6 +15,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
@@ -82,8 +83,8 @@ public class PocketFurnace extends Spell {
                 if (stack.getCount() <= usesLeft) {
                     ItemStack stack2 = new ItemStack(result.getItem(), stack.getCount());
                     if (EntityUtil.doesPlayerHaveItem(ctx.caster(), result.getItem())) {
-                        ctx.caster().addItem(stack2);
                         ctx.caster().getInventory().setItem(i, ItemStack.EMPTY);
+                        giveOrDrop(ctx.caster(), stack2);
                     } else {
                         ctx.caster().getInventory().setItem(i, stack2);
                     }
@@ -93,7 +94,7 @@ public class PocketFurnace extends Spell {
                     ItemStack copy = ctx.caster().getInventory().getItem(i).copy();
                     copy.shrink(usesLeft);
                     ctx.caster().getInventory().setItem(i, copy);
-                    ctx.caster().getInventory().add(new ItemStack(result.getItem(), usesLeft));
+                    giveOrDrop(ctx.caster(), new ItemStack(result.getItem(), usesLeft));
                     usesLeft = 0;
                     itemsSmelted = true;
                 }
@@ -114,6 +115,11 @@ public class PocketFurnace extends Spell {
         return itemsSmelted;
     }
 
+
+    /// Puts the smelted items in the player's inventory, dropping whatever doesn't fit instead of losing it.
+    private static void giveOrDrop(Player player, ItemStack stack) {
+        if (!player.getInventory().add(stack) && !stack.isEmpty()) player.drop(stack, false);
+    }
 
     @Override
     protected @NotNull SpellProperties properties() {

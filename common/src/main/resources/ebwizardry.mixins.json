@@ -26,6 +26,7 @@
     "ServerEntityMixin",
     "ServerLevelMixin",
     "ServerPlayerMixin",
+    "ServerPlayerGameModeMixin",
     "SlotMixin",
     "network.ClientboundUpdateMobEffectPacketMixin",
     "accessor.BlazeAccessor",

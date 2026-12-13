@@ -14,6 +14,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +30,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -78,7 +81,10 @@ public class LevitatingBlockEntity extends Entity {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity != null) {
             block.blockData = blockEntity.saveWithoutMetadata();
-            // Stops containers from spilling their contents when the block is removed
+            // The contents now only exist in the levitating block: the old block entity is emptied (as /setblock does)
+            // and removed, so the block can't spill them when it's removed, and a menu someone still has open on it
+            // can't take them out
+            Clearable.tryClear(blockEntity);
             level.removeBlockEntity(pos);
         }
         block.damageMultiplier = damageMultiplier;
@@ -200,7 +206,13 @@ public class LevitatingBlockEntity extends Entity {
         if (blockEntity == null) return;
         blockEntity.setLevel(level()); // Loot table containers need it to unpack their loot
         blockEntity.load(blockData);
-        if (blockEntity instanceof Container container) Containers.dropContents(level(), this, container);
+        if (blockEntity instanceof Container container) {
+            Containers.dropContents(level(), this, container);
+        } else if (blockEntity instanceof CampfireBlockEntity campfire) {
+            Containers.dropContents(level(), blockPosition(), campfire.getItems());
+        } else if (blockEntity instanceof LecternBlockEntity lectern && lectern.hasBook()) {
+            spawnAtLocation(lectern.getBook());
+        }
         blockData = null;
     }
 
