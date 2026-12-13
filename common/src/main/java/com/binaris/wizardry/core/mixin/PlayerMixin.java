@@ -2,9 +2,11 @@ package com.binaris.wizardry.core.mixin;
 
 import com.binaris.wizardry.api.content.event.EBItemTossEvent;
 import com.binaris.wizardry.content.effect.MuffleMobEffect;
+import com.binaris.wizardry.content.item.LightningHammerItem;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
@@ -44,5 +46,12 @@ public abstract class PlayerMixin {
     private void wizardry$possessionEyeHeight(Pose pose, EntityDimensions dimensions, CallbackInfoReturnable<Float> cir) {
         Mob possessee = Possession.getLivePossessee((Player) (Object) this);
         if (possessee != null) cir.setReturnValue(possessee.getEyeHeight());
+    }
+
+    /// The lightning hammer's knockback and chaining need the attack meter, which `attack` resets before the target
+    /// is hurt, so this runs first (on both sides, like 1.12's AttackEntityEvent).
+    @Inject(method = "attack", at = @At("HEAD"))
+    private void wizardry$lightningHammerAttack(Entity target, CallbackInfo ci) {
+        LightningHammerItem.onPlayerAttack((Player) (Object) this, target);
     }
 }

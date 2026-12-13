@@ -72,6 +72,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<StormcloudConstruct>> STORMCLOUD = entity(StormcloudConstruct::new, "stormcloud", MobCategory.MISC, 6.0f, 2.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<WitheringTotemConstruct>> WITHERING_TOTEM = entity(WitheringTotemConstruct::new, "withering_totem", MobCategory.MISC, 1.0f, 1.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<RadiantTotemConstruct>> RADIANT_TOTEM = entity(RadiantTotemConstruct::new, "radiant_totem", MobCategory.MISC, 1.0f, 1.0f, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<HammerConstruct>> LIGHTNING_HAMMER = entity(HammerConstruct::new, "lightning_hammer", MobCategory.MISC, 1.0f, 1.9f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ShieldEntity>> SHIELD = entity(ShieldEntity::new, "shield", MobCategory.MISC, 1.2f, 1.4f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<IceGiant>> ICE_GIANT = entity(IceGiant::new, "ice_giant", MobCategory.CREATURE, 1.4f, 2.9f, MagicType.LIVING);
     public static final DeferredObject<EntityType<LightningWraith>> LIGHTNING_WRAITH = entity(LightningWraith::new, "lightning_wraith", MobCategory.MONSTER, 0.6F, 1.8F, MagicType.LIVING);

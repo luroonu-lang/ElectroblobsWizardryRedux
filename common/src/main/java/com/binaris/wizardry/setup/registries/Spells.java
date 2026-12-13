@@ -134,7 +134,7 @@ public final class Spells {
     public static final Spell ICE_AGE;
     public static final Spell WALL_OF_FROST;
     public static final Spell SUMMON_ICE_GIANT;
-    // lightning hammer
+    public static final Spell LIGHTNING_HAMMER;
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
     public static final Spell SUMMON_SHADOW_WRAITH;
@@ -878,6 +878,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        LIGHTNING_HAMMER = spell("lightning_hammer", LightningHammer::new);
 
         WITHERING_TOTEM = spell("withering_totem", WitheringTotem::new);
 
