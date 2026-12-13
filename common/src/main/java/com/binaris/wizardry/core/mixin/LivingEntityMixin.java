@@ -16,6 +16,7 @@ import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.Spells;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -87,6 +88,8 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "die", at = @At("HEAD"))
     public void EBWIZARDRY$LivingEntityDie(DamageSource damageSource, CallbackInfo ci) {
+        // Server players are fired from ServerPlayerMixin; this guards against firing twice if their die ever calls super
+        if (livingEntity instanceof ServerPlayer) return;
         WizardryEventBus.fireEvent(new EBLivingDeathEvent(livingEntity, damageSource));
     }
 

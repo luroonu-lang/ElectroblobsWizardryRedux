@@ -1,14 +1,17 @@
 package com.binaris.wizardry.core.mixin;
 
 import com.binaris.wizardry.api.content.event.EBItemTossEvent;
+import com.binaris.wizardry.api.content.event.EBLivingDeathEvent;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ServerPlayer.class)
@@ -18,5 +21,12 @@ public abstract class ServerPlayerMixin {
     public void EBWIZARDRY$drop(ItemStack itemStack, boolean bl, boolean bl2, CallbackInfoReturnable<ItemEntity> cir) {
         boolean result = WizardryEventBus.fireEvent(new EBItemTossEvent((Player) (Object) this, itemStack));
         if (result) cir.cancel();
+    }
+
+    /// ServerPlayer overrides `die` without calling the LivingEntity one that `LivingEntityMixin` hooks, so player
+    /// deaths are fired here (Forge's LivingDeathEvent, which 1.12 used, covers players too).
+    @Inject(method = "die", at = @At("HEAD"))
+    public void EBWIZARDRY$die(DamageSource damageSource, CallbackInfo ci) {
+        WizardryEventBus.fireEvent(new EBLivingDeathEvent((ServerPlayer) (Object) this, damageSource));
     }
 }

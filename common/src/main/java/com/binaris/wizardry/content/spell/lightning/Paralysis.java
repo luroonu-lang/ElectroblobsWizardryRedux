@@ -9,6 +9,7 @@ import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
 import com.binaris.wizardry.api.content.util.MagicDamageSource;
+import com.binaris.wizardry.content.effect.AerialPrisonMobEffect;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
 import com.binaris.wizardry.setup.registries.EBDamageSources;
@@ -79,11 +80,12 @@ public class Paralysis extends RaySpell {
         return true;
     }
 
-    /// Paralysed creatures snap out of it when damage would take them to critical health.
+    /// Paralysed creatures snap out of it when damage would take them to critical health, unless an aerial prison holds
+    /// them.
     public static void onLivingHurt(EBLivingHurtEvent event) {
         if (event.isCanceled()) return;
         LivingEntity entity = event.getDamagedEntity();
-        if (entity.hasEffect(EBMobEffects.PARALYSIS.get())
+        if (entity.hasEffect(EBMobEffects.PARALYSIS.get()) && !AerialPrisonMobEffect.isImprisoned(entity)
                 && entity.getHealth() - event.getAmount() <= Spells.PARALYSIS.property(CRITICAL_HEALTH)) {
             entity.removeEffect(EBMobEffects.PARALYSIS.get());
         }

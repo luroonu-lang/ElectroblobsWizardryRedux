@@ -25,6 +25,7 @@ import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
 import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
+import com.binaris.wizardry.content.spell.sorcery.Dispossess;
 import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
@@ -137,6 +138,7 @@ public final class EBEventHelper {
     private static void onLivingDeathEvent(WizardryEventBus bus) {
         bus.register(EBLivingDeathEvent.class, ArtifactItem::onKillEntity);
         bus.register(EBLivingDeathEvent.class, Possession::onLivingDeath);
+        bus.register(EBLivingDeathEvent.class, Dispossess::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, MagicMobEffect.EventCaller::callKillEntity);
         bus.register(EBLivingDeathEvent.class, DataEvents::onConjureEntityDeath);
         bus.register(EBLivingDeathEvent.class, WandUpgradeItem::onPlayerKillMob);

@@ -1188,6 +1188,12 @@
     ],
     "subtitle": "subtitles.ebwizardry.misc.spell_fail"
   },
+  "spell.aerial_prison": {
+    "sounds": [
+      "ebwizardry:shockwave"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
   "spell.agility": {
     "sounds": [
       "ebwizardry:heal"
@@ -1424,6 +1430,12 @@
   "spell.disintegration": {
     "sounds": [
       "ebwizardry:firebolt"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.dispossess": {
+    "sounds": [
+      "mob/evocation_illager/prepare_wololo"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },

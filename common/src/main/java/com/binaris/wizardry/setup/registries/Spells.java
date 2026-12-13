@@ -223,6 +223,9 @@ public final class Spells {
     public static final Spell FANGS;
     public static final Spell GUARDIAN_BEAM;
     public static final Spell RADIANT_TOTEM;
+    // Original spells, not from 1.12
+    public static final Spell AERIAL_PRISON;
+    public static final Spell DISPOSSESS;
     public static final Spell FIRESTORM;
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
@@ -897,6 +900,10 @@ public final class Spells {
         RADIANT_TOTEM = spell("radiant_totem", RadiantTotem::new);
 
         STORMCLOUD = spell("stormcloud", Stormcloud::new);
+
+        AERIAL_PRISON = spell("aerial_prison", AerialPrison::new);
+
+        DISPOSSESS = spell("dispossess", Dispossess::new);
 
         FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
                 SpellProperties.builder()
