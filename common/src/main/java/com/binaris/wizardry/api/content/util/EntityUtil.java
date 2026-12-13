@@ -10,7 +10,10 @@ import com.binaris.wizardry.api.content.spell.SpellTier;
 import com.binaris.wizardry.content.item.ScrollItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorMaterial;
+import com.binaris.wizardry.core.config.EBServerConfig;
+import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.core.platform.Services;
+import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.google.common.collect.Streams;
@@ -494,5 +497,13 @@ public final class EntityUtil {
             }
         }
         return null;
+    }
+
+    /// Whether magic cast by `mover` may push or pull `target`. Players can't be moved by other players if the server
+    /// doesn't allow it, and never while wearing the amulet of anchoring.
+    public static boolean canEntityBeMoved(@Nullable Entity mover, Entity target) {
+        if (!(target instanceof Player player)) return true;
+        if (mover instanceof Player && mover != target && !EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) return false;
+        return !ArtifactChannel.isEquipped(player, EBItems.AMULET_ANCHORING.get());
     }
 }

@@ -335,7 +335,7 @@ public final class EBItems {
     public static final DeferredObject<Item> RING_COMBUSTION = ringArtifact("ring_combustion", Rarity.EPIC, new CombustionRingEffect());
     public static final DeferredObject<Item> RING_CONDENSING = ringArtifact("ring_condensing", Rarity.RARE, new CondensingRingEffect());
     public static final DeferredObject<Item> RING_DEFENDER = ringArtifact("ring_defender", Rarity.RARE, null);
-    public static final DeferredObject<Item> RING_DISINTEGRATION = ringArtifact("ring_disintegration", Rarity.RARE, null);
+    public static final DeferredObject<Item> RING_DISINTEGRATION = ringArtifact("ring_disintegration", Rarity.RARE, new DisintegrationRingEffect());
     public static final DeferredObject<Item> RING_EARTH_BIOME = ringArtifact("ring_earth_biome", Rarity.UNCOMMON, changeModifiersByBiomeElement(Elements.EARTH, Services.PLATFORM::inEarthBiomes, SpellModifiers.POTENCY, 1.3f, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> RING_EARTH_MELEE = ringArtifact("ring_earth_melee", Rarity.UNCOMMON, meleeRing(Elements.EARTH, MobEffects.POISON, 0, 200));
     public static final DeferredObject<Item> RING_EVOKER = ringArtifact("ring_evoker", Rarity.RARE, null);

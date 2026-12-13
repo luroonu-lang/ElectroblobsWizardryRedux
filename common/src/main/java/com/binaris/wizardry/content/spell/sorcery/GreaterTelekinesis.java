@@ -13,7 +13,6 @@ import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.entity.LevitatingBlockEntity;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
-import com.binaris.wizardry.core.config.EBServerConfig;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
@@ -40,8 +39,8 @@ import org.jetbrains.annotations.NotNull;
 /// Holds a creature, a lit TNT or a block in mid-air in front of the caster for as long as the spell is cast;
 /// sneaking throws it. Aiming at a block lifts it out of the world as a [LevitatingBlockEntity].
 ///
-/// Players can't cast it at other players if the server doesn't let players move each other. The amulet of anchoring
-/// (which made players immune in 1.12) isn't implemented in this port yet.
+/// Players can't cast it at other players if the server doesn't let players move each other, and players wearing the
+/// amulet of anchoring are immune.
 public class GreaterTelekinesis extends RaySpell {
     /// How far in front of the caster the target is held.
     public static final SpellProperty<Float> HOLD_RANGE = SpellProperty.floatProperty("hold_range", 5F);
@@ -94,8 +93,8 @@ public class GreaterTelekinesis extends RaySpell {
             return false;
         }
 
-        if (target instanceof Player && caster instanceof Player player && !EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) {
-            if (!level.isClientSide) {
+        if (!EntityUtil.canEntityBeMoved(caster, target)) {
+            if (!level.isClientSide && caster instanceof Player player) {
                 player.displayClientMessage(Component.translatable("spell.resist", target.getName(), this.getDescriptionFormatted()), true);
             }
             return false;

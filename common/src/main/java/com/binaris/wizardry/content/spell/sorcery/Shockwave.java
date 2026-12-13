@@ -7,14 +7,12 @@ import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
+import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.api.content.util.MagicDamageSource;
 import com.binaris.wizardry.client.ScreenShakeHandler;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.AreaEffectSpell;
-import com.binaris.wizardry.core.config.EBServerConfig;
-import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.setup.registries.EBDamageSources;
-import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
@@ -46,14 +44,10 @@ public class Shockwave extends AreaEffectSpell {
     protected boolean affectEntity(CastContext ctx, Vec3 origin, LivingEntity target, int targetCount) {
         float radius = ctx.modifiers().get(SpellModifiers.BLAST, property(DefaultProperties.EFFECT_RADIUS));
 
-        if (target instanceof Player) {
-            if (!EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) return false;
-
-            if (ArtifactChannel.isEquipped((Player) target, EBItems.AMULET_ANCHORING.get())) {
-                if (!ctx.world().isClientSide && ctx.caster() instanceof Player caster)
-                    caster.displayClientMessage(Component.translatable("spell.resist", target.getName(), this.getDescriptionFormatted()), true);
-                return false;
-            }
+        if (!EntityUtil.canEntityBeMoved(ctx.caster(), target)) {
+            if (!ctx.world().isClientSide && ctx.caster() instanceof Player caster)
+                caster.displayClientMessage(Component.translatable("spell.resist", target.getName(), this.getDescriptionFormatted()), true);
+            return false;
         }
 
         float proximity = (float) (1 - (Math.max(origin.distanceTo(target.position()) - EPICENTRE_RADIUS, 0) / (radius - EPICENTRE_RADIUS)));

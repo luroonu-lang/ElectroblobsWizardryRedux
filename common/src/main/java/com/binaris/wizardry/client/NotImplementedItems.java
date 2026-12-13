@@ -7,16 +7,8 @@ import java.util.List;
 
 public final class NotImplementedItems {
     static List<Item> ITEMS = List.of(
-            EBItems.CHARM_BLACK_HOLE.get(),
-            EBItems.AMULET_ANCHORING.get(),
             EBItems.AMULET_RESURRECTION.get(),
-            EBItems.RING_DISINTEGRATION.get(),
-            EBItems.WIZARD_HANDBOOK.get(),
-            EBItems.AMULET_FIRE_CLOAKING.get(),
-            EBItems.AMULET_FROST_WARDING.get(),
-            EBItems.AMULET_BANISHING.get(),
-            EBItems.RING_SOULBINDING.get(),
-            EBItems.CHARM_HUNGER_CASTING.get()
+            EBItems.WIZARD_HANDBOOK.get()
     );
 
     public static void init() {

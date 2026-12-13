@@ -7,9 +7,9 @@ import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
+import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
-import com.binaris.wizardry.core.config.EBServerConfig;
 import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
@@ -29,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 /// player without aiming at a creature, it does the same to the caster, who can then cast from up there.
 ///
 /// Like greater telekinesis, players can't cast it at other players if the server doesn't let players move each
-/// other.
+/// other, and players wearing the amulet of anchoring are immune.
 public class AerialPrison extends RaySpell {
     /// How many blocks up the target is thrown before it's held.
     public static final SpellProperty<Float> LIFT_HEIGHT = SpellProperty.floatProperty("lift_height", 4F);
@@ -50,8 +50,8 @@ public class AerialPrison extends RaySpell {
         if (!(entityHit.getEntity() instanceof LivingEntity target)) return false;
         Level level = ctx.world();
 
-        if (target instanceof Player && ctx.caster() instanceof Player player && !EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) {
-            if (!level.isClientSide) {
+        if (!EntityUtil.canEntityBeMoved(ctx.caster(), target)) {
+            if (!level.isClientSide && ctx.caster() instanceof Player player) {
                 player.displayClientMessage(Component.translatable("spell.resist", target.getName(), this.getDescriptionFormatted()), true);
             }
             return false;

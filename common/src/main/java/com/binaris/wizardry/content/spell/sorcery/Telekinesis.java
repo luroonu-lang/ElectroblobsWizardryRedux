@@ -1,11 +1,13 @@
 package com.binaris.wizardry.content.spell.sorcery;
 
+import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
+import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import net.minecraft.world.InteractionHand;
@@ -31,9 +33,15 @@ public class Telekinesis extends RaySpell {
         Entity target = entityHit.getEntity();
 
         if (ctx.caster() instanceof Player && target instanceof Player playerTarget) {
+            // Players wearing the amulet of anchoring can't be disarmed, like in the original mod
+            if (ArtifactChannel.isEquipped(playerTarget, EBItems.AMULET_ANCHORING.get())) return false;
+            if (playerTarget.getMainHandItem().isEmpty()) return false;
+
             if (!ctx.world().isClientSide()) {
                 ItemEntity item = playerTarget.spawnAtLocation(playerTarget.getMainHandItem(), 0);
-                item.setDeltaMovement((origin.x - playerTarget.getX()) / 20, item.getDeltaMovement().y, (origin.z - playerTarget.getZ()));
+                if (item != null) {
+                    item.setDeltaMovement((origin.x - playerTarget.getX()) / 20, item.getDeltaMovement().y, (origin.z - playerTarget.getZ()) / 20);
+                }
             }
             playerTarget.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             return true;

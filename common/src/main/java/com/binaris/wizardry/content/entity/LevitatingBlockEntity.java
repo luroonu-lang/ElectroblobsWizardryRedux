@@ -185,6 +185,12 @@ public class LevitatingBlockEntity extends Entity {
         level().levelEvent(2001, pos, Block.getId(getBlockState()));
     }
 
+    /// Breaks the block in mid-air (the void opal's black hole does this), spilling anything inside it.
+    public void shatter() {
+        if (level().isClientSide || isRemoved()) return;
+        breakBlock(blockPosition());
+    }
+
     /// Drops what was inside the block (a chest's items, for example) so a broken block doesn't delete it.
     private void spillContents(BlockPos pos) {
         BlockState state = getBlockState();

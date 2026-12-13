@@ -114,6 +114,8 @@ public class TornadoConstruct extends ScaledConstructEntity {
 
         float damage = Spells.TORNADO.property(DefaultProperties.DAMAGE) * damageMultiplier;
         MagicDamageSource.causeMagicDamage(this, target, damage, EBDamageSources.SORCERY);
+        // Anchored players are still hurt but not lifted
+        if (!EntityUtil.canEntityBeMoved(getCaster(), target)) return;
         target.setDeltaMovement(dx, velY + Spells.TORNADO.property(DefaultProperties.ACCELERATION), dz);
 
         if (target instanceof ServerPlayer sp)
