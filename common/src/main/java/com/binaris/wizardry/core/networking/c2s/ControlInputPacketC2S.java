@@ -3,6 +3,7 @@ package com.binaris.wizardry.core.networking.c2s;
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.api.content.item.ICastItem;
+import com.binaris.wizardry.content.item.artifact.ResurrectionAmulet;
 import com.binaris.wizardry.content.menu.ArcaneWorkbenchMenu;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.networking.abst.Message;
@@ -72,6 +73,9 @@ public class ControlInputPacketC2S implements Message {
                 break;
             case POSSESSION_PROJECTILE:
                 Possession.shootProjectile(player);
+                break;
+            case RESURRECT_BUTTON:
+                ResurrectionAmulet.resurrect(player);
                 break;
         }
     }

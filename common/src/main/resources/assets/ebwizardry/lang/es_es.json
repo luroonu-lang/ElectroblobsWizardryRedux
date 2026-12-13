@@ -546,6 +546,7 @@
   "spell.ebwizardry.resurrection.resurrect_self": "%s volvió a la vida",
   "spell.ebwizardry.resurrection.button_wait": "Resucitar (%ss)",
   "spell.ebwizardry.resurrection.button_ready": "Resucitar",
+  "spell.ebwizardry.resurrection.cannot_cast": "Tu varita no puede lanzar resurrección ahora mismo",
   "spell.ebwizardry.ojospocos": "Ojospocos",
   "spell.ebwizardry.ojospocos.desc": "Los Enderman ahora te pertenecen",
   "entity.ebwizardry.minion_name": "Esbirro %2$s de %1$s",

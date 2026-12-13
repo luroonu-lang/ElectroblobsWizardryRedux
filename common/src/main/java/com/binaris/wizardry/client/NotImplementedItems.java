@@ -7,7 +7,6 @@ import java.util.List;
 
 public final class NotImplementedItems {
     static List<Item> ITEMS = List.of(
-            EBItems.AMULET_RESURRECTION.get(),
             EBItems.WIZARD_HANDBOOK.get()
     );
 

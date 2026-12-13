@@ -8,10 +8,12 @@ import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
+import com.binaris.wizardry.content.item.artifact.ResurrectionAmulet;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
+import com.binaris.wizardry.setup.registries.Spells;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -30,9 +32,10 @@ import java.util.Comparator;
 /// closes their death screen, keeps or clears the inventory as the keepInventory rule says (their items were
 /// dropped when they died), and lets other mods react to the respawn; they are then moved back to where they died.
 ///
+/// The amulet of the immortal lets a player cast this on themselves from the death screen, see [ResurrectionAmulet].
+///
 /// Not ported: the sparkles over dead allies while holding a wand with this spell (the client removes a dead
-/// player's entity after a second, so there is nothing to draw them at) and the amulet of the immortal, which needs
-/// a button on the death screen.
+/// player's entity after a second, so there is nothing to draw them at).
 public class Resurrection extends Spell {
     /// How long an ally has to have been dead, in ticks, before they can be resurrected.
     public static final SpellProperty<Integer> WAIT_TIME = SpellProperty.intProperty("wait_time", 200);
@@ -57,21 +60,30 @@ public class Resurrection extends Spell {
 
         if (deadAlly == null) return false;
 
-        ServerLevel level = deadAlly.serverLevel();
-        Vec3 pos = deadAlly.position();
-        float yRot = deadAlly.getYRot();
-        float xRot = deadAlly.getXRot();
-
-        ServerPlayer revived = server.getPlayerList().respawn(deadAlly, false);
-        revived.teleportTo(level, pos.x, pos.y, pos.z, yRot, xRot);
-        revived.setHealth(revived.getMaxHealth() / 2);
-
-        spawnParticles(level, revived);
-        playSound(level, revived, 0, -1);
+        ServerPlayer revived = revive(deadAlly);
 
         server.getPlayerList().broadcastSystemMessage(Component.translatable("spell.ebwizardry.resurrection.resurrect_ally",
                 revived.getDisplayName(), caster.getDisplayName()), false);
         return true;
+    }
+
+    /// Brings a dead player back where they died with half their health, and returns the new player entity (the
+    /// server replaces the player entity on respawn, so the old one must not be used after this).
+    public static ServerPlayer revive(ServerPlayer deadPlayer) {
+        ServerLevel level = deadPlayer.serverLevel();
+        Vec3 pos = deadPlayer.position();
+        float yRot = deadPlayer.getYRot();
+        float xRot = deadPlayer.getXRot();
+
+        ServerPlayer revived = deadPlayer.server.getPlayerList().respawn(deadPlayer, false);
+        // The respawn button handler does this in vanilla: the connection must control the new player entity
+        revived.connection.player = revived;
+        revived.teleportTo(level, pos.x, pos.y, pos.z, yRot, xRot);
+        revived.setHealth(revived.getMaxHealth() / 2);
+
+        spawnParticles(level, revived);
+        ((Resurrection) Spells.RESURRECTION).playSound(level, revived, 0, -1);
+        return revived;
     }
 
     private static void spawnParticles(ServerLevel level, Player player) {
