@@ -1185,14 +1185,6 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
-    "snowball": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:snowball"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
     "spark_bomb": {
       "conditions": {
         "spell": {
@@ -1500,9 +1492,6 @@
   "requirements": [
     [
       "magic_missile"
-    ],
-    [
-      "snowball"
     ],
     [
       "smoke_bomb"
