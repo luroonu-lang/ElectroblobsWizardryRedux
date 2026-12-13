@@ -40,6 +40,7 @@ public final class WizardryFabricClient implements ClientModInitializer {
             reg.register(p.get(), f::apply);
         });
 
+        HudRenderCallback.EVENT.register((guiGraphics, delta) -> ScreenOverlays.render(guiGraphics, guiGraphics.guiWidth(), guiGraphics.guiHeight()));
         HudRenderCallback.EVENT.register(((guiGraphics, delta) -> SpellGUIDisplay.draw(guiGraphics, guiGraphics.pose(), delta)));
 
         EBRenderers.createEntityLayers((layer, supplier) -> EntityModelLayerRegistry.registerModelLayer(layer, supplier::get));

@@ -38,6 +38,7 @@
     "invoker.SpawnPlacementsInvoker"
   ],
   "client": [
+    "client.AbstractClientPlayerMixin",
     "ClientLevelMixin",
     "HumanoidModelMixin",
     "MinecraftMixin",

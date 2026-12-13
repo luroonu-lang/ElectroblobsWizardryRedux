@@ -20,6 +20,7 @@ import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.entity.living.IceWraith;
 import com.binaris.wizardry.content.entity.living.LightningWraith;
 import com.binaris.wizardry.content.entity.living.ShadowWraith;
@@ -401,7 +402,10 @@ public class Possession extends RaySpell {
             if (mob != null) {
                 live.remove(player);
                 player.refreshDimensions();
-                if (player.level().isClientSide) spawnPossessionParticles(player);
+                if (player.level().isClientSide) {
+                    spawnPossessionParticles(player);
+                    ScreenOverlays.playBlinkEffect(player);
+                }
             }
             return null;
         }
@@ -413,7 +417,10 @@ public class Possession extends RaySpell {
             // Attribute modifiers are transient, so they're gone after logging in or a restart
             if (!player.level().isClientSide) applyAttributes(player, mob);
             player.refreshDimensions();
-            if (player.level().isClientSide) spawnPossessionParticles(player);
+            if (player.level().isClientSide) {
+                spawnPossessionParticles(player);
+                ScreenOverlays.playBlinkEffect(player);
+            }
         }
         return mob;
     }

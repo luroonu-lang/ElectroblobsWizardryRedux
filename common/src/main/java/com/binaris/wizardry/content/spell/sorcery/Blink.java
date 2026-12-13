@@ -11,6 +11,7 @@ import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.api.content.util.RayTracer;
 import com.binaris.wizardry.api.content.util.VecUtils;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.setup.registries.EBItems;
@@ -64,6 +65,7 @@ public class Blink extends Spell {
                 this.playSound(world, caster, ctx.castingTicks(), -1);
                 if (!teleportMount && caster.isPassenger()) caster.stopRiding();
                 if (!world.isClientSide) toTeleport.teleportTo(vec.x, vec.y, vec.z);
+                else ScreenOverlays.playBlinkEffect(caster);
                 this.playSound(world, caster, ctx.castingTicks(), -1);
                 return true;
             }

@@ -5,6 +5,7 @@ import com.binaris.wizardry.api.content.event.EBLivingHurtEvent;
 import com.binaris.wizardry.api.content.event.EBLivingTick;
 import com.binaris.wizardry.api.content.effect.MagicMobEffect;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.effect.FrostStepEffect;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
@@ -111,6 +112,10 @@ public abstract class LivingEntityMixin {
     private void EBWIZARDRY$syncMagicEffectAdded(MobEffectInstance instance, Entity source, CallbackInfo ci) {
         // This already includes the needed checks in the method
         MagicEffectSync.sendToTracking(livingEntity, instance, MagicEffectSyncS2C.Action.ADD);
+        // Only reached on the client side, so the client class is never loaded on a dedicated server
+        if (livingEntity.level().isClientSide && ScreenOverlays.blinksOnApply(instance.getEffect())) {
+            ScreenOverlays.playBlinkEffect(livingEntity);
+        }
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
