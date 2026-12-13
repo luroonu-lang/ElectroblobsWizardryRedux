@@ -314,6 +314,7 @@ public final class EBItems {
     public static final DeferredObject<Item> AMULET_CHANNELING = necklaceArtifact("amulet_channeling", Rarity.RARE, new ChannelingAmuletEffect());
     public static final DeferredObject<Item> AMULET_FIRE_CLOAKING = necklaceArtifact("amulet_fire_cloaking", Rarity.RARE, new FireCloakingAmuletEffect());
     public static final DeferredObject<Item> AMULET_FIRE_PROTECTION = necklaceArtifact("amulet_fire_protection", Rarity.UNCOMMON, changeDamageIfSource(EBDamageSources.FIRE, -0.3F, SpellModifiers.Operation.MULTIPLY_TOTAL));
+    public static final DeferredObject<Item> AMULET_GLIDE = necklaceArtifact("amulet_glide", Rarity.EPIC, new GlideAmuletEffect());
     public static final DeferredObject<Item> AMULET_FROST_WARDING = necklaceArtifact("amulet_frost_warding", Rarity.RARE, new FrostWardingAmuletEffect());
     public static final DeferredObject<Item> AMULET_ICE_IMMUNITY = necklaceArtifact("amulet_ice_immunity", Rarity.EPIC, null);
     public static final DeferredObject<Item> AMULET_ICE_PROTECTION = necklaceArtifact("amulet_ice_protection", Rarity.UNCOMMON, changeDamageIfSource(EBDamageSources.FROST, -0.3F, SpellModifiers.Operation.MULTIPLY_TOTAL));
