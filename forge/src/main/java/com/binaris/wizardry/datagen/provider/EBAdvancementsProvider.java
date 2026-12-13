@@ -6,6 +6,7 @@ import com.binaris.wizardry.api.content.item.ArtifactItem;
 import com.binaris.wizardry.api.content.spell.Spell;
 import com.binaris.wizardry.content.advancement.SpellCastTrigger;
 import com.binaris.wizardry.content.advancement.WizardryAdvancementTrigger;
+import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.*;
 import net.minecraft.advancements.Advancement;
@@ -101,7 +102,8 @@ public class EBAdvancementsProvider implements ForgeAdvancementProvider.Advancem
 
         Advancement.Builder allSpellsBuilder = Advancement.Builder.advancement().parent(master).display(EBItems.SPELL_BOOK.get(), Component.translatable("advancement.ebwizardry.all_spells"), Component.translatable("advancement.ebwizardry.all_spells.desc"), null, FrameType.CHALLENGE, true, true, false).requirements(RequirementsStrategy.AND);
         for (Spell spell : Services.REGISTRY_UTIL.getSpells()) {
-            if (spell == Spells.NONE) continue;
+            // Sensible spells aren't registered outside development, so naming one would stop the advancement loading
+            if (spell == Spells.NONE || spell.property(DefaultProperties.SENSIBLE)) continue;
             allSpellsBuilder.addCriterion(spell.getLocation().getPath(), SpellCastTrigger.TriggerInstance.castSpell(spell));
         }
         allSpellsBuilder.save(consumer, WizardryMainMod.location("all_spells"), existingFileHelper);

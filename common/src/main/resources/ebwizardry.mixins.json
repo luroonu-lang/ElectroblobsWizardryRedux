@@ -32,7 +32,6 @@
     "accessor.BlazeAccessor",
     "accessor.CriteriaAccessor",
     "accessor.FallingBlockEntityAccessor",
-    "accessor.ItemPropertiesAccessor",
     "accessor.MerchantMenuAccessor",
     "accessor.MobGoalsAccessor",
     "accessor.RCBEAccessor",
@@ -41,6 +40,7 @@
   ],
   "client": [
     "client.AbstractClientPlayerMixin",
+    "accessor.ItemPropertiesAccessor",
     "ClientLevelMixin",
     "HumanoidModelMixin",
     "MinecraftMixin",

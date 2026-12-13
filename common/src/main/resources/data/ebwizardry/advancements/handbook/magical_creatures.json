@@ -112,14 +112,6 @@
         ]
       }
     },
-    "silverfish_swarm": {
-      "trigger": "ebwizardry:cast_spell",
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:silverfish_swarm"
-        }
-      }
-    },
     "spider_swarm": {
       "trigger": "ebwizardry:cast_spell",
       "conditions": {
@@ -141,14 +133,6 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:summon_blaze"
-        }
-      }
-    },
-    "summon_ice_giant": {
-      "trigger": "ebwizardry:cast_spell",
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:summon_ice_giant"
         }
       }
     },
@@ -267,11 +251,9 @@
       "ice_giant",
       "shadow_wraith",
       "storm_elemental",
-      "silverfish_swarm",
       "spider_swarm",
       "vex_swarm",
       "summon_blaze",
-      "summon_ice_giant",
       "summon_ice_wraith",
       "summon_iron_golem",
       "summon_lightning_wraith",

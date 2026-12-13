@@ -89,14 +89,6 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
-    "block_surprise": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:block_surprise"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
     "boulder": {
       "conditions": {
         "spell": {
@@ -157,14 +149,6 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:combustion_rune"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
-    "conjure_armor": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:conjure_armor"
         }
       },
       "trigger": "ebwizardry:cast_spell"
@@ -889,14 +873,6 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
-    "lightning_pulse": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:lightning_pulse"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
     "lightning_ray": {
       "conditions": {
         "spell": {
@@ -1001,14 +977,6 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
-    "ojospocos": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:ojospocos"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
     "paralysis": {
       "conditions": {
         "spell": {
@@ -1037,14 +1005,6 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:plague_of_darkness"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
-    "player_hand": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:player_hand"
         }
       },
       "trigger": "ebwizardry:cast_spell"
@@ -1185,14 +1145,6 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
-    "silverfish_swarm": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:silverfish_swarm"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
     "sixth_sense": {
       "conditions": {
         "spell": {
@@ -1293,14 +1245,6 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:summon_blaze"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
-    "summon_ice_giant": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:summon_ice_giant"
         }
       },
       "trigger": "ebwizardry:cast_spell"
@@ -1525,14 +1469,6 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:withering_totem"
-        }
-      },
-      "trigger": "ebwizardry:cast_spell"
-    },
-    "wizard_hand": {
-      "conditions": {
-        "spell": {
-          "spell": "ebwizardry:wizard_hand"
         }
       },
       "trigger": "ebwizardry:cast_spell"
@@ -1866,19 +1802,10 @@
       "greater_telekinesis"
     ],
     [
-      "lightning_pulse"
-    ],
-    [
-      "block_surprise"
-    ],
-    [
       "summon_zombie"
     ],
     [
       "summon_snow_golem"
-    ],
-    [
-      "ojospocos"
     ],
     [
       "flamecatcher"
@@ -1899,16 +1826,10 @@
       "conjure_bow"
     ],
     [
-      "conjure_armor"
-    ],
-    [
       "summon_blaze"
     ],
     [
       "spider_swarm"
-    ],
-    [
-      "silverfish_swarm"
     ],
     [
       "shockwave"
@@ -2112,9 +2033,6 @@
       "arcane_jammer"
     ],
     [
-      "summon_ice_giant"
-    ],
-    [
       "ray_of_purification"
     ],
     [
@@ -2134,12 +2052,6 @@
     ],
     [
       "ice_age"
-    ],
-    [
-      "player_hand"
-    ],
-    [
-      "wizard_hand"
     ]
   ],
   "sends_telemetry_event": true
