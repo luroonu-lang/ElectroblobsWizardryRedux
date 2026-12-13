@@ -3,7 +3,6 @@ package com.binaris.wizardry.content.effect;
 import com.binaris.wizardry.api.content.effect.CurseMobEffect;
 import com.binaris.wizardry.api.content.event.SpellCastEvent;
 import com.binaris.wizardry.core.MobEffectContext;
-import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.EBSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +29,9 @@ public class ArcaneJammerMobEffect extends CurseMobEffect {
         random.setSeed(event.getLevel().getGameTime() / UPDATE_INTERVAL);
         random.nextInt(2);
 
-        if(random.nextInt(event.getCaster().getEffect(EBMobEffects.ARCANE_JAMMER.get()).getAmplifier() + 2) > 0){
+        // The instance being handled, since another effect's handler may have removed it from the caster already; and
+        // never below 0, since amplifiers over 127 load back negative and nextInt(0) would crash the game
+        if(random.nextInt(Math.max(0, context.getEffect().getAmplifier()) + 2) > 0){
             event.setCanceled(true);
 
             event.getLevel().playSound(event.getCaster(), event.getCaster().blockPosition(), EBSounds.MISC_SPELL_FAIL.get(), SoundSource.MASTER, 1.0F, 1.0F);

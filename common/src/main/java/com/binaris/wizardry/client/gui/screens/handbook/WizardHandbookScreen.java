@@ -1,5 +1,6 @@
 package com.binaris.wizardry.client.gui.screens.handbook;
 
+import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.core.config.EBClientConfig;
 import com.binaris.wizardry.setup.registries.EBSounds;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -83,14 +84,26 @@ public class WizardHandbookScreen extends Screen {
         HandbookData.recipes.values().forEach(HandbookRecipe::clearInstances);
         HandbookData.contentsList.values().forEach(HandbookContents::reset);
 
-        for (HandbookSection section : HandbookData.sections.values()) {
-            if (section.isUnlocked()) {
-                pageCount = section.format(this.font, pageCount, left, top);
-                section.getButtons().forEach(this::addRenderableWidget);
+        try {
+            for (HandbookSection section : HandbookData.sections.values()) {
+                if (section.isUnlocked()) {
+                    pageCount = section.format(this.font, pageCount, left, top);
+                    section.getButtons().forEach(this::addRenderableWidget);
+                }
             }
-        }
 
-        HandbookData.contentsList.values().forEach(contents -> contents.getButtons().forEach(this::addRenderableWidget));
+            HandbookData.contentsList.values().forEach(contents -> contents.getButtons().forEach(this::addRenderableWidget));
+        } catch (RuntimeException e) {
+            // A broken image, recipe or link id (from a resource pack's handbook, for example) only shows up here:
+            // letting it out of init() would crash the game, so show the load error instead
+            EBLogger.error("Failed to lay out the wizard's handbook: {}", e.toString());
+            HandbookData.unload();
+            clearWidgets();
+            bookmark = null;
+            pageCount = 1;
+            currentPage = 0;
+            return;
+        }
 
         // Resizing re-runs this, so keep the page in range
         currentPage = Math.min(currentPage, lastPage());

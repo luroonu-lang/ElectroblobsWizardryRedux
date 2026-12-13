@@ -68,7 +68,10 @@ class HandbookContents {
 
             int nameWidth = font.width(entry.title);
             StringBuilder dotsAndNumber = new StringBuilder(" " + entry.startPage);
-            while (!separator.isEmpty() && font.width(dotsAndNumber.toString()) < HandbookData.PAGE_WIDTH - nameWidth - 2) {
+            // Bounded: a separator that adds no width (only a formatting code, for example) would never fill the line
+            // and freeze the game
+            for (int n = 0; n < HandbookData.PAGE_WIDTH && !separator.isEmpty()
+                    && font.width(dotsAndNumber.toString()) < HandbookData.PAGE_WIDTH - nameWidth - 2; n++) {
                 dotsAndNumber.insert(0, separator);
             }
 

@@ -145,6 +145,16 @@ public final class HandbookData {
         return Minecraft.getInstance().getLanguageManager().getSelected().equals(loadedLanguage);
     }
 
+    /// Throws the loaded handbook away, so that the screen shows the load error instead of a broken book. Used when
+    /// laying the pages out finds a broken reference, which parsing the file doesn't check.
+    static void unload() {
+        loadedLanguage = null;
+        sections.clear();
+        contentsList.clear();
+        images.clear();
+        recipes.clear();
+    }
+
     /// Parses the handbook file for the current language
     ///
     /// @return whether it was loaded successfully

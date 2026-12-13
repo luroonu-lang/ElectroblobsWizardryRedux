@@ -43,7 +43,7 @@ public class FrostRay extends RaySpell {
                 property(DefaultProperties.EFFECT_DURATION),
                 property(DefaultProperties.EFFECT_STRENGTH)));
 
-        if (ctx.castingTicks() % target.invulnerableDuration == 1) {
+        if (target.invulnerableDuration > 0 && ctx.castingTicks() % target.invulnerableDuration == 1) {
             float damage = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE));
             if (target instanceof Blaze || target instanceof MagmaCube) damage *= 2;
 

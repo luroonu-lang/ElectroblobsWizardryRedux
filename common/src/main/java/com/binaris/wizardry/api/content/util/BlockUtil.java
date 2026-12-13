@@ -255,7 +255,8 @@ public final class BlockUtil {
     /// @param radius The radius of the sphere
     /// @return A list of BlockPos in a sphere around the center position
     public static List<BlockPos> getBlockSphere(BlockPos centre, double radius) {
-        List<BlockPos> sphere = new ArrayList<>((int) Math.pow(radius, 3));
+        // The capacity is only a hint: clamped so a negative radius (from a data file or a modifier) doesn't throw
+        List<BlockPos> sphere = new ArrayList<>((int) Mth.clamp(Math.pow(radius, 3), 0, 65536));
 
         for (int i = -(int) radius; i <= radius; i++) {
             float r1 = Mth.sqrt((float) (radius * radius - i * i));

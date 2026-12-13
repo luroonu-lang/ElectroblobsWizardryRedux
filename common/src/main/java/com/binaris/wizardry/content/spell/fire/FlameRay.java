@@ -31,7 +31,8 @@ public class FlameRay extends RaySpell {
 
     @Override
     protected boolean onEntityHit(CastContext ctx, EntityHitResult entityHit, Vec3 origin) {
-        if (entityHit.getEntity() instanceof LivingEntity target && ctx.castingTicks() % target.invulnerableDuration == 1) {
+        if (entityHit.getEntity() instanceof LivingEntity target && target.invulnerableDuration > 0
+                && ctx.castingTicks() % target.invulnerableDuration == 1) {
             target.setSecondsOnFire((int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))));
             DamageSource source = ctx.caster() != null ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.FIRE)
                     : target.damageSources().magic();

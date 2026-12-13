@@ -173,7 +173,8 @@ public class MinionSpell<T extends Mob> extends Spell {
 
         int spawned = 0;
         for (int i = 0; i < property(DefaultProperties.MINION_COUNT); i++) {
-            int range = property(DefaultProperties.SUMMON_RADIUS);
+            // At least 1: the radius comes from data files, and a 0 would make nextInt(0) below crash the server
+            int range = Math.max(1, property(DefaultProperties.SUMMON_RADIUS));
             BlockPos pos = BlockUtil.findNearbyFloorSpace(ctx.caster(), range, range * 2);
 
             if (flying) {

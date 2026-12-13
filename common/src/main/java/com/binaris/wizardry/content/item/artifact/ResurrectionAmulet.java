@@ -175,7 +175,8 @@ public final class ResurrectionAmulet {
 
     private static boolean isMarked(ItemStack stack) {
         CompoundTag tag = stack.getTag();
-        return tag != null && tag.getBoolean(IMMORTAL_TAG);
+        // Only wands count: creative players can put the tag on any item, and resurrect() casts it to ICastItem
+        return stack.getItem() instanceof ICastItem && tag != null && tag.getBoolean(IMMORTAL_TAG);
     }
 
     private static void unmark(ItemStack stack) {

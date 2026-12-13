@@ -75,7 +75,7 @@ public class BubbleConstruct extends MagicConstructEntity {
         this.move(MoverType.SELF, new Vec3(0, 0.03, 0));
 
         if (isDarkOrb()) {
-            if (currentRider != null && currentRider.tickCount % Spells.ENTRAPMENT.property(Entrapment.DAMAGE_INTERVAL) == 0) {
+            if (currentRider != null && currentRider.tickCount % Math.max(1, Spells.ENTRAPMENT.property(Entrapment.DAMAGE_INTERVAL)) == 0) {
                 MagicDamageSource.causeMagicDamage(this, currentRider, 1 * damageMultiplier, EBDamageSources.SORCERY);
             }
 
