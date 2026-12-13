@@ -108,3 +108,29 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash .github/scripts/report-failure.sh gradle.log "Errors: game tests (${{ matrix.loader }})"
+
+  # Publishes the jars of every green build of the port branch as a single rolling pre-release, replaced each time
+  release:
+    name: Publish pre-release
+    needs: [build, gametest]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/claude/lightning-spells'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: jars
+          path: jars
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          files=$(find jars -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar')
+          echo "$files"
+          gh release delete dev-build --yes --cleanup-tag || true
+          gh release create dev-build $files --prerelease --target "$GITHUB_SHA" \
+            --title "Dev build ${GITHUB_SHA::7} (untested)" \
+            --notes "Automatic build of commit $GITHUB_SHA from the claude/lightning-spells branch. It compiles and passes the game tests on both loaders, but it hasn't been tested in game: back up your worlds before using it."
