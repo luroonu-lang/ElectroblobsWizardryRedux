@@ -42,6 +42,7 @@
     "HumanoidModelMixin",
     "MinecraftMixin",
     "client.ConjureBarMixin",
+    "client.EntityRendererMixin",
     "client.ClientPacketListenerMixin",
     "client.EffectRenderingInventoryScreenMixin",
     "client.GuiMixin",

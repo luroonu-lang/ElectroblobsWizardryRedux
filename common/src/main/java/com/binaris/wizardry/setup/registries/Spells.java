@@ -186,6 +186,7 @@ public final class Spells {
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
     public static final Spell GRAPPLE;
+    public static final Spell MIRAGE;
     public static final Spell CELESTIAL_SMITE;
     public static final Spell THUNDERSTORM;
     public static final Spell GLIDE;
@@ -878,6 +879,14 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        MIRAGE = spell("mirage", () -> new BuffSpell(0.64f, 0.47f, 0.9f, EBMobEffects.MIRAGE).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.SORCERY, SpellTypes.ALTERATION, SpellAction.POINT_UP, 40, 10, 200)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.MIRAGE.get()), 400)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.MIRAGE.get()), 0)
+                        .build()
+        ));
 
         RESURRECTION = spell("resurrection", Resurrection::new);
 
