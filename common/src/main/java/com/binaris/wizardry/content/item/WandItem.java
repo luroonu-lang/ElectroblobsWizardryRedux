@@ -12,6 +12,7 @@ import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.util.*;
+import com.binaris.wizardry.content.MinionCommands;
 import com.binaris.wizardry.core.ClientSpellSoundManager;
 import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.core.config.EBServerConfig;
@@ -65,6 +66,9 @@ public class WandItem extends Item implements ICastItem, IManaItem, IWorkbenchIt
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        // Sneak-clicking a minion or a target for the selected minion replaces casting
+        if (MinionCommands.onWandUse(player)) return InteractionResultHolder.success(stack);
+
         Spell spell = CastItemDataHelper.getCurrentSpell(stack);
         if (spell == Spells.NONE) return InteractionResultHolder.pass(stack);
 
