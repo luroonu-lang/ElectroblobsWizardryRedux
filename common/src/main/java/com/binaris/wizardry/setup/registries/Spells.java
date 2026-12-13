@@ -211,7 +211,7 @@ public final class Spells {
     public static final Spell FOREST_OF_THORNS;
     public static final Spell SPEED_TIME;
     public static final Spell SLOW_TIME;
-    // resurrection
+    public static final Spell RESURRECTION;
     public static final Spell FROST_BARRIER;
     public static final Spell BLINDING_FLASH;
     public static final Spell ENRAGE;
@@ -878,6 +878,8 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        RESURRECTION = spell("resurrection", Resurrection::new);
 
         LIGHTNING_HAMMER = spell("lightning_hammer", LightningHammer::new);
 
