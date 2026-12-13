@@ -128,6 +128,8 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.BLACK_HOLE, BlackHoleRenderer::new);
         registerEntityRender(EBEntities.FORCEFIELD, ForcefieldRenderer::new);
         registerEntityRender(EBEntities.STORMCLOUD, BlankRenderer::new);
+        registerEntityRender(EBEntities.WITHERING_TOTEM, TotemRenderer.Withering::new);
+        registerEntityRender(EBEntities.RADIANT_TOTEM, TotemRenderer.Radiant::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }

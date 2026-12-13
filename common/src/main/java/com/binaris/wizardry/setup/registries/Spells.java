@@ -218,10 +218,10 @@ public final class Spells {
     public static final Spell MARK_SACRIFICE;
     public static final Spell PERMAFROST;
     public static final Spell STORMCLOUD;
-    // withering totem
+    public static final Spell WITHERING_TOTEM;
     public static final Spell FANGS;
     public static final Spell GUARDIAN_BEAM;
-    // radiant totem
+    public static final Spell RADIANT_TOTEM;
     public static final Spell FIRESTORM;
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
@@ -878,6 +878,10 @@ public final class Spells {
         SLIME = spell("slime", TrapSlime::new);
 
         GRAPPLE = spell("grapple", Grapple::new);
+
+        WITHERING_TOTEM = spell("withering_totem", WitheringTotem::new);
+
+        RADIANT_TOTEM = spell("radiant_totem", RadiantTotem::new);
 
         STORMCLOUD = spell("stormcloud", Stormcloud::new);
 
