@@ -85,7 +85,8 @@ public class Blink extends Spell {
 
         int x = Mth.floor(target.getX() + Mth.sin(angle) * radius);
         int z = Mth.floor(target.getZ() - Mth.cos(angle) * radius);
-        Integer y = BlockUtil.getNearestFloor(world, caster.blockPosition(), (int) radius);
+        // 1.12 searched the caster's own column and used that height at (x, z), which could leave it in mid-air
+        Integer y = BlockUtil.getNearestFloor(world, new BlockPos(x, caster.getBlockY(), z), (int) radius);
 
         if (world.isClientSide) spawnPortalParticles(world, caster, caster.getBbHeight());
 

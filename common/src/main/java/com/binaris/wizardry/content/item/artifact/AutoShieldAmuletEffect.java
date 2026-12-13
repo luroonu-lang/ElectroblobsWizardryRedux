@@ -6,6 +6,7 @@ import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.util.CastItemUtils;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.content.entity.ShieldEntity;
 import com.binaris.wizardry.content.item.ScrollItem;
 import com.binaris.wizardry.content.spell.healing.Shield;
 import com.binaris.wizardry.core.ArtifactEffectContext;
@@ -35,6 +36,11 @@ public class AutoShieldAmuletEffect implements IArtifactEffect {
             SpellModifiers modifiers = new SpellModifiers();
             PlayerCastContext ctx = new PlayerCastContext(level, player, InteractionHand.MAIN_HAND, 0, modifiers);
             if (!castItem.canCast(wand, Spells.SHIELD, ctx) || !Spells.SHIELD.cast(ctx)) return;
+
+            // The player may be channelling another spell, so the shield can't rely on isUsingItem() to expire:
+            // it's never ended by Shield.endCast, so give it a fixed lifetime
+            ShieldEntity shield = Shield.getShield(player);
+            if (shield != null) shield.setLifetime(Shield.AUTO_SHIELD_LIFETIME);
 
             if (wand.getItem() instanceof IManaItem manaItem) {
                 // The shield lasts about a second, so charge one second's worth of the continuous spell's cost

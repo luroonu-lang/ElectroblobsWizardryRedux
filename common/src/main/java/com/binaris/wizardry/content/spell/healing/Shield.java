@@ -27,7 +27,8 @@ import org.jetbrains.annotations.NotNull;
 /// own copy as the 1.12 version did.
 public class Shield extends Spell {
     public static final ISpellVar<ShieldEntity> SHIELD_KEY = new SpellVar<>(VarPersistence.NEVER);
-    private static final int AUTO_SHIELD_LIFETIME = 20;
+    /// How long a shield lasts when it isn't held up by a continuous cast (auto-shield amulet, commands...).
+    public static final int AUTO_SHIELD_LIFETIME = 20;
 
     /// @return the shield currently raised by the given player, or null if there's none.
     public static ShieldEntity getShield(Player player) {

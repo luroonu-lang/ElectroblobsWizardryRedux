@@ -14,6 +14,8 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -24,6 +26,7 @@ import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +39,7 @@ import java.util.UUID;
 
 /// A block picked up by greater telekinesis. It falls like a falling block, but while the spell holds it (see
 /// [#suspend()]) it won't settle back into the world. When it does land it puts itself back as a block, or breaks if
-/// it can't: it never drops as an item. Moving fast, it hurts and knocks back the creatures it hits.
+/// it can't: it never drops as an item, but a container spills its contents. Moving fast, it hurts and knocks back the creatures it hits.
 ///
 /// 1.12 extended the falling block entity and copied its update method; the 1.20 falling block keeps its block state
 /// private, so this is its own entity with the state synced, and the landing logic is a simpler version of the
@@ -171,13 +174,28 @@ public class LevitatingBlockEntity extends Entity {
             }
         } else {
             // Never drops the block; if it can't go back into the world it breaks
+            spillContents(pos);
             level().levelEvent(2001, pos, Block.getId(state));
         }
     }
 
     private void breakBlock(BlockPos pos) {
         discard();
+        spillContents(pos);
         level().levelEvent(2001, pos, Block.getId(getBlockState()));
+    }
+
+    /// Drops what was inside the block (a chest's items, for example) so a broken block doesn't delete it.
+    private void spillContents(BlockPos pos) {
+        BlockState state = getBlockState();
+        if (blockData == null || !(state.getBlock() instanceof EntityBlock entityBlock)) return;
+
+        BlockEntity blockEntity = entityBlock.newBlockEntity(pos, state);
+        if (blockEntity == null) return;
+        blockEntity.setLevel(level()); // Loot table containers need it to unpack their loot
+        blockEntity.load(blockData);
+        if (blockEntity instanceof Container container) Containers.dropContents(level(), this, container);
+        blockData = null;
     }
 
     private void hitEntities() {

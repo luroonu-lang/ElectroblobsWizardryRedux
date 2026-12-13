@@ -33,12 +33,13 @@ public class BlackHoleConstruct extends ScaledConstructEntity {
             randomiser[i] = random.nextInt(10);
             randomiser2[i] = random.nextInt(10);
         }
+        // Here rather than in the other constructor so the client, which uses this one, gets the same size
+        float radius = Spells.BLACK_HOLE.property(DefaultProperties.EFFECT_RADIUS);
+        this.setBaseSize(radius * 2, radius);
     }
 
     public BlackHoleConstruct(Level level) {
         this(EBEntities.BLACK_HOLE.get(), level);
-        float radius = Spells.BLACK_HOLE.property(DefaultProperties.EFFECT_RADIUS);
-        this.setBaseSize(radius * 2, radius);
     }
 
     @Override

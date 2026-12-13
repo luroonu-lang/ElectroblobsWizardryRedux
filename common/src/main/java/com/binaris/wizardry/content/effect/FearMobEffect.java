@@ -2,6 +2,7 @@ package com.binaris.wizardry.content.effect;
 
 import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.content.effect.MagicMobEffect;
+import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.core.MobEffectContext;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
 import net.minecraft.server.level.ServerLevel;
@@ -19,21 +20,19 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Map;
 import java.util.UUID;
-import java.util.WeakHashMap;
 
 /// Frightened creatures can't attack and run away from whoever scared them. The avoid distance grows with the
 /// amplifier. Target selection is blocked in `MobMixin`, like [MindTrickMobEffect].
 ///
-/// The 1.12.2 version kept the scarer's UUID in the entity's NBT. Here it's kept in memory only, since the effect is
-/// short-lived; after a restart the creature still can't attack but won't flee until it's scared again.
+/// The 1.12.2 version kept the scarer's UUID in the entity's NBT; here it's kept in the entity's tags, which are also
+/// saved with it, so the creature keeps fleeing after a restart.
 public class FearMobEffect extends MagicMobEffect {
     private static final double BASE_AVOID_DISTANCE = 16;
     private static final double AVOID_DISTANCE_PER_LEVEL = 4;
     private static final int RUN_AWAY_INTERVAL = 50;
 
-    private static final Map<LivingEntity, UUID> FEAR_SOURCES = new WeakHashMap<>();
+    private static final String FEAR_SOURCE_TAG = "ebwizardry.fear_source";
 
     public FearMobEffect() {
         super(MobEffectCategory.HARMFUL, 0xbd0100);
@@ -41,7 +40,7 @@ public class FearMobEffect extends MagicMobEffect {
 
     /// Records who the given creature is afraid of. Call this before adding the effect.
     public static void setFearSource(LivingEntity target, LivingEntity source) {
-        FEAR_SOURCES.put(target, source.getUUID());
+        EntityUtil.setUUIDTag(target, FEAR_SOURCE_TAG, source.getUUID());
     }
 
     /// Finds a random position away from `scarer` and sends `target` there, unless it's already heading somewhere far
@@ -76,7 +75,7 @@ public class FearMobEffect extends MagicMobEffect {
     public void removeAttributeModifiers(@NotNull LivingEntity entity, @NotNull AttributeMap attributes, int amplifier) {
         super.removeAttributeModifiers(entity, attributes, amplifier);
         // Also called when the effect is re-applied, in which case the source must be kept
-        if (!entity.hasEffect(this)) FEAR_SOURCES.remove(entity);
+        if (!entity.hasEffect(this)) EntityUtil.setUUIDTag(entity, FEAR_SOURCE_TAG, null);
     }
 
     @Override
@@ -92,7 +91,7 @@ public class FearMobEffect extends MagicMobEffect {
     }
 
     private static @Nullable LivingEntity getFearSource(LivingEntity target, ServerLevel level) {
-        UUID uuid = FEAR_SOURCES.get(target);
+        UUID uuid = EntityUtil.getUUIDTag(target, FEAR_SOURCE_TAG);
         if (uuid == null) return null;
         Entity entity = level.getEntity(uuid);
         return entity instanceof LivingEntity living && living.isAlive() ? living : null;

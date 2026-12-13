@@ -38,9 +38,25 @@ public class ParalysisMobEffect extends MagicMobEffect {
         if (entity instanceof Mob mob) updateNoAi(mob);
     }
 
-    /// Switches the mob's AI off while it has any effect that holds it in place (paralysis or frozen solid), and back on
-    /// once none is left. Vanilla has already added or removed the effect from the map when the hooks above run.
+    /// Entity tag marking a mob whose AI was switched off by one of these effects.
+    private static final String HELD_TAG = "ebwizardry.held";
+    /// Entity tag marking a held mob that already had no AI before (set by a command or a map maker), so it's kept.
+    private static final String HAD_NO_AI_TAG = "ebwizardry.had_no_ai";
+
+    /// Switches the mob's AI off while it has any effect that holds it in place (paralysis or frozen solid), and back to
+    /// what it was once none is left. Vanilla has already added or removed the effect from the map when the hooks above
+    /// run. Entity tags are saved with the mob, so this also works across restarts.
     public static void updateNoAi(Mob mob) {
-        mob.setNoAi(mob.hasEffect(EBMobEffects.PARALYSIS.get()) || mob.hasEffect(EBMobEffects.FROZEN_SOLID.get()));
+        boolean held = mob.hasEffect(EBMobEffects.PARALYSIS.get()) || mob.hasEffect(EBMobEffects.FROZEN_SOLID.get());
+        boolean wasHeld = mob.getTags().contains(HELD_TAG);
+
+        if (held && !wasHeld) {
+            mob.addTag(HELD_TAG);
+            if (mob.isNoAi()) mob.addTag(HAD_NO_AI_TAG);
+            mob.setNoAi(true);
+        } else if (!held && wasHeld) {
+            mob.removeTag(HELD_TAG);
+            mob.setNoAi(mob.removeTag(HAD_NO_AI_TAG));
+        }
     }
 }

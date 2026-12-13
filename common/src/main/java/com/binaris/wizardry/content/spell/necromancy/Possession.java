@@ -23,21 +23,29 @@ import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.entity.living.IceWraith;
 import com.binaris.wizardry.content.entity.living.LightningWraith;
 import com.binaris.wizardry.content.entity.living.ShadowWraith;
+import com.binaris.wizardry.content.entity.living.StormElemental;
 import com.binaris.wizardry.content.entity.projectile.DarknessOrbEntity;
 import com.binaris.wizardry.content.entity.projectile.IceShardEntity;
+import com.binaris.wizardry.content.entity.projectile.LightningDiscEntity;
 import com.binaris.wizardry.content.entity.projectile.MagicFireballEntity;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
 import com.binaris.wizardry.core.networking.c2s.ControlInputPacketC2S;
 import com.binaris.wizardry.core.platform.Services;
+import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.EBSounds;
 import com.binaris.wizardry.setup.registries.EBTags;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.binaris.wizardry.setup.registries.Spells;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -87,8 +95,12 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
@@ -121,6 +133,9 @@ public class Possession extends RaySpell {
     public static final IStoredSpellVar<CompoundTag> POSSESSEE_KEY = StoredSpellVar.ofNBT("possessee", VarPersistence.ALWAYS).setSynced();
     public static final IStoredSpellVar<Integer> TIMER_KEY = StoredSpellVar.ofInt("possessionTimer", VarPersistence.ALWAYS).setSynced().withTicker(Possession::update);
     public static final ISpellVar<Integer> SHOOT_COOLDOWN_KEY = new SpellVar<Integer>(VarPersistence.NEVER).withTicker((p, n) -> n == null ? 0 : Math.max(n - 1, 0));
+
+    /// Key in the possessee's saved data for the effects the player already had when the possession started.
+    private static final String POSSESSOR_EFFECTS_TAG = "ebwizardry:PossessorEffects";
 
     private static final UUID SPEED_MODIFIER = UUID.fromString("f65cfcaf-e7ec-4dfb-aa6c-711735d007e3");
     private static final UUID KNOCKBACK_MODIFIER = UUID.fromString("05529535-9bcf-42bb-8822-45f5ce6a8f08");
@@ -156,6 +171,22 @@ public class Possession extends RaySpell {
             snowball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, 1.6f, 1);
             return snowball;
         });
+        // The wraiths and the storm elemental extend Blaze, so they must come before it
+        addProjectile(IceWraith.class, player -> {
+            IceShardEntity shard = new IceShardEntity(player.level());
+            shard.aim(player, 1.6f);
+            return shard;
+        });
+        addProjectile(ShadowWraith.class, player -> {
+            DarknessOrbEntity orb = new DarknessOrbEntity(player.level());
+            orb.aim(player, 1.6f);
+            return orb;
+        });
+        addProjectile(StormElemental.class, player -> {
+            LightningDiscEntity disc = new LightningDiscEntity(player.level());
+            disc.aim(player, 1.6f);
+            return disc;
+        });
         addProjectile(Blaze.class, player -> {
             MagicFireballEntity fireball = new MagicFireballEntity(player.level());
             fireball.aim(player, 1.6f);
@@ -166,16 +197,6 @@ public class Possession extends RaySpell {
             LargeFireball fireball = new LargeFireball(player.level(), player, look.x, look.y, look.z, 1);
             fireball.setPos(player.getX() + look.x, player.getEyeY() + look.y, player.getZ() + look.z);
             return fireball;
-        });
-        addProjectile(IceWraith.class, player -> {
-            IceShardEntity shard = new IceShardEntity(player.level());
-            shard.aim(player, 1.6f);
-            return shard;
-        });
-        addProjectile(ShadowWraith.class, player -> {
-            DarknessOrbEntity orb = new DarknessOrbEntity(player.level());
-            orb.aim(player, 1.6f);
-            return orb;
         });
         addProjectile(Witch.class, player -> {
             Potion[] potions = {Potions.HARMING, Potions.POISON, Potions.SLOWNESS, Potions.WEAKNESS};
@@ -273,6 +294,13 @@ public class Possession extends RaySpell {
         target.ejectPassengers();
         target.setTarget(null);
         CompoundTag tag = saveMob(target);
+        // Remember the effects the player already had, so only the ones picked up while possessing go to the body
+        ListTag ownEffects = new ListTag();
+        for (MobEffectInstance effect : player.getActiveEffects()) {
+            ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect());
+            if (id != null) ownEffects.add(StringTag.valueOf(id.toString()));
+        }
+        tag.put(POSSESSOR_EFFECTS_TAG, ownEffects);
         target.discard(); // The creature lives on inside the player until the possession ends
 
         SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
@@ -315,6 +343,21 @@ public class Possession extends RaySpell {
         SERVER_POSSESSEES.remove(player);
 
         SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
+        CompoundTag possesseeTag = data.getVariable(POSSESSEE_KEY);
+        Set<String> ownEffects = new HashSet<>();
+        if (possesseeTag != null) {
+            ListTag list = possesseeTag.getList(POSSESSOR_EFFECTS_TAG, Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) ownEffects.add(list.getString(i));
+        }
+        // Effects picked up while possessing belong to the body; slow time is never transferred
+        List<MobEffectInstance> gained = new ArrayList<>();
+        for (MobEffectInstance effect : player.getActiveEffects()) {
+            ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect());
+            if (id != null && !ownEffects.contains(id.toString()) && effect.getEffect() != EBMobEffects.SLOW_TIME.get()) {
+                gained.add(new MobEffectInstance(effect));
+            }
+        }
+
         data.setVariable(POSSESSEE_KEY, null);
         data.setVariable(TIMER_KEY, 0);
         data.sync();
@@ -332,8 +375,7 @@ public class Possession extends RaySpell {
             released = createMob(saveMob(victim), level);
             if (released != null) {
                 released.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
-                // Effects picked up while possessing belong to the body
-                for (MobEffectInstance effect : player.getActiveEffects()) released.addEffect(new MobEffectInstance(effect));
+                for (MobEffectInstance effect : gained) released.addEffect(effect);
                 // It keeps its UUID, which the level should have forgotten when it was discarded; if not, a new one
                 // makes sure the creature is never lost
                 if (!level.addFreshEntity(released)) {
@@ -342,7 +384,7 @@ public class Possession extends RaySpell {
                 }
             }
         }
-        player.removeAllEffects();
+        for (MobEffectInstance effect : gained) player.removeEffect(effect.getEffect());
 
         playSound(player, EBSounds.SPELL_POSSESSION_END.get());
         return released;
@@ -368,6 +410,8 @@ public class Possession extends RaySpell {
             mob = createMob(tag, player.level());
             if (mob == null) return null;
             live.put(player, mob);
+            // Attribute modifiers are transient, so they're gone after logging in or a restart
+            if (!player.level().isClientSide) applyAttributes(player, mob);
             player.refreshDimensions();
             if (player.level().isClientSide) spawnPossessionParticles(player);
         }
@@ -523,14 +567,20 @@ public class Possession extends RaySpell {
 
         if (possessee instanceof LightningWraith) {
             Spells.ARC.cast(new PlayerCastContext(player.level(), player, InteractionHand.MAIN_HAND, 0, new SpellModifiers()));
+            return;
         }
 
-        for (Map.Entry<Class<? extends Mob>, Function<Player, ? extends Projectile>> entry : PROJECTILES.entrySet()) {
-            if (entry.getKey().isInstance(possessee)) {
-                player.level().addFreshEntity(entry.getValue().apply(player));
-                break;
+        // An exact match first, then the first registered superclass
+        Function<Player, ? extends Projectile> factory = PROJECTILES.get(possessee.getClass());
+        if (factory == null) {
+            for (Map.Entry<Class<? extends Mob>, Function<Player, ? extends Projectile>> entry : PROJECTILES.entrySet()) {
+                if (entry.getKey().isInstance(possessee)) {
+                    factory = entry.getValue();
+                    break;
+                }
             }
         }
+        if (factory != null) player.level().addFreshEntity(factory.apply(player));
     }
 
     // ================================================ Events ================================================

@@ -38,8 +38,8 @@ public class MirageMobEffect extends MagicMobEffect {
         return entity instanceof LivingEntity living && living.hasEffect(EBMobEffects.MIRAGE.get());
     }
 
-    /// The offset the entity is drawn at, or zero if it has no mirage. Always the same between jumps, and the same
-    /// for every client.
+    /// The offset the entity is drawn at, or zero if it has no mirage. Always the same between jumps; each client
+    /// counts the entity's ticks from when it first saw it, so different players may see it in different places.
     public static Vec3 getRenderOffset(Entity entity) {
         if (!hasMirage(entity)) return Vec3.ZERO;
         RANDOM.setSeed(entity.tickCount / BLINK_PERIOD_1 + entity.tickCount / BLINK_PERIOD_2 + entity.getId() * 31L);

@@ -469,4 +469,30 @@ public final class EntityUtil {
     private EntityUtil() {
         // Prevent instantiation
     }
+
+    /// Stores a UUID in the entity's tags (which are saved with it) under the given key, replacing any previous one, or
+    /// removes it if `id` is null. Used to remember who caused an effect across restarts without a data attachment.
+    public static void setUUIDTag(Entity entity, String key, @Nullable UUID id) {
+        String prefix = key + ":";
+        for (String tag : new ArrayList<>(entity.getTags())) {
+            if (tag.startsWith(prefix)) entity.removeTag(tag);
+        }
+        if (id != null) entity.addTag(prefix + id);
+    }
+
+    /// Reads a UUID stored with [#setUUIDTag(Entity, String, UUID)], or returns null if there's none.
+    @Nullable
+    public static UUID getUUIDTag(Entity entity, String key) {
+        String prefix = key + ":";
+        for (String tag : entity.getTags()) {
+            if (tag.startsWith(prefix)) {
+                try {
+                    return UUID.fromString(tag.substring(prefix.length()));
+                } catch (IllegalArgumentException e) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
 }

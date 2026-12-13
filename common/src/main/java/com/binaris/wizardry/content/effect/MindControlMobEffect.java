@@ -25,22 +25,20 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
-import java.util.WeakHashMap;
 
 /// Mind-controlled mobs fight for whoever controls them: they only target creatures the controller is allowed to
 /// attack, and look for a new one when they have none. Retargeting is hooked into `Mob#setTarget` in `MobMixin`
 /// (replacing the 1.12.2 `LivingSetAttackTargetEvent` handler). If the controller has the Ring of the Psychic, the
 /// control can spread to nearby creatures.
 ///
-/// Like [FearMobEffect], the controller is kept in memory instead of NBT: after a restart the creature just forgets
-/// its target until the effect wears off.
+/// The controller's UUID is kept in the creature's entity tags, which are saved with it like 1.12's entity NBT, so the
+/// control carries on after a restart. If the controller can't be found, the creature acts like it's under mind trick.
 public class MindControlMobEffect extends MagicMobEffect {
     private static final int RETARGET_INTERVAL = 50;
     private static final double SPREAD_RADIUS = 3;
 
-    private static final Map<LivingEntity, UUID> CONTROLLERS = new WeakHashMap<>();
+    private static final String CONTROLLER_TAG = "ebwizardry.mind_controller";
 
     public MindControlMobEffect() {
         super(MobEffectCategory.HARMFUL, 0x320b44);
@@ -57,7 +55,7 @@ public class MindControlMobEffect extends MagicMobEffect {
     /// Puts the target under the controller's command for the given number of ticks.
     public static void startControlling(Mob target, LivingEntity controller, int duration) {
         if (target.level().isClientSide) return;
-        CONTROLLERS.put(target, controller.getUUID());
+        EntityUtil.setUUIDTag(target, CONTROLLER_TAG, controller.getUUID());
         target.addEffect(new MobEffectInstance(EBMobEffects.MIND_CONTROL.get(), duration, 0), controller);
     }
 
@@ -96,7 +94,7 @@ public class MindControlMobEffect extends MagicMobEffect {
     }
 
     private static @Nullable LivingEntity getController(LivingEntity entity) {
-        UUID uuid = CONTROLLERS.get(entity);
+        UUID uuid = EntityUtil.getUUIDTag(entity, CONTROLLER_TAG);
         if (uuid == null || !(entity.level() instanceof ServerLevel level)) return null;
         Entity controller = level.getEntity(uuid);
         return controller instanceof LivingEntity living && living.isAlive() ? living : null;
@@ -129,7 +127,7 @@ public class MindControlMobEffect extends MagicMobEffect {
         super.removeAttributeModifiers(entity, attributes, amplifier);
         // Also called when the effect is re-applied, in which case the control carries on
         if (entity.hasEffect(this)) return;
-        CONTROLLERS.remove(entity);
+        EntityUtil.setUUIDTag(entity, CONTROLLER_TAG, null);
         if (entity instanceof Mob mob) {
             mob.setTarget(null);
             mob.setLastHurtByMob(null);
