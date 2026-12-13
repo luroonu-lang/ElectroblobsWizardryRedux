@@ -263,6 +263,10 @@ public class WizardryForgeEvents {
                 register(event, EBSounds::register);
             else if (event.getRegistryKey() == Registries.LOOT_FUNCTION_TYPE)
                 register(event, EBLootFunctions::register);
+            else if (event.getRegistryKey() == Registries.STRUCTURE_TYPE)
+                register(event, EBStructureTypes::registerStructureTypes);
+            else if (event.getRegistryKey() == Registries.STRUCTURE_PROCESSOR)
+                register(event, EBStructureTypes::registerProcessorTypes);
             else if (event.getRegistryKey() == Registries.ENCHANTMENT)
                 register(event, EBEnchantments::register);
             else if (event.getRegistryKey() == Registries.MENU)

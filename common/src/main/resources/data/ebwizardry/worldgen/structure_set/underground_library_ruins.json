@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "ebwizardry:underground_library_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 13012834,
+    "separation": 8,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "processors": [
+    {
+      "processor_type": "ebwizardry:library_ruins",
+      "mossiness": 0.6,
+      "keep_caves_open": true
+    }
+  ]
+}

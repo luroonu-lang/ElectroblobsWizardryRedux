@@ -1,0 +1,8 @@
+{
+  "processors": [
+    {
+      "processor_type": "ebwizardry:library_ruins",
+      "mossiness": 0.4
+    }
+  ]
+}

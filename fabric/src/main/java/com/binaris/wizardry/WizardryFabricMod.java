@@ -58,6 +58,8 @@ public final class WizardryFabricMod implements ModInitializer {
         EBSounds.register(Registry::register);
         EBEnchantments.register(Registry::register);
         EBLootFunctions.register(Registry::register);
+        EBStructureTypes.registerStructureTypes(Registry::register);
+        EBStructureTypes.registerProcessorTypes(Registry::register);
         EBMenus.register(Registry::register);
 
         EBRecipeTypes.register(Registry::register);
