@@ -6,6 +6,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /// Silences the sounds the user makes (hooked into `Entity#playSound` and `Player#playSound` by `EntityMixin` and
@@ -20,6 +21,11 @@ public class MuffleMobEffect extends MagicMobEffect {
 
     public MuffleMobEffect() {
         super(MobEffectCategory.BENEFICIAL, 0x4464d9);
+    }
+
+    // No particles of its own, like in 1.12
+    @Override
+    public void spawnCustomParticle(Level world, double x, double y, double z) {
     }
 
     /// Whether the given entity's sounds should be silenced.
