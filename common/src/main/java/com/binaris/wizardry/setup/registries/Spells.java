@@ -719,7 +719,7 @@ public final class Spells {
 
         CURSE_OF_SOULBINDING = spell("curse_of_soulbinding", CurseOfSoulbinding::new);
 
-        GREATER_TELEKINESIS = spell("greater_telekinesis", BlockWithSurprise::new); // todo
+        GREATER_TELEKINESIS = spell("greater_telekinesis", GreaterTelekinesis::new);
 
         LIGHTNING_PULSE = spell("lightning_pulse", LightningPulse::new);
 

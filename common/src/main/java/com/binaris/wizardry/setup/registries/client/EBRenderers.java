@@ -133,6 +133,7 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.WITHERING_TOTEM, TotemRenderer.Withering::new);
         registerEntityRender(EBEntities.RADIANT_TOTEM, TotemRenderer.Radiant::new);
         registerEntityRender(EBEntities.LIGHTNING_HAMMER, HammerRenderer::new);
+        registerEntityRender(EBEntities.LEVITATING_BLOCK, LevitatingBlockRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }
