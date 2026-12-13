@@ -1,14 +1,12 @@
 package com.binaris.wizardry.client;
 
-import com.binaris.wizardry.setup.registries.EBItems;
 import net.minecraft.world.item.Item;
 
 import java.util.List;
 
 public final class NotImplementedItems {
-    static List<Item> ITEMS = List.of(
-            EBItems.WIZARD_HANDBOOK.get()
-    );
+    // Every item is implemented now; add any item that isn't to this list to mark it in its tooltip
+    static List<Item> ITEMS = List.of();
 
     public static void init() {
     }

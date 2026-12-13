@@ -20,6 +20,7 @@ public class EBFabricClientNetwork {
         registerClientMessage(MagicEffectSyncS2C.ID, MagicEffectSyncS2C::new);
         registerClientMessage(ConfigSyncS2C.ID, ConfigSyncS2C::new);
         registerClientMessage(TransportationS2C.ID, TransportationS2C::new);
+        registerClientMessage(HandbookProgressS2C.ID, HandbookProgressS2C::new);
     }
 
     private static <T extends Message> void registerClientMessage(ResourceLocation id, Function<FriendlyByteBuf, T> decoder) {

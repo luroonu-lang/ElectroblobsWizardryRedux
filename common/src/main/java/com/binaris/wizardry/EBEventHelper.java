@@ -6,6 +6,7 @@ import com.binaris.wizardry.api.content.item.ArtifactItem;
 import com.binaris.wizardry.api.content.spell.SpellContexts;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.Forfeit;
+import com.binaris.wizardry.content.HandbookProgress;
 import com.binaris.wizardry.content.WizardryAttributeModifier;
 import com.binaris.wizardry.content.data.SpellGlyphData;
 import com.binaris.wizardry.content.effect.ContainmentEffect;
@@ -113,6 +114,7 @@ public final class EBEventHelper {
         bus.register(EBPlayerJoinServerEvent.class, (event -> SpellGlyphData.get((ServerLevel) event.getPlayer().level()).sync((ServerPlayer) event.getPlayer())));
         bus.register(EBPlayerJoinServerEvent.class, (SpellProperties::onPlayerJoin));
         bus.register(EBPlayerJoinServerEvent.class, ConfigManager::onPlayerJoin);
+        bus.register(EBPlayerJoinServerEvent.class, HandbookProgress::onPlayerJoin);
     }
 
     private static void onServerLevelLoad(WizardryEventBus bus) {

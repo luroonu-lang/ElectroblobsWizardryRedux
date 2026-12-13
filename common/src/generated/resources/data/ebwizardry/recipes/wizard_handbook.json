@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    [
+      {
+        "item": "ebwizardry:magic_crystal"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_fire"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_ice"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_lightning"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_necromancy"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_earth"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_sorcery"
+      },
+      {
+        "item": "ebwizardry:magic_crystal_healing"
+      }
+    ]
+  ],
+  "result": {
+    "item": "ebwizardry:wizard_handbook"
+  }
+}

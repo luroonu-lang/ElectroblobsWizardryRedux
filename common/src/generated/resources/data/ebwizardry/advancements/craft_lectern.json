@@ -91,22 +91,12 @@
   },
   "requirements": [
     [
-      "oak"
-    ],
-    [
+      "acacia",
+      "birch",
+      "dark_oak",
+      "jungle",
+      "oak",
       "spruce"
-    ],
-    [
-      "birch"
-    ],
-    [
-      "jungle"
-    ],
-    [
-      "acacia"
-    ],
-    [
-      "dark_oak"
     ]
   ],
   "sends_telemetry_event": true

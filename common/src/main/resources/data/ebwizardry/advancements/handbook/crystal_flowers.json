@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "has_crystal_flower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:crystal_flower"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_crystal_flower"
+    ]
+  ]
+}

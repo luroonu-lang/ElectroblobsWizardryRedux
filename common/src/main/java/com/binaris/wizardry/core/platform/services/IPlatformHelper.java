@@ -41,6 +41,12 @@ public interface IPlatformHelper {
     /// @return {@code true} if the mod is present in the loaded mod list
     boolean isModLoaded(String modId);
 
+    /// Returns the version of a loaded mod, as written in its metadata.
+    ///
+    /// @param modId the mod ID to look up
+    /// @return the mod's version, or an empty string if the mod isn't loaded
+    String getModVersion(String modId);
+
     /// Returns whether the current runtime is a development environment (IDE / dev workspace).
     ///
     /// @return {@code true} if running in a development environment

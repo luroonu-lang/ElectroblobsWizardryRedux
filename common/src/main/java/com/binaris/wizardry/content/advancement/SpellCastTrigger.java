@@ -2,26 +2,30 @@ package com.binaris.wizardry.content.advancement;
 
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.api.content.spell.Spell;
+import com.binaris.wizardry.core.platform.Services;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
 import net.minecraft.advancements.critereon.DeserializationContext;
 import net.minecraft.advancements.critereon.EntityPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.SerializationContext;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-// todo legacy code, needed for advancement of "all spell casted"
 public class SpellCastTrigger implements CriterionTrigger<SpellCastTrigger.TriggerInstance> {
     private final ResourceLocation ID;
     private final Map<PlayerAdvancements, Listeners> listeners = Maps.newHashMap();
@@ -63,9 +67,30 @@ public class SpellCastTrigger implements CriterionTrigger<SpellCastTrigger.Trigg
         private final ItemPredicate item;
 
         public TriggerInstance(ResourceLocation criterion, SpellPredicate spell, ItemPredicate item, JsonObject json, DeserializationContext context) {
-            super(criterion, EntityPredicate.fromJson(json, "spell", context));
+            super(criterion, EntityPredicate.fromJson(json, "player", context));
             this.spell = spell;
             this.item = item;
+        }
+
+        public TriggerInstance(ResourceLocation criterion, SpellPredicate spell, ItemPredicate item) {
+            super(criterion, ContextAwarePredicate.ANY);
+            this.spell = spell;
+            this.item = item;
+        }
+
+        /// Criterion matching any cast of the given spell, used by data generation.
+        public static TriggerInstance castSpell(Spell spell) {
+            SpellPredicate predicate = new SpellPredicate(spell, new HashSet<>(Services.REGISTRY_UTIL.getTiers()), new HashSet<>(Services.REGISTRY_UTIL.getElements()));
+            return new TriggerInstance(WizardryMainMod.location("cast_spell"), predicate, ItemPredicate.ANY);
+        }
+
+        @Override
+        public @NotNull JsonObject serializeToJson(@NotNull SerializationContext context) {
+            JsonObject json = super.serializeToJson(context);
+            JsonElement spellJson = spell.serialize();
+            if (spellJson != null) json.add("spell", spellJson);
+            if (item != ItemPredicate.ANY) json.add("item", item.serializeToJson());
+            return json;
         }
 
         public boolean test(Spell spell, ItemStack stack) {

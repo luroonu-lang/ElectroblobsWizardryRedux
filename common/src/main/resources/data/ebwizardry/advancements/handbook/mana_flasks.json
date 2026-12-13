@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "unlocked_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "ebwizardry:mana_flask_medium"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "unlocked_recipe"
+    ]
+  ]
+}
