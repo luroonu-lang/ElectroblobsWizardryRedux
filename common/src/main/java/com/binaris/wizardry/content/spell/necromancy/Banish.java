@@ -8,6 +8,7 @@ import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
 import com.binaris.wizardry.api.content.util.BlockUtil;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
 import com.binaris.wizardry.setup.registries.Elements;
@@ -71,8 +72,7 @@ public class Banish extends RaySpell {
                 world.addParticle(ParticleTypes.PORTAL, dx1, dy1, dz1, world.random.nextDouble() - 0.5, world.random.nextDouble() - 0.5, world.random.nextDouble() - 0.5);
             }
 
-            // TODO BIN BLINK EFFECT
-            //if (entity instanceof Player) Wizardry.proxy.playBlinkEffect((Player) entity);
+            ScreenOverlays.playBlinkEffect(entity);
         }
 
         if (y != null) {

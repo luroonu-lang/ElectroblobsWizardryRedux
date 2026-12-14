@@ -1,0 +1,25 @@
+{
+  "type": "ebwizardry:alteration",
+  "base_properties": {
+    "effect_duration": 120,
+    "lift_height": 4,
+    "range": 16
+  },
+  "chargeup": 20,
+  "cooldown": 200,
+  "cost": 60,
+  "element": "ebwizardry:sorcery",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point",
+  "tier": "ebwizardry:master"
+}

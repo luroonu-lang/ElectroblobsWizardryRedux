@@ -8,6 +8,7 @@ import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
 import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.content.effect.FrozenSolidMobEffect;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.AreaEffectSpell;
 import com.binaris.wizardry.setup.registries.*;
@@ -17,6 +18,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -52,17 +55,19 @@ public class IceAge extends AreaEffectSpell {
 
     @Override
     protected boolean affectEntity(CastContext ctx, Vec3 origin, LivingEntity target, int targetCount) {
-        target.addEffect(new MobEffectInstance(EBMobEffects.FROST.get(),
-                (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))),
-                property(DefaultProperties.EFFECT_STRENGTH)));
+        if (ctx.world().isClientSide) return true;
 
-        target.playSound(EBSounds.MISC_FREEZE.get(), 1.0F, ctx.world().random.nextFloat() * 0.4F + 0.8F);
-
-        // TODO ICE STATUE (for just living)
-//            if(((BlockStatue)WizardryBlocks.ice_statue).convertToStatue((EntityLiving)target,
-//                    caster, (int)(getProperty(FREEZE_DURATION).floatValue() * modifiers.get(WizardryItems.duration_upgrade)))){
-//                target.playSound(WizardrySounds.MISC_FREEZE, 1.0F, world.rand.nextFloat() * 0.4F + 0.8F);
-//            }
+        // Mobs are frozen solid; players (who can't be) get frostbite instead
+        if (target instanceof Mob) {
+            int freezeDuration = (int) ctx.modifiers().get(SpellModifiers.DURATION, property(FREEZE_DURATION));
+            if (FrozenSolidMobEffect.freeze(target, freezeDuration, ctx.caster())) {
+                target.playSound(EBSounds.MISC_FREEZE.get(), 1.0F, ctx.world().random.nextFloat() * 0.4F + 0.8F);
+            }
+        } else if (target instanceof Player) {
+            target.addEffect(new MobEffectInstance(EBMobEffects.FROST.get(),
+                    (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))),
+                    property(DefaultProperties.EFFECT_STRENGTH)));
+        }
 
         return true;
     }

@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "has_spell_book": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:spell_book"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_spell_book"
+    ]
+  ]
+}

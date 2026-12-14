@@ -19,6 +19,7 @@ public class SpellAction {
     public static SpellAction THRUST;
     public static SpellAction IMBUE;
     public static SpellAction GRAPPLE;
+    public static SpellAction BLOCK;
     public static SpellAction NONE;
     static List<SpellAction> spellActions = new ArrayList<>();
 
@@ -97,6 +98,20 @@ public class SpellAction {
         };
 
         GRAPPLE = new SpellAction(WizardryMainMod.location("grapple"));
+
+        // Same arm pose as vanilla shield blocking
+        BLOCK = new SpellAction(WizardryMainMod.location("block")) {
+            @Override
+            public void renderArms(LivingEntity entity, HumanoidModel<?> model, InteractionHand hand) {
+                if (hand == InteractionHand.MAIN_HAND) {
+                    model.rightArm.xRot = model.rightArm.xRot * 0.5f - 0.9424779f;
+                    model.rightArm.yRot = -0.5235988f;
+                } else {
+                    model.leftArm.xRot = model.leftArm.xRot * 0.5f - 0.9424779f;
+                    model.leftArm.yRot = 0.5235988f;
+                }
+            }
+        };
 
         NONE = new SpellAction(WizardryMainMod.location("none"));
     }

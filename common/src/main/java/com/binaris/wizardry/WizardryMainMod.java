@@ -2,6 +2,7 @@ package com.binaris.wizardry;
 
 import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.content.ForfeitRegistry;
+import com.binaris.wizardry.content.MinionCommands;
 import com.binaris.wizardry.core.config.EBCommonConfig;
 import com.binaris.wizardry.core.config.ConfigManager;
 import com.binaris.wizardry.core.config.EBServerConfig;
@@ -24,6 +25,7 @@ public final class WizardryMainMod {
         ConfigManager.register(EBServerConfig.INSTANCE);
         EBEventHelper.register();
         ForfeitRegistry.register();
+        MinionCommands.register();
         EBAdvancementTriggers.register();
         EBArgumentTypeRegistry.init();
 

@@ -3,6 +3,7 @@ package com.binaris.wizardry.setup.registries;
 import com.binaris.wizardry.WizardryMainMod;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BannerPattern;
@@ -38,6 +39,14 @@ public final class EBTags {
     /// Blocks that count as bookshelves for the lectern's spell index. Addon shelves can join by adding themselves to
     /// this tag and exposing a {@link net.minecraft.world.Container} block entity.
     public static final TagKey<Block> BOOKSHELF = createBlockTag("bookshelf");
+    /// Blocks the divination spell looks for. Includes the vanilla ores, magic crystal ores and, if present, the
+    /// common `c:ores` (Fabric) and `forge:ores` (Forge) tags so ores from other mods are found too.
+    public static final TagKey<Block> DIVINATION_ORES = createBlockTag("divination_ores");
+
+    // ======= Entity types =======
+    /// Creatures that can't be mind controlled
+    public static final TagKey<EntityType<?>> MIND_CONTROL_BLACKLIST = createEntityTypeTag("mind_control_blacklist");
+    public static final TagKey<EntityType<?>> POSSESSION_BLACKLIST = createEntityTypeTag("possession_blacklist");
 
     // Banner pattern tags: each stencil item references one of these; the loom shows every
     // banner pattern contained in the referenced tag.
@@ -54,6 +63,10 @@ public final class EBTags {
 
     public static TagKey<Block> createBlockTag(String name) {
         return TagKey.create(Registries.BLOCK, WizardryMainMod.location(name));
+    }
+
+    public static TagKey<EntityType<?>> createEntityTypeTag(String name) {
+        return TagKey.create(Registries.ENTITY_TYPE, WizardryMainMod.location(name));
     }
 
     public static TagKey<BannerPattern> createBannerPatternTag(String name) {

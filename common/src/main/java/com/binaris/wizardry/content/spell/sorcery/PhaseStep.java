@@ -8,6 +8,7 @@ import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
 import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.setup.registries.EBItems;
@@ -102,6 +103,8 @@ public class PhaseStep extends Spell {
         if (!world.isClientSide) {
             if (toTeleport instanceof ServerPlayer sp) sp.teleportTo(resolved.x, resolved.y, resolved.z);
             else toTeleport.setPos(resolved.x, resolved.y, resolved.z);
+        } else {
+            ScreenOverlays.playBlinkEffect(caster);
         }
 
         playSound(world, caster, 0, -1);

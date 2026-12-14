@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "has_firebomb": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:firebomb"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_firebomb"
+    ]
+  ]
+}

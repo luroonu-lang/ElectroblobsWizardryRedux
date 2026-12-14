@@ -282,6 +282,8 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> SPELL_NONE = sound("spell.none");
     public static final DeferredObject<SoundEvent> SPELL_OAKFLESH = sound("spell.oakflesh");
     public static final DeferredObject<SoundEvent> SPELL_PARALYSIS = sound("spell.paralysis");
+    public static final DeferredObject<SoundEvent> SPELL_AERIAL_PRISON = sound("spell.aerial_prison");
+    public static final DeferredObject<SoundEvent> SPELL_DISPOSSESS = sound("spell.dispossess");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_START = sound("spell.permafrost.start");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_LOOP = sound("spell.permafrost.loop");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_END = sound("spell.permafrost.end");

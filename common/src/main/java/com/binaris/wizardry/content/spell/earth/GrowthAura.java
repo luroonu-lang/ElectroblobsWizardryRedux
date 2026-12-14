@@ -45,7 +45,10 @@ public class GrowthAura extends Spell {
                 for (int i = 0; i < 5 && plant.isValidBonemealTarget(level, pos, state, false); i++) {
                     plant.performBonemeal((ServerLevel) level, level.random, pos, state);
                     state = level.getBlockState(pos);
-                    plant = (BonemealableBlock) state.getBlock();
+                    // It may have grown into something else (a sapling into a tree's log, for example): casting that
+                    // to BonemealableBlock crashed the server
+                    if (!(state.getBlock() instanceof BonemealableBlock grown)) break;
+                    plant = grown;
                 }
             } else {
                 plant.performBonemeal((ServerLevel) level, level.random, pos, state);

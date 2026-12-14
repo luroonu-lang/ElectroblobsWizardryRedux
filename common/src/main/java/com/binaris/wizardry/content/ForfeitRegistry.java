@@ -8,14 +8,17 @@ import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.entity.ArrowRainConstruct;
 import com.binaris.wizardry.content.entity.MeteorEntity;
+import com.binaris.wizardry.content.entity.construct.BlackHoleConstruct;
 import com.binaris.wizardry.content.entity.construct.BlizzardConstruct;
 import com.binaris.wizardry.content.entity.construct.HailstormConstruct;
 import com.binaris.wizardry.content.entity.construct.IceSpikeConstruct;
 import com.binaris.wizardry.content.entity.construct.LightningSigilConstruct;
 import com.binaris.wizardry.content.entity.living.*;
 import com.binaris.wizardry.content.entity.projectile.FireBombEntity;
+import com.binaris.wizardry.content.entity.projectile.MagicFireballEntity;
 import com.binaris.wizardry.content.spell.necromancy.Banish;
 import com.binaris.wizardry.core.mixin.accessor.FallingBlockEntityAccessor;
+import com.binaris.wizardry.setup.registries.EBBlocks;
 import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
@@ -39,6 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -77,6 +81,17 @@ public class ForfeitRegistry {
 
     public static void register() {
         create("burn_self", SpellTiers.NOVICE, Elements.FIRE, (w, p) -> p.setSecondsOnFire(5));
+
+        create("fireball", SpellTiers.APPRENTICE, Elements.FIRE, (w, p) -> {
+            if (w.isClientSide) return;
+            // Appears in front of the player and flies straight back at them
+            MagicFireballEntity fireball = new MagicFireballEntity(w);
+            Vec3 pos = p.getEyePosition().add(p.getLookAngle().scale(6));
+            Vec3 direction = p.getEyePosition().subtract(pos);
+            fireball.setPos(pos.x, pos.y, pos.z);
+            fireball.shoot(direction.x, direction.y, direction.z, 1.5f, 1);
+            w.addFreshEntity(fireball);
+        });
 
         create("firebomb", SpellTiers.APPRENTICE, Elements.FIRE, (w, p) ->
                 summon(w, p.blockPosition(), new FireBombEntity(w), 0, 5, 0));
@@ -176,7 +191,11 @@ public class ForfeitRegistry {
                             new LightningWraith(w), 0.5, 0, 0.5));
         });
 
-        create("storm_elemental", SpellTiers.MASTER, Elements.LIGHTNING, (w, p) -> {
+        create("paralyse_self", SpellTiers.ADVANCED, Elements.LIGHTNING, (w, p) -> {
+            if (!w.isClientSide) p.addEffect(new MobEffectInstance(EBMobEffects.PARALYSIS.get(), 200));
+        });
+
+        create("storm_elementals", SpellTiers.MASTER, Elements.LIGHTNING, (w, p) -> {
             Arrays.stream(BlockUtil.getHorizontals()).forEach(direction ->
                     summon(w, p.blockPosition().relative(direction, 3), new StormElemental(w), 0.5, 0, 0.5));
         });
@@ -203,6 +222,17 @@ public class ForfeitRegistry {
             IntStream.range(0, 3).forEach(i ->
                     summon(w, BlockUtil.findNearbyFloorSpace(p, 4, 2),
                             new ShadowWraith(w), 0.5, 0, 0.5));
+        });
+
+        create("snares", SpellTiers.NOVICE, Elements.EARTH, (w, p) -> {
+            if (w.isClientSide || !EntityUtil.canDamageBlocks(p, w)) return;
+            // Snares without a caster catch anyone, including the player
+            for (Direction direction : BlockUtil.getHorizontals()) {
+                BlockPos pos = p.blockPosition().relative(direction);
+                if (BlockUtil.canBlockBeReplaced(w, pos) && BlockUtil.canPlaceBlock(p, w, pos)) {
+                    w.setBlockAndUpdate(pos, EBBlocks.SNARE.get().defaultBlockState());
+                }
+            }
         });
 
         create("squid", SpellTiers.NOVICE, Elements.EARTH, (w, p) -> {
@@ -260,6 +290,17 @@ public class ForfeitRegistry {
                             new Vex(EntityType.VEX, w), 0.5, 1, 0.5));
         });
 
+        create("black_hole", SpellTiers.MASTER, Elements.SORCERY, (w, p) -> {
+            if (w.isClientSide) return;
+            BlackHoleConstruct blackHole = new BlackHoleConstruct(w);
+            Vec3 pos = p.getEyePosition().add(p.getLookAngle().scale(4));
+            blackHole.setPos(pos.x, pos.y, pos.z);
+            w.addFreshEntity(blackHole);
+        });
+
+        create("teleport_self_large_distance", SpellTiers.MASTER, Elements.SORCERY, (w, p) ->
+                ((Banish) Spells.BANISH).teleport(p, w, 8 + w.random.nextDouble() * 700));
+
         create("arrow_rain", SpellTiers.MASTER, Elements.SORCERY, (w, p) -> {
             summon(w, p.blockPosition(), new ArrowRainConstruct(w), 0, 5, -3);
         });
@@ -297,28 +338,6 @@ public class ForfeitRegistry {
                 p.addEffect(new MobEffectInstance(EBMobEffects.CURSE_OF_UNDEATH.get(), Integer.MAX_VALUE));
         });
 
-        //        add(SpellTiers.NOVICE, Elements.EARTH, create("snares", (w, p) -> {
-//            if (!w.isClientSide && EntityUtil.canDamageBlocks(p, w)) {
-//                for (Direction direction : BlockUtil.getHorizontals()) {
-//                    BlockPos pos = p.blockPosition().relative(direction);
-//                    //if(BlockUtil.canBlockBeReplaced(w, pos) && BlockUtil.canPlaceBlock(p, w, pos))
-//                    // todo snare block
-//                    //w.setBlockAndUpdate(pos, EBBlocks.SNARE.get().defaultBlockState());
-//                }
-//            }
-//        }));
-
-        // TODO
-//        add(SpellTiers.MASTER, Elements.SORCERY, create("black_hole", (w, p) -> {
-//            EntityBlackHole blackHole = new EntityBlackHole(w);
-//            Vec3 vec = p.getEyePosition(1).add(p.getLookAngle().scale(4));
-//            blackHole.setPos(vec.x, vec.y, vec.z);
-//            w.addFreshEntity(blackHole);
-//        }));
-
-
-        // TODO
-        //add(Tiers.ADVANCED, Elements.LIGHTNING, create("paralyse_self", (w, p) -> p.addEffect(new MobEffectInstance(EBMobEffects.PARALYSIS.get(), 200))));
     }
 
     public static boolean isCollisionShapeFullBlock(BlockGetter blockGetter, BlockPos pos) {

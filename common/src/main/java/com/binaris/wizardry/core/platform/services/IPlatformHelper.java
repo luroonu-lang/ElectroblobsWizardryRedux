@@ -6,10 +6,12 @@ import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
 import java.nio.file.Path;
@@ -40,6 +42,12 @@ public interface IPlatformHelper {
     /// @param modId the mod ID to check (e.g. {@code "curios"}, {@code "trinkets"})
     /// @return {@code true} if the mod is present in the loaded mod list
     boolean isModLoaded(String modId);
+
+    /// Returns the version of a loaded mod, as written in its metadata.
+    ///
+    /// @param modId the mod ID to look up
+    /// @return the mod's version, or an empty string if the mod isn't loaded
+    String getModVersion(String modId);
 
     /// Returns whether the current runtime is a development environment (IDE / dev workspace).
     ///
@@ -106,6 +114,17 @@ public interface IPlatformHelper {
     /// @param player the player attempting to break the block
     /// @return {@code true} if the event was canceled (the break should be prevented), {@code false} otherwise
     boolean firePlayerBlockBreakEvent(Level level, BlockPos pos, Player player);
+
+    /// Fires the platform's "player right-clicks a block" event, for spells that use a block from afar, so arcane locks,
+    /// forcefields and protection mods get the same say as when the player clicks the block themselves. Server side only.
+    ///
+    /// On Forge this posts a {@code PlayerInteractEvent.RightClickBlock}; on Fabric it invokes {@code UseBlockCallback}.
+    ///
+    /// @param player the player using the block
+    /// @param hand   the hand used
+    /// @param hit    where the block was hit
+    /// @return {@code true} if the block shouldn't be used: a listener denied it, or (on Fabric) already handled it
+    boolean firePlayerUseBlockEvent(Player player, InteractionHand hand, BlockHitResult hit);
 
     /// Fires a platform-specific mob block break / griefing event, allowing the action to be blocked.
     ///

@@ -1,5 +1,10 @@
 {
   "textures": [
-    "ebwizardry:vine"
+    "ebwizardry:vine",
+    "ebwizardry:vine_leaf_0",
+    "ebwizardry:vine_leaf_1",
+    "ebwizardry:vine_leaf_2",
+    "ebwizardry:vine_leaf_3",
+    "ebwizardry:vine_leaf_4"
   ]
 }

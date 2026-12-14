@@ -134,8 +134,8 @@ public class StormElemental extends Blaze {
         this.goalSelector.removeAllGoals((goal) -> true);
         this.targetSelector.removeAllGoals((goal) -> true);
 
-        // TODO LIGHTNING DISC
-        this.goalSelector.addGoal(4, new BlazeLikeSpellAttackGoal(this, Spells.LIGHTNING_ARROW));
+        // Lightning discs, like in the original mod
+        this.goalSelector.addGoal(4, new BlazeLikeSpellAttackGoal(this, Spells.LIGHTNING_DISC));
         this.goalSelector.addGoal(5, new MoveTowardsRestrictionGoal(this, 1.0F));
         this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0F, 0.0F));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));

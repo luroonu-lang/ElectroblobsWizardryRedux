@@ -10,7 +10,10 @@ import com.binaris.wizardry.api.content.spell.SpellTier;
 import com.binaris.wizardry.content.item.ScrollItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorMaterial;
+import com.binaris.wizardry.core.config.EBServerConfig;
+import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.core.platform.Services;
+import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.google.common.collect.Streams;
@@ -468,5 +471,39 @@ public final class EntityUtil {
 
     private EntityUtil() {
         // Prevent instantiation
+    }
+
+    /// Stores a UUID in the entity's tags (which are saved with it) under the given key, replacing any previous one, or
+    /// removes it if `id` is null. Used to remember who caused an effect across restarts without a data attachment.
+    public static void setUUIDTag(Entity entity, String key, @Nullable UUID id) {
+        String prefix = key + ":";
+        for (String tag : new ArrayList<>(entity.getTags())) {
+            if (tag.startsWith(prefix)) entity.removeTag(tag);
+        }
+        if (id != null) entity.addTag(prefix + id);
+    }
+
+    /// Reads a UUID stored with [#setUUIDTag(Entity, String, UUID)], or returns null if there's none.
+    @Nullable
+    public static UUID getUUIDTag(Entity entity, String key) {
+        String prefix = key + ":";
+        for (String tag : entity.getTags()) {
+            if (tag.startsWith(prefix)) {
+                try {
+                    return UUID.fromString(tag.substring(prefix.length()));
+                } catch (IllegalArgumentException e) {
+                    return null;
+                }
+            }
+        }
+        return null;
+    }
+
+    /// Whether magic cast by `mover` may push or pull `target`. Players can't be moved by other players if the server
+    /// doesn't allow it, and never while wearing the amulet of anchoring.
+    public static boolean canEntityBeMoved(@Nullable Entity mover, Entity target) {
+        if (!(target instanceof Player player)) return true;
+        if (mover instanceof Player && mover != target && !EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) return false;
+        return !ArtifactChannel.isEquipped(player, EBItems.AMULET_ANCHORING.get());
     }
 }

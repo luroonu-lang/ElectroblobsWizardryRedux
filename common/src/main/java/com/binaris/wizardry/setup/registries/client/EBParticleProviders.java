@@ -36,6 +36,7 @@ public final class EBParticleProviders {
         registerParticle(EBParticles.LIGHTNING_PULSE, ParticleLightningPulse.LightningPulseProvider::createParticle, ParticleLightningPulse.LightningPulseProvider::new);
         registerParticle(EBParticles.SPHERE, ParticleSphere.SphereProvider::createParticle, ParticleSphere.SphereProvider::new);
         registerParticle(EBParticles.FLASH, ParticleFlash.FlashProvider::createParticle, ParticleFlash.FlashProvider::new);
+        registerParticle(EBParticles.VINE, ParticleVine.VineProvider::createParticle, ParticleVine.VineProvider::new);
 
         // Deprecated particles
         registerParticle(EBParticles.SCORCH, ParticleScorch.ScorchProvider::createParticle, ParticleScorch.ScorchProvider::new);

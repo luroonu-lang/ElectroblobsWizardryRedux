@@ -7,9 +7,9 @@ import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.api.content.util.BlockUtil;
+import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
-import com.binaris.wizardry.core.config.EBServerConfig;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import net.minecraft.core.BlockPos;
@@ -83,7 +83,7 @@ public class Whirlwind extends RaySpell {
             if (t < 0 || t > range) continue;
             if (center.distanceToSqr(origin.add(direction.scale(t))) > BEAM_RADIUS * BEAM_RADIUS) continue;
 
-            if (target instanceof Player && !EBServerConfig.PLAYERS_MOVE_EACH_OTHER.get()) {
+            if (!EntityUtil.canEntityBeMoved(player, target)) {
                 player.displayClientMessage(Component.translatable("spell.resist", target.getName(),
                         this.getDescriptionId()), true);
                 continue;

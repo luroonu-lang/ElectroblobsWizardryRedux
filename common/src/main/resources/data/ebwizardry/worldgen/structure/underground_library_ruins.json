@@ -1,0 +1,16 @@
+{
+  "type": "ebwizardry:underground_library_ruins",
+  "biomes": "#ebwizardry:has_structure/underground_library_ruins",
+  "step": "underground_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "templates": [
+    "ebwizardry:underground_library_ruins_0",
+    "ebwizardry:underground_library_ruins_1",
+    "ebwizardry:underground_library_ruins_2",
+    "ebwizardry:underground_library_ruins_3"
+  ],
+  "processors": "ebwizardry:underground_library_ruins",
+  "min_y": 20,
+  "max_y": 59
+}

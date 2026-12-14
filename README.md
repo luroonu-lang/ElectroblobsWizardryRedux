@@ -1,3 +1,5 @@
+> **This is an unofficial fork of [ElectroblobsWizardryRedux](https://github.com/Binaris00/ElectroblobsWizardryRedux) by Binaris00 (MIT), which is itself a port of [Electroblob's Wizardry](https://github.com/Electroblob77/Wizardry). It is not affiliated with or endorsed by the original authors. The spells, content and fixes added in this fork were written with the help of Claude (an AI assistant by Anthropic); see the Credits at the end.**
+
 **Note: This mod is currently in Alpha. For development updates, bug reports, and community discussion, join our [Discord](https://discord.gg/9R3nw3uQTu) and check our [Wiki](https://electroblobs-redux-wiki.pages.dev/)**
 
 ## About
@@ -40,6 +42,8 @@ Start by mining Magic Crystals (though there are "easier" ways to find them if y
 
 ## Credits
 
+**Binaris00:** Author of Electroblob's Wizardry Redux, the 1.20.1 Fabric and Forge port this fork is built on. The architecture, the spell system and most of the content come from their work.
+
 **Electroblob:** The original author of Wizardry.
 
 **WinDanesz:** Maintainer of the 1.12.2 version.
@@ -50,4 +54,8 @@ Start by mining Magic Crystals (though there are "easier" ways to find them if y
 
 **NinjaFrito:** For the beautiful new textures in this port.
 
-**Contributors:** A huge thanks to everyone providing bug reports, translations, and suggestions!
+**This fork:** The additional spells, artifacts, handbook, world generation and fixes were written with the help of Claude (Anthropic). The Spanish translations (game and handbook) in this fork were also generated with Claude from the English text. Every commit made that way carries a `Co-Authored-By` line.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Electroblob's original Wizardry, which this mod is a port of, is a separate work; check its own repository for its terms.

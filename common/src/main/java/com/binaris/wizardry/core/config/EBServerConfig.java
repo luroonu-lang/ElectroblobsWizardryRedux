@@ -54,6 +54,8 @@ public class EBServerConfig implements ConfigProvider {
     public static final ConfigOption<List<ResourceLocation>> LOOT_INJECTION_TO_MOBS = addOption(ListConfigOption.resourceLocation("loot_injection_to_mobs", List.of()));
     public static final ConfigOption<Boolean> INJECT_LOOT_TO_HOSTILE_MOBS = addOption(BoolConfigOption.booleanOption("inject_mob_drops", true));
     public static final ConfigOption<Boolean> PLAYERS_MOVE_EACH_OTHER = addOption(BoolConfigOption.booleanOption("players_move_each_other", true));
+    /// Whether telekinesis can knock the item out of another player's hand, as the 1.12 option of the same name.
+    public static final ConfigOption<Boolean> TELEKINETIC_DISARMAMENT = addOption(BoolConfigOption.booleanOption("telekinetic_disarmament", true));
     public static final ConfigOption<Boolean> REVERSE_SCROLL_DIRECTION = addOption(BoolConfigOption.booleanOption("reverse_scroll_direction", false));
     public static final ConfigOption<Boolean> REPLACE_VANILLA_FALL_DAMAGE = addOption(BoolConfigOption.booleanOption("replace_vanilla_fall_damage", false));
     public static final ConfigOption<Boolean> PREVENT_BINDING_SAME_SPELL_TWICE_TO_WANDS = addOption(BoolConfigOption.booleanOption("prevent_binding_same_spell_twice_to_wands", false));

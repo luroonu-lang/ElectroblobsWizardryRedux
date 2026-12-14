@@ -238,13 +238,15 @@ public final class BlockUtil {
         }
     }
 
-    /// Checks whether the block at the given position in the given level is unbreakable (i.e. bedrock or air).
+    /// Checks whether the block at the given position in the given level is unbreakable: bedrock and end portal frames,
+    /// for example. Air isn't.
     ///
     /// @param world The level
     /// @param pos   The position to check
     /// @return True if the block is unbreakable, false otherwise
     public static boolean isBlockUnbreakable(Level world, BlockPos pos) {
-        return !world.isEmptyBlock(new BlockPos(pos)) && world.getBlockState(pos).isSolid();
+        // As in 1.12; the first port checked isSolid() here, which made every solid block count as unbreakable
+        return !world.isEmptyBlock(pos) && world.getBlockState(pos).getDestroySpeed(world, pos) < 0;
     }
 
     /// Returns a list of BlockPos in a sphere around a center position.
@@ -253,7 +255,8 @@ public final class BlockUtil {
     /// @param radius The radius of the sphere
     /// @return A list of BlockPos in a sphere around the center position
     public static List<BlockPos> getBlockSphere(BlockPos centre, double radius) {
-        List<BlockPos> sphere = new ArrayList<>((int) Math.pow(radius, 3));
+        // The capacity is only a hint: clamped so a negative radius (from a data file or a modifier) doesn't throw
+        List<BlockPos> sphere = new ArrayList<>((int) Mth.clamp(Math.pow(radius, 3), 0, 65536));
 
         for (int i = -(int) radius; i <= radius; i++) {
             float r1 = Mth.sqrt((float) (radius * radius - i * i));

@@ -1,19 +1,23 @@
 package com.binaris.wizardry.content.spell.sorcery;
 
+import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.RaySpell;
+import com.binaris.wizardry.core.config.EBServerConfig;
+import com.binaris.wizardry.core.platform.Services;
+import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -31,11 +35,25 @@ public class Telekinesis extends RaySpell {
         Entity target = entityHit.getEntity();
 
         if (ctx.caster() instanceof Player && target instanceof Player playerTarget) {
+            // Servers can turn disarming off, and players wearing the amulet of anchoring can't be disarmed, like in the
+            // original mod
+            if (!EBServerConfig.TELEKINETIC_DISARMAMENT.get()) return false;
+            if (ArtifactChannel.isEquipped(playerTarget, EBItems.AMULET_ANCHORING.get())) return false;
+            if (playerTarget.getMainHandItem().isEmpty()) return false;
+
             if (!ctx.world().isClientSide()) {
-                ItemEntity item = playerTarget.spawnAtLocation(playerTarget.getMainHandItem(), 0);
-                item.setDeltaMovement((origin.x - playerTarget.getX()) / 20, item.getDeltaMovement().y, (origin.z - playerTarget.getZ()));
+                ItemStack stack = playerTarget.getMainHandItem();
+                // The item stops being used first: otherwise letting go of a trident that was being charged would still
+                // throw a copy of the one that was just knocked out of their hand
+                if (playerTarget.isUsingItem() && playerTarget.getUsedItemHand() == InteractionHand.MAIN_HAND) {
+                    playerTarget.stopUsingItem();
+                }
+                playerTarget.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                ItemEntity item = playerTarget.spawnAtLocation(stack, 0);
+                if (item != null) {
+                    item.setDeltaMovement((origin.x - playerTarget.getX()) / 20, item.getDeltaMovement().y, (origin.z - playerTarget.getZ()) / 20);
+                }
             }
-            playerTarget.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             return true;
         }
 
@@ -46,14 +64,10 @@ public class Telekinesis extends RaySpell {
             Vec3 toCaster = origin.subtract(item.position());
             double distSq = toCaster.lengthSqr();
 
-            // if the item is really close it will add it to the inventory directly
+            // if the item is really close it's picked up, the normal way, so pickup delays, other mods' pickup events and
+            // stacks that only partly fit all work as usual
             if (distSq < 4.0) {
-                ItemStack stack = item.getItem();
-                if (caster.getInventory().add(stack)) {
-                    item.discard();
-                } else {
-                    item.setItem(stack);
-                }
+                item.playerTouch(caster);
                 return true;
             }
 
@@ -66,12 +80,19 @@ public class Telekinesis extends RaySpell {
 
     @Override
     protected boolean onBlockHit(CastContext ctx, BlockHitResult blockHit, Vec3 origin) {
-        if (ctx.caster() instanceof Player player) {
-            BlockState blockstate = ctx.world().getBlockState(blockHit.getBlockPos());
-            return blockstate.use(ctx.world(), player, InteractionHand.MAIN_HAND, blockHit).equals(InteractionResult.SUCCESS);
+        if (!(ctx.caster() instanceof Player player)) return false;
+        Level level = ctx.world();
+
+        // A right click from afar gets the same checks as a normal one: spawn protection, arcane locks, forcefields,
+        // protection mods...
+        if (!level.isClientSide() && (!level.mayInteract(player, blockHit.getBlockPos())
+                || Services.PLATFORM.firePlayerUseBlockEvent(player, InteractionHand.MAIN_HAND, blockHit))) {
+            return false;
         }
 
-        return false;
+        BlockState blockstate = level.getBlockState(blockHit.getBlockPos());
+        // Opening a container gives CONSUME on the server, which counts too
+        return blockstate.use(level, player, InteractionHand.MAIN_HAND, blockHit).consumesAction();
     }
 
     @Override

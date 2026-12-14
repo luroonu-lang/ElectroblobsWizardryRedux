@@ -6,18 +6,28 @@ import com.binaris.wizardry.api.content.item.ArtifactItem;
 import com.binaris.wizardry.api.content.spell.SpellContexts;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.Forfeit;
+import com.binaris.wizardry.content.HandbookProgress;
 import com.binaris.wizardry.content.WizardryAttributeModifier;
 import com.binaris.wizardry.content.data.SpellGlyphData;
 import com.binaris.wizardry.content.effect.ContainmentEffect;
 import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
+import com.binaris.wizardry.content.effect.TransienceMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
+import com.binaris.wizardry.content.entity.construct.ForcefieldConstruct;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
 import com.binaris.wizardry.content.spell.fire.Disintegration;
+import com.binaris.wizardry.content.spell.ice.FreezingWeapon;
 import com.binaris.wizardry.content.spell.lightning.Charge;
+import com.binaris.wizardry.content.spell.lightning.Paralysis;
 import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
+import com.binaris.wizardry.content.spell.necromancy.Possession;
+import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
+import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
+import com.binaris.wizardry.content.spell.sorcery.Dispossess;
+import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
 import com.binaris.wizardry.core.DataEvents;
@@ -68,14 +78,19 @@ public final class EBEventHelper {
 
     private static void onLivingHurtEvent(WizardryEventBus bus) {
         bus.register(EBLivingHurtEvent.class, Charge::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, ShadowWard::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, Paralysis::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, CurseOfSoulbinding::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, BubbleConstruct::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, FreezingWeapon::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, ForcefieldConstruct::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onHurtEntity);
         bus.register(EBLivingHurtEvent.class, ArtifactItem::onPlayerHurt);
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callHurtEntityEvent);
         bus.register(EBLivingHurtEvent.class, MagicMobEffect.EventCaller::callUserHurtEvent);
         bus.register(EBLivingHurtEvent.class, AllyDesignation::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, WandUpgradeItem::onLivingHurt);
+        bus.register(EBLivingHurtEvent.class, Possession::onLivingHurt);
     }
 
     private static void onLivingTickEvent(WizardryEventBus bus) {
@@ -99,6 +114,7 @@ public final class EBEventHelper {
         bus.register(EBPlayerJoinServerEvent.class, (event -> SpellGlyphData.get((ServerLevel) event.getPlayer().level()).sync((ServerPlayer) event.getPlayer())));
         bus.register(EBPlayerJoinServerEvent.class, (SpellProperties::onPlayerJoin));
         bus.register(EBPlayerJoinServerEvent.class, ConfigManager::onPlayerJoin);
+        bus.register(EBPlayerJoinServerEvent.class, HandbookProgress::onPlayerJoin);
     }
 
     private static void onServerLevelLoad(WizardryEventBus bus) {
@@ -114,6 +130,7 @@ public final class EBEventHelper {
 
     private static void onEntityJoinLevel(WizardryEventBus bus) {
         bus.register(EBEntityJoinLevelEvent.class, DataEvents::onMinionJoinLevel);
+        bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onArrowJoinLevel);
     }
 
     private static void onItemTossEvent(WizardryEventBus bus) {
@@ -122,6 +139,8 @@ public final class EBEventHelper {
 
     private static void onLivingDeathEvent(WizardryEventBus bus) {
         bus.register(EBLivingDeathEvent.class, ArtifactItem::onKillEntity);
+        bus.register(EBLivingDeathEvent.class, Possession::onLivingDeath);
+        bus.register(EBLivingDeathEvent.class, Dispossess::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, MagicMobEffect.EventCaller::callKillEntity);
         bus.register(EBLivingDeathEvent.class, DataEvents::onConjureEntityDeath);
         bus.register(EBLivingDeathEvent.class, WandUpgradeItem::onPlayerKillMob);
@@ -152,14 +171,23 @@ public final class EBEventHelper {
 
     private static void onPlayerInteractEntity(WizardryEventBus bus) {
         bus.register(EBPlayerInteractEntityEvent.class, DataEvents::onPlayerInteractMinion);
+        bus.register(EBPlayerInteractEntityEvent.class, TransienceMobEffect::onPlayerInteractEntity);
+        bus.register(EBPlayerInteractEntityEvent.class, Possession::onPlayerInteractEntity);
+        bus.register(EBPlayerInteractEntityEvent.class, ForcefieldConstruct::onPlayerInteractEntity);
     }
 
     private static void onPlayerUseBlock(WizardryEventBus bus) {
         bus.register(EBPlayerUseBlockEvent.class, ArcaneLockSpell::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, Possession::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, Clairvoyance::onPlayerUseBlock);
+        bus.register(EBPlayerUseBlockEvent.class, ForcefieldConstruct::onPlayerUseBlock);
     }
 
     private static void onPlayerBreakBlock(WizardryEventBus bus) {
         bus.register(EBPlayerBreakBlockEvent.class, ArcaneLockSpell::onPlayerBreakBlock);
+        bus.register(EBPlayerBreakBlockEvent.class, TransienceMobEffect::onPlayerBreakBlock);
+        bus.register(EBPlayerBreakBlockEvent.class, Possession::onPlayerBreakBlock);
     }
 
     private static void onItemPickup(WizardryEventBus bus) {

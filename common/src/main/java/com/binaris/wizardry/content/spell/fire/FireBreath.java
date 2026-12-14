@@ -49,7 +49,7 @@ public class FireBreath extends RaySpell {
     @Override
     protected boolean onEntityHit(CastContext ctx, EntityHitResult entityHit, Vec3 origin) {
         if (entityHit.getEntity() instanceof LivingEntity target) {
-            if (ctx.castingTicks() % target.invulnerableDuration == 1) {
+            if (target.invulnerableDuration > 0 && ctx.castingTicks() % target.invulnerableDuration == 1) {
                 target.setSecondsOnFire((int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))));
                 DamageSource source = ctx.caster() != null ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.FIRE)
                         : target.damageSources().magic();

@@ -5,6 +5,7 @@ import com.binaris.wizardry.api.content.event.EBLivingHurtEvent;
 import com.binaris.wizardry.api.content.event.EBLivingTick;
 import com.binaris.wizardry.api.content.effect.MagicMobEffect;
 import com.binaris.wizardry.api.content.util.EntityUtil;
+import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.effect.FrostStepEffect;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
@@ -16,6 +17,7 @@ import com.binaris.wizardry.setup.registries.EBMobEffects;
 import com.binaris.wizardry.setup.registries.Spells;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -87,6 +89,8 @@ public abstract class LivingEntityMixin {
 
     @Inject(method = "die", at = @At("HEAD"))
     public void EBWIZARDRY$LivingEntityDie(DamageSource damageSource, CallbackInfo ci) {
+        // Server players are fired from ServerPlayerMixin; this guards against firing twice if their die ever calls super
+        if (livingEntity instanceof ServerPlayer) return;
         WizardryEventBus.fireEvent(new EBLivingDeathEvent(livingEntity, damageSource));
     }
 
@@ -108,6 +112,10 @@ public abstract class LivingEntityMixin {
     private void EBWIZARDRY$syncMagicEffectAdded(MobEffectInstance instance, Entity source, CallbackInfo ci) {
         // This already includes the needed checks in the method
         MagicEffectSync.sendToTracking(livingEntity, instance, MagicEffectSyncS2C.Action.ADD);
+        // Only reached on the client side, so the client class is never loaded on a dedicated server
+        if (livingEntity.level().isClientSide && ScreenOverlays.blinksOnApply(instance.getEffect())) {
+            ScreenOverlays.playBlinkEffect(livingEntity);
+        }
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))

@@ -22,7 +22,7 @@ public class IceBarrierConstruct extends ScaledConstructEntity {
 
     public IceBarrierConstruct(EntityType<?> p_19870_, Level p_19871_) {
         super(p_19870_, p_19871_);
-        this.setBaseSize(3, 3);
+        this.setBaseSize(1.8f, 1.05f);
     }
 
     public void setDelay(int delay) {
@@ -33,11 +33,18 @@ public class IceBarrierConstruct extends ScaledConstructEntity {
     @Override
     public void setRot(float yaw, float pitch) {
         super.setRot(yaw, pitch);
-        float a = Mth.cos((float) Math.toRadians(getYRot()));
-        float b = Mth.sin((float) Math.toRadians(getYRot()));
+        setBoundingBox(makeBoundingBox());
+    }
+
+    /// The barrier is a thin wall turned to face its yaw. Unlike 1.12.2, moving the entity rebuilds its bounding box from
+    /// scratch, so the rotated box has to be worked out here rather than only when the rotation is set.
+    @Override
+    protected @NotNull AABB makeBoundingBox() {
+        double a = Math.abs(Mth.cos((float) Math.toRadians(getYRot())));
+        double b = Math.abs(Mth.sin((float) Math.toRadians(getYRot())));
         double x = getBbWidth() / 2 * a + THICKNESS / 2 * b;
         double z = getBbWidth() / 2 * b + THICKNESS / 2 * a;
-        setBoundingBox(new AABB(this.getX() - x, this.getY(), this.getZ() - z, this.getX() + x, this.getY() + getBbHeight(), this.getZ() + z));
+        return new AABB(this.getX() - x, this.getY(), this.getZ() - z, this.getX() + x, this.getY() + getBbHeight(), this.getZ() + z);
     }
 
     @Override

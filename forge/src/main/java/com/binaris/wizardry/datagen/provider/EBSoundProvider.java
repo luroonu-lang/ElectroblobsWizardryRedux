@@ -320,6 +320,8 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSpellSound(EBSounds.SPELL_MUFFLE, "ebwizardry:buff");
         addSpellSound(EBSounds.SPELL_OAKFLESH, "ebwizardry:buff");
         addSpellSound(EBSounds.SPELL_PARALYSIS, "ebwizardry:shockwave");
+        addSpellSound(EBSounds.SPELL_AERIAL_PRISON, "ebwizardry:shockwave");
+        addSpellSound(EBSounds.SPELL_DISPOSSESS, "mob/evocation_illager/prepare_wololo");
         addSpellSound(EBSounds.SPELL_PERMAFROST_END, "ebwizardry:frost_end");
         addSpellSound(EBSounds.SPELL_PERMAFROST_LOOP, "ebwizardry:frost_loop");
         addSpellSound(EBSounds.SPELL_PERMAFROST_START, "ebwizardry:frost_start");

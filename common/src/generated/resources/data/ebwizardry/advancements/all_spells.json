@@ -1,0 +1,2047 @@
+{
+  "parent": "ebwizardry:master",
+  "criteria": {
+    "aerial_prison": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:aerial_prison"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "agility": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:agility"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "arc": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:arc"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "arcane_jammer": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:arcane_jammer"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "arcane_lock": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:arcane_lock"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "arrow_rain": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:arrow_rain"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "banish": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:banish"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "black_hole": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:black_hole"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "blinding_flash": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:blinding_flash"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "blink": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:blink"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "blizzard": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:blizzard"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "boulder": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:boulder"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "bubble": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:bubble"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "celestial_smite": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:celestial_smite"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "chain_lightning": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:chain_lightning"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "charge": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:charge"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "clairvoyance": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:clairvoyance"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "cobwebs": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:cobwebs"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "combustion_rune": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:combustion_rune"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "conjure_block": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:conjure_block"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "conjure_bow": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:conjure_bow"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "conjure_pickaxe": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:conjure_pickaxe"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "conjure_sword": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:conjure_sword"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "containment": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:containment"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "cure_effects": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:cure_effects"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "curse_of_enfeeblement": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:curse_of_enfeeblement"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "curse_of_soulbinding": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:curse_of_soulbinding"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "curse_of_undeath": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:curse_of_undeath"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "dark_vision": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:dark_vision"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "darkness_orb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:darkness_orb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "dart": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:dart"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "decay": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:decay"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "decoy": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:decoy"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "detonate": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:detonate"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "diamondflesh": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:diamondflesh"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "disintegration": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:disintegration"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "dispossess": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:dispossess"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "divination": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:divination"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "dragon_fireball": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:dragon_fireball"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "earthquake": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:earthquake"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "empowering_presence": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:empowering_presence"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "enrage": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:enrage"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "entrapment": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:entrapment"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "evade": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:evade"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fangs": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fangs"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fire_breath": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fire_breath"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fire_resistance": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fire_resistance"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fire_sigil": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fire_sigil"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fire_skin": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fire_skin"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "fireball": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:fireball"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "firebolt": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:firebolt"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "firebomb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:firebomb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "firestorm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:firestorm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "flame_ray": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:flame_ray"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "flamecatcher": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:flamecatcher"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "flaming_axe": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:flaming_axe"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "flaming_weapon": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:flaming_weapon"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "flight": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:flight"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "font_of_mana": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:font_of_mana"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "font_of_vitality": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:font_of_vitality"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "force_arrow": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:force_arrow"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "force_orb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:force_orb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "forcefield": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:forcefield"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "forest_of_thorns": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:forest_of_thorns"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "forests_curse": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:forests_curse"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "freeze": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:freeze"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "freezing_weapon": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:freezing_weapon"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "frost_axe": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:frost_axe"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "frost_barrier": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:frost_barrier"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "frost_ray": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:frost_ray"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "frost_sigil": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:frost_sigil"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "frost_step": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:frost_step"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "glide": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:glide"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "grapple": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:grapple"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "greater_fireball": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:greater_fireball"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "greater_heal": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:greater_heal"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "greater_telekinesis": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:greater_telekinesis"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "greater_ward": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:greater_ward"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "group_heal": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:group_heal"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "growth_aura": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:growth_aura"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "guardian_beam": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:guardian_beam"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "hailstorm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:hailstorm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "heal": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:heal"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "heal_ally": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:heal_ally"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "healing_aura": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:healing_aura"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "homing_spark": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:homing_spark"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_age": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_age"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_charge": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_charge"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_lance": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_lance"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_shard": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_shard"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_shroud": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_shroud"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_spikes": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_spikes"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ice_statue": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ice_statue"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "iceball": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:iceball"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ignite": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ignite"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "imbue_weapon": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:imbue_weapon"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "intimidate": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:intimidate"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "invigorating_presence": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:invigorating_presence"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "invisibility": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:invisibility"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "invoke_weather": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:invoke_weather"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ironflesh": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ironflesh"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "leap": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:leap"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "levitation": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:levitation"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "life_drain": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:life_drain"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "light": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:light"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_arrow": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_arrow"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_bolt": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_bolt"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_disc": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_disc"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_hammer": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_hammer"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_ray": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_ray"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_sigil": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_sigil"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "lightning_web": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_web"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "magic_missile": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:magic_missile"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "mark_sacrifice": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:mark_sacrifice"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "metamorphosis": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:metamorphosis"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "meteor": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:meteor"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "mind_control": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:mind_control"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "mind_trick": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:mind_trick"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "mine": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:mine"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "mirage": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:mirage"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "muffle": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:muffle"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "oakflesh": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:oakflesh"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "paralysis": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:paralysis"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "permafrost": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:permafrost"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "phase_step": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:phase_step"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "plague_of_darkness": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:plague_of_darkness"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "pocket_furnace": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:pocket_furnace"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "pocket_workbench": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:pocket_workbench"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "poison": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:poison"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "poison_bomb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:poison_bomb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "possession": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:possession"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "radiant_totem": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:radiant_totem"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ray_of_purification": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ray_of_purification"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "remove_curse": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:remove_curse"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "replenish_hunger": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:replenish_hunger"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "resurrection": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:resurrection"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "reversal": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:reversal"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ring_of_fire": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ring_of_fire"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "satiety": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:satiety"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "shadow_ward": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:shadow_ward"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "shield": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:shield"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "shockwave": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:shockwave"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "shulker_bullet": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:shulker_bullet"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "sixth_sense": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:sixth_sense"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "slime": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:slime"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "slow_time": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:slow_time"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "smoke_bomb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:smoke_bomb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "snare": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:snare"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "spark_bomb": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:spark_bomb"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "spectral_pathway": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:spectral_pathway"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "speed_time": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:speed_time"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "spider_swarm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:spider_swarm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "static_aura": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:static_aura"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "stormcloud": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:stormcloud"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_blaze": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_blaze"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_ice_wraith": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_ice_wraith"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_iron_golem": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_iron_golem"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_lightning_wraith": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_lightning_wraith"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_phoenix": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_phoenix"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_shadow_wraith": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_shadow_wraith"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_skeleton": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_skeleton"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_skeleton_legion": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_skeleton_legion"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_snow_golem": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_snow_golem"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_spirit_horse": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_spirit_horse"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_spirit_wolf": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_spirit_wolf"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_storm_elemental": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_storm_elemental"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_wither_skeleton": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_wither_skeleton"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_zombie": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_zombie"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "telekinesis": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:telekinesis"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "thunderbolt": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:thunderbolt"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "thunderstorm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:thunderstorm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "tornado": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:tornado"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "transience": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:transience"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "transportation": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:transportation"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "vanishing_box": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:vanishing_box"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "vex_swarm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:vex_swarm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "wall_of_frost": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:wall_of_frost"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "ward": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:ward"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "water_breathing": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:water_breathing"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "whirlwind": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:whirlwind"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "wither": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:wither"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "wither_skull": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:wither_skull"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "withering_totem": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:withering_totem"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "zombie_apocalypse": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:zombie_apocalypse"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.ebwizardry.all_spells.desc"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "ebwizardry:spell_book"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.ebwizardry.all_spells"
+    }
+  },
+  "requirements": [
+    [
+      "magic_missile"
+    ],
+    [
+      "smoke_bomb"
+    ],
+    [
+      "poison_bomb"
+    ],
+    [
+      "firebomb"
+    ],
+    [
+      "thunderbolt"
+    ],
+    [
+      "dart"
+    ],
+    [
+      "leap"
+    ],
+    [
+      "force_arrow"
+    ],
+    [
+      "wither_skull"
+    ],
+    [
+      "ice_lance"
+    ],
+    [
+      "firebolt"
+    ],
+    [
+      "spark_bomb"
+    ],
+    [
+      "iceball"
+    ],
+    [
+      "ice_shard"
+    ],
+    [
+      "ice_charge"
+    ],
+    [
+      "fireball"
+    ],
+    [
+      "homing_spark"
+    ],
+    [
+      "lightning_arrow"
+    ],
+    [
+      "force_orb"
+    ],
+    [
+      "spectral_pathway"
+    ],
+    [
+      "darkness_orb"
+    ],
+    [
+      "fire_resistance"
+    ],
+    [
+      "dark_vision"
+    ],
+    [
+      "font_of_vitality"
+    ],
+    [
+      "font_of_mana"
+    ],
+    [
+      "conjure_block"
+    ],
+    [
+      "invisibility"
+    ],
+    [
+      "water_breathing"
+    ],
+    [
+      "agility"
+    ],
+    [
+      "fire_skin"
+    ],
+    [
+      "static_aura"
+    ],
+    [
+      "ice_shroud"
+    ],
+    [
+      "muffle"
+    ],
+    [
+      "greater_ward"
+    ],
+    [
+      "heal"
+    ],
+    [
+      "satiety"
+    ],
+    [
+      "remove_curse"
+    ],
+    [
+      "cure_effects"
+    ],
+    [
+      "ignite"
+    ],
+    [
+      "flame_ray"
+    ],
+    [
+      "disintegration"
+    ],
+    [
+      "freeze"
+    ],
+    [
+      "life_drain"
+    ],
+    [
+      "frost_ray"
+    ],
+    [
+      "wither"
+    ],
+    [
+      "poison"
+    ],
+    [
+      "heal_ally"
+    ],
+    [
+      "evade"
+    ],
+    [
+      "fangs"
+    ],
+    [
+      "guardian_beam"
+    ],
+    [
+      "dragon_fireball"
+    ],
+    [
+      "fire_breath"
+    ],
+    [
+      "greater_heal"
+    ],
+    [
+      "pocket_furnace"
+    ],
+    [
+      "enrage"
+    ],
+    [
+      "firestorm"
+    ],
+    [
+      "group_heal"
+    ],
+    [
+      "blinding_flash"
+    ],
+    [
+      "detonate"
+    ],
+    [
+      "invoke_weather"
+    ],
+    [
+      "oakflesh"
+    ],
+    [
+      "ironflesh"
+    ],
+    [
+      "diamondflesh"
+    ],
+    [
+      "frost_step"
+    ],
+    [
+      "permafrost"
+    ],
+    [
+      "growth_aura"
+    ],
+    [
+      "levitation"
+    ],
+    [
+      "whirlwind"
+    ],
+    [
+      "replenish_hunger"
+    ],
+    [
+      "vanishing_box"
+    ],
+    [
+      "shulker_bullet"
+    ],
+    [
+      "pocket_workbench"
+    ],
+    [
+      "flight"
+    ],
+    [
+      "banish"
+    ],
+    [
+      "phase_step"
+    ],
+    [
+      "meteor"
+    ],
+    [
+      "arrow_rain"
+    ],
+    [
+      "reversal"
+    ],
+    [
+      "plague_of_darkness"
+    ],
+    [
+      "forests_curse"
+    ],
+    [
+      "blizzard"
+    ],
+    [
+      "curse_of_enfeeblement"
+    ],
+    [
+      "curse_of_undeath"
+    ],
+    [
+      "fire_sigil"
+    ],
+    [
+      "frost_sigil"
+    ],
+    [
+      "lightning_sigil"
+    ],
+    [
+      "ice_spikes"
+    ],
+    [
+      "invigorating_presence"
+    ],
+    [
+      "ring_of_fire"
+    ],
+    [
+      "healing_aura"
+    ],
+    [
+      "frost_barrier"
+    ],
+    [
+      "combustion_rune"
+    ],
+    [
+      "bubble"
+    ],
+    [
+      "entrapment"
+    ],
+    [
+      "hailstorm"
+    ],
+    [
+      "decay"
+    ],
+    [
+      "flaming_weapon"
+    ],
+    [
+      "charge"
+    ],
+    [
+      "curse_of_soulbinding"
+    ],
+    [
+      "greater_telekinesis"
+    ],
+    [
+      "summon_zombie"
+    ],
+    [
+      "summon_snow_golem"
+    ],
+    [
+      "flamecatcher"
+    ],
+    [
+      "flaming_axe"
+    ],
+    [
+      "frost_axe"
+    ],
+    [
+      "conjure_sword"
+    ],
+    [
+      "conjure_pickaxe"
+    ],
+    [
+      "conjure_bow"
+    ],
+    [
+      "summon_blaze"
+    ],
+    [
+      "spider_swarm"
+    ],
+    [
+      "shockwave"
+    ],
+    [
+      "vex_swarm"
+    ],
+    [
+      "summon_wither_skeleton"
+    ],
+    [
+      "summon_skeleton"
+    ],
+    [
+      "metamorphosis"
+    ],
+    [
+      "slime"
+    ],
+    [
+      "grapple"
+    ],
+    [
+      "mirage"
+    ],
+    [
+      "resurrection"
+    ],
+    [
+      "lightning_hammer"
+    ],
+    [
+      "withering_totem"
+    ],
+    [
+      "radiant_totem"
+    ],
+    [
+      "stormcloud"
+    ],
+    [
+      "aerial_prison"
+    ],
+    [
+      "dispossess"
+    ],
+    [
+      "forcefield"
+    ],
+    [
+      "black_hole"
+    ],
+    [
+      "decoy"
+    ],
+    [
+      "imbue_weapon"
+    ],
+    [
+      "freezing_weapon"
+    ],
+    [
+      "lightning_disc"
+    ],
+    [
+      "greater_fireball"
+    ],
+    [
+      "summon_phoenix"
+    ],
+    [
+      "summon_iron_golem"
+    ],
+    [
+      "summon_spirit_wolf"
+    ],
+    [
+      "summon_spirit_horse"
+    ],
+    [
+      "shield"
+    ],
+    [
+      "possession"
+    ],
+    [
+      "slow_time"
+    ],
+    [
+      "transportation"
+    ],
+    [
+      "mind_control"
+    ],
+    [
+      "ice_statue"
+    ],
+    [
+      "wall_of_frost"
+    ],
+    [
+      "light"
+    ],
+    [
+      "forest_of_thorns"
+    ],
+    [
+      "snare"
+    ],
+    [
+      "clairvoyance"
+    ],
+    [
+      "sixth_sense"
+    ],
+    [
+      "transience"
+    ],
+    [
+      "empowering_presence"
+    ],
+    [
+      "mark_sacrifice"
+    ],
+    [
+      "intimidate"
+    ],
+    [
+      "mind_trick"
+    ],
+    [
+      "paralysis"
+    ],
+    [
+      "mine"
+    ],
+    [
+      "blink"
+    ],
+    [
+      "shadow_ward"
+    ],
+    [
+      "divination"
+    ],
+    [
+      "glide"
+    ],
+    [
+      "thunderstorm"
+    ],
+    [
+      "celestial_smite"
+    ],
+    [
+      "arc"
+    ],
+    [
+      "lightning_ray"
+    ],
+    [
+      "chain_lightning"
+    ],
+    [
+      "lightning_bolt"
+    ],
+    [
+      "lightning_web"
+    ],
+    [
+      "summon_lightning_wraith"
+    ],
+    [
+      "summon_ice_wraith"
+    ],
+    [
+      "summon_storm_elemental"
+    ],
+    [
+      "summon_shadow_wraith"
+    ],
+    [
+      "telekinesis"
+    ],
+    [
+      "containment"
+    ],
+    [
+      "summon_skeleton_legion"
+    ],
+    [
+      "tornado"
+    ],
+    [
+      "earthquake"
+    ],
+    [
+      "ward"
+    ],
+    [
+      "arcane_jammer"
+    ],
+    [
+      "ray_of_purification"
+    ],
+    [
+      "arcane_lock"
+    ],
+    [
+      "boulder"
+    ],
+    [
+      "speed_time"
+    ],
+    [
+      "cobwebs"
+    ],
+    [
+      "zombie_apocalypse"
+    ],
+    [
+      "ice_age"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

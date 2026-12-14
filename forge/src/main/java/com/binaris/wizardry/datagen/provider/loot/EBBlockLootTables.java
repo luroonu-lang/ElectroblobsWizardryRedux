@@ -36,6 +36,9 @@ public final class EBBlockLootTables extends BlockLootSubProvider {
         // No drop ones
         this.add(EBBlocks.PERMAFROST.get(), noDrop());
         this.add(EBBlocks.VANISHING_COBWEB.get(), noDrop());
+        this.add(EBBlocks.SNARE.get(), noDrop());
+        this.add(EBBlocks.THORNS.get(), noDrop());
+        this.add(EBBlocks.DRY_FROSTED_ICE.get(), noDrop());
         this.add(EBBlocks.OBSIDIAN_CRUST.get(), noDrop());
         this.add(EBBlocks.SPECTRAL_BLOCK.get(), noDrop());
     }

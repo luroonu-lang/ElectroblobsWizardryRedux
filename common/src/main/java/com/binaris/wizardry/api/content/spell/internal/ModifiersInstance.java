@@ -72,10 +72,13 @@ public class ModifiersInstance {
         inst.baseValue = tag.getFloat("Base");
         if (tag.contains("Modifiers")) {
             ListTag list = tag.getList("Modifiers", Tag.TAG_COMPOUND);
+            SpellModifiers.Operation[] operations = SpellModifiers.Operation.values();
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag e = list.getCompound(i);
-                inst.modifiers.add(new SpellModifiers.ModifierEntry(
-                        SpellModifiers.Operation.values()[e.getInt("Op")], e.getFloat("Amount")));
+                int op = e.getInt("Op");
+                // Skip a corrupted entry instead of throwing, which would stop the player's data from loading
+                if (op < 0 || op >= operations.length) continue;
+                inst.modifiers.add(new SpellModifiers.ModifierEntry(operations[op], e.getFloat("Amount")));
             }
         }
         return inst;

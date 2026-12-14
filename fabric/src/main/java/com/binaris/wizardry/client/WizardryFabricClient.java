@@ -4,6 +4,7 @@ import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.client.effect.ArcaneLockRender;
 import com.binaris.wizardry.client.effect.BookshelfHighlightRender;
 import com.binaris.wizardry.client.effect.ContainmentFieldRender;
+import com.binaris.wizardry.client.effect.TransportationMarkerRender;
 import com.binaris.wizardry.client.effect.WingsRender;
 import com.binaris.wizardry.core.config.ConfigManager;
 import com.binaris.wizardry.core.networking.c2s.RequestPlayerDataSyncC2S;
@@ -39,6 +40,7 @@ public final class WizardryFabricClient implements ClientModInitializer {
             reg.register(p.get(), f::apply);
         });
 
+        HudRenderCallback.EVENT.register((guiGraphics, delta) -> ScreenOverlays.render(guiGraphics, guiGraphics.guiWidth(), guiGraphics.guiHeight()));
         HudRenderCallback.EVENT.register(((guiGraphics, delta) -> SpellGUIDisplay.draw(guiGraphics, guiGraphics.pose(), delta)));
 
         EBRenderers.createEntityLayers((layer, supplier) -> EntityModelLayerRegistry.registerModelLayer(layer, supplier::get));
@@ -59,6 +61,9 @@ public final class WizardryFabricClient implements ClientModInitializer {
 
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.SPECTRAL_BLOCK.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.VANISHING_COBWEB.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.SNARE.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.THORNS.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.DRY_FROSTED_ICE.get(), RenderType.translucent());
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.CRYSTAL_FLOWER.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.POTTED_CRYSTAL_FLOWER.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(EBBlocks.OAK_LECTERN.get(), RenderType.cutout());
@@ -85,5 +90,6 @@ public final class WizardryFabricClient implements ClientModInitializer {
         ArcaneLockRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         WingsRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
         BookshelfHighlightRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
+        TransportationMarkerRender.render(ctx.camera(), ctx.matrixStack(), ctx.tickDelta());
     }
 }

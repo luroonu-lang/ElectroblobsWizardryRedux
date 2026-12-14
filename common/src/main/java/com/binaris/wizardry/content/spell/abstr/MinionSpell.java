@@ -173,12 +173,13 @@ public class MinionSpell<T extends Mob> extends Spell {
 
         int spawned = 0;
         for (int i = 0; i < property(DefaultProperties.MINION_COUNT); i++) {
-            int range = property(DefaultProperties.SUMMON_RADIUS);
+            // At least 1: the radius comes from data files, and a 0 would make nextInt(0) below crash the server
+            int range = Math.max(1, property(DefaultProperties.SUMMON_RADIUS));
             BlockPos pos = BlockUtil.findNearbyFloorSpace(ctx.caster(), range, range * 2);
 
             if (flying) {
                 if (pos != null) {
-                    pos = pos.atY(2);
+                    pos = pos.above(2); // Make sure the flying entity spawns above the ground
                 } else {
                     pos = BlockPos.containing(ctx.caster().position().relative(Direction.NORTH, ctx.world().random.nextInt(range * 2) - range)
                             .relative(Direction.EAST, ctx.world().random.nextInt(range * 2) - range));
@@ -210,6 +211,9 @@ public class MinionSpell<T extends Mob> extends Spell {
 
             minion.setHealth(minion.getMaxHealth());
             minion.finalizeSpawn((ServerLevelAccessor) ctx.world(), ctx.world().getCurrentDifficultyAt(pos), MobSpawnType.MOB_SUMMONED, null, null);
+            // As in 1.12, minions never pick up items: they drop nothing when they die or vanish, so anything they picked
+            // up (a dead player's gear, for example) would be lost
+            minion.setCanPickUpLoot(false);
             this.addMinionExtras(minion, ctx, i);
 
             if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(minion, data, this, ctx.caster(), ctx))) continue;

@@ -17,6 +17,8 @@ import net.minecraftforge.fml.common.Mod;
 public class ForgeModClientEvents {
     @SubscribeEvent
     public static void onRegisterOverlays(RegisterGuiOverlaysEvent event) {
+        event.registerAbove(VanillaGuiOverlay.HELMET.id(), "screen_overlays", (forgeGui, guiGraphics, partialTicks, width, height) ->
+                ScreenOverlays.render(guiGraphics, width, height));
         event.registerBelow(VanillaGuiOverlay.CROSSHAIR.id(), "charge_meter", (forgeGui, guiGraphics, partialTicks, width, height) -> {
             Player player = Minecraft.getInstance().player;
 

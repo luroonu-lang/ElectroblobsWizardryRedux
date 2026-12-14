@@ -7,7 +7,12 @@ import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
 import com.binaris.wizardry.content.entity.construct.*;
+import com.binaris.wizardry.content.entity.living.IceWraith;
 import com.binaris.wizardry.content.entity.living.LightningWraith;
+import com.binaris.wizardry.content.entity.living.Phoenix;
+import com.binaris.wizardry.content.entity.living.ShadowWraith;
+import com.binaris.wizardry.content.entity.living.SpectralGolem;
+import com.binaris.wizardry.content.entity.living.StormElemental;
 import com.binaris.wizardry.content.entity.projectile.*;
 import com.binaris.wizardry.content.spell.necromancy.BlockWithSurprise;
 import com.binaris.wizardry.content.spell.DefaultProperties;
@@ -41,9 +46,9 @@ public final class Spells {
     public static final Spell ARC;
     public static final Spell THUNDERBOLT;
     public static final Spell SUMMON_ZOMBIE;
-    // snare
+    public static final Spell SNARE;
     public static final Spell DART;
-    // light
+    public static final Spell LIGHT;
     public static final Spell TELEKINESIS;
     public static final Spell HEAL;
 
@@ -55,9 +60,9 @@ public final class Spells {
     public static final Spell FROST_RAY;
     public static final Spell SUMMON_SNOW_GOLEM;
     public static final Spell ICE_SHARD;
-    // ice_statue
+    public static final Spell ICE_STATUE;
     public static final Spell FROST_SIGIL;
-    //lightning_ray
+    public static final Spell LIGHTNING_RAY;
     public static final Spell SPARK_BOMB;
     public static final Spell HOMING_SPARK;
     public static final Spell LIGHTNING_SIGIL;
@@ -71,14 +76,14 @@ public final class Spells {
     public static final Spell BUBBLE;
     public static final Spell WHIRLWIND;
     public static final Spell POISON_BOMB;
-    //summon spirit wolf
-    // blink
+    public static final Spell SUMMON_SPIRIT_WOLF;
+    public static final Spell BLINK;
     public static final Spell AGILITY;
     public static final Spell CONJURE_SWORD;
     public static final Spell CONJURE_PICKAXE;
     public static final Spell CONJURE_BOW;
     public static final Spell FORCE_ARROW;
-    // shield
+    public static final Spell SHIELD;
     public static final Spell REPLENISH_HUNGER;
     public static final Spell CURE_EFFECTS;
     public static final Spell HEAL_ALLY;
@@ -89,106 +94,108 @@ public final class Spells {
     public static final Spell FIRE_SKIN;
     public static final Spell FLAMING_AXE;
     public static final Spell BLIZZARD;
-    // summon ice wraith
-    // ice_shroud
+    public static final Spell SUMMON_ICE_WRAITH;
+    public static final Spell ICE_SHROUD;
     public static final Spell ICE_CHARGE;
     public static final Spell FROST_AXE;
     public static final Spell INVOKE_WEATHER;
-    // chain lightning
-    // lightning bolt
+    public static final Spell CHAIN_LIGHTNING;
+    public static final Spell LIGHTNING_BOLT;
     public static final Spell SUMMON_LIGHTNING_WRAITH;
     public static final Spell STATIC_AURA;
-    // lightning disc
-    // mind control
+    public static final Spell LIGHTNING_DISC;
+    public static final Spell MIND_CONTROL;
     public static final Spell SUMMON_WITHER_SKELETON;
     public static final Spell ENTRAPMENT;
     public static final Spell WITHER_SKULL;
     public static final Spell DARKNESS_ORB;
-    // shadow ward
+    public static final Spell SHADOW_WARD;
     public static final Spell DECAY;
     public static final Spell WATER_BREATHING;
     public static final Spell TORNADO;
-    // glide
-    // summon spirit horse
+    public static final Spell SUMMON_SPIRIT_HORSE;
     public static final Spell SPIDER_SWARM;
     public static final Spell SLIME;
     public static final Spell INVISIBILITY;
     public static final Spell LEVITATION;
     public static final Spell FORCE_ORB;
-    // transportation
+    public static final Spell TRANSPORTATION;
     public static final Spell SPECTRAL_PATHWAY;
     public static final Spell PHASE_STEP;
     public static final Spell VANISHING_BOX;
     public static final Spell GREATER_HEAL;
     public static final Spell HEALING_AURA;
-    // force field
-    // iron flesh
-    // transience
+    public static final Spell FORCEFIELD;
+    public static final Spell IRONFLESH;
+    public static final Spell TRANSIENCE;
     public static final Spell METEOR;
     public static final Spell FIRE_BREATH;
-    // summon phoenix
+    public static final Spell SUMMON_PHOENIX;
     public static final Spell ICE_AGE;
-    // wall of frost
+    public static final Spell WALL_OF_FROST;
     public static final Spell SUMMON_ICE_GIANT;
-    // thunderstorm
-    // lightning hammer
+    public static final Spell LIGHTNING_HAMMER;
     public static final Spell PLAGUE_DARKNESS;
     public static final Spell SUMMON_SKELETON_LEGION;
-    // summon shadow wraith
+    public static final Spell SUMMON_SHADOW_WRAITH;
     public static final Spell FOREST_CURSE;
     public static final Spell FLIGHT;
     public static final Spell SILVERFISH_SWARM;
-    // black hole
+    public static final Spell BLACK_HOLE;
     public static final Spell SHOCKWAVE;
-    // summon iron golem
+    public static final Spell SUMMON_IRON_GOLEM;
     public static final Spell ARROW_RAIN;
-    // diamond flesh
+    public static final Spell DIAMONDFLESH;
     public static final Spell FONT_OF_VITALITY;
     public static final Spell SMOKE_BOMB;
-    // mind trick
+    public static final Spell MIND_TRICK;
     public static final Spell LEAP;
     public static final Spell POCKET_FURNACE;
-    // intimidate
+    public static final Spell INTIMIDATE;
     public static final Spell BANISH;
-    // sixth sense
+    public static final Spell SIXTH_SENSE;
     public static final Spell DARK_VISION;
-    // clairvoyance
+    public static final Spell CLAIRVOYANCE;
     public static final Spell POCKET_WORKBENCH;
-    // imbue weapon
+    public static final Spell IMBUE_WEAPON;
     public static final Spell INVIGORATING_PRESENCE;
     public static final Spell OAK_FLESH;
-    // greater fireball
+    public static final Spell GREATER_FIREBALL;
     public static final Spell FLAMING_WEAPON;
     public static final Spell ICE_LANCE;
-    // freezing weapon
+    public static final Spell FREEZING_WEAPON;
     public static final Spell ICE_SPIKES;
     public static final Spell LIGHTNING_PULSE;
     public static final Spell CURSE_OF_SOULBINDING;
     public static final Spell COBWEBS;
-    // decoy
+    public static final Spell DECOY;
     public static final Spell CONJURE_ARMOR;
     public static final Spell ARCANE_JAMMER;
     public static final Spell GROUP_HEAL;
     public static final Spell HAILSTORM;
-    // lightning web
-    // summon storm elemental
+    public static final Spell LIGHTNING_WEB;
+    public static final Spell SUMMON_STORM_ELEMENTAL;
     public static final Spell EARTHQUAKE;
     public static final Spell FONT_OF_MANA;
-    // mine
+    public static final Spell MINE;
     public static final Spell CONJURE_BLOCK;
-    // muffle
+    public static final Spell MUFFLE;
     public static final Spell WARD;
     public static final Spell EVADE;
     public static final Spell ICE_BALL;
     public static final Spell CHARGE;
     public static final Spell REVERSAL;
-    // grapple
-    // divination
-    // empowering presence
+    public static final Spell GRAPPLE;
+    public static final Spell MIRAGE;
+    public static final Spell CELESTIAL_SMITE;
+    public static final Spell THUNDERSTORM;
+    public static final Spell GLIDE;
+    public static final Spell DIVINATION;
+    public static final Spell EMPOWERING_PRESENCE;
     public static final Spell DISINTEGRATION;
     public static final Spell COMBUSTION_RUNE;
     public static final Spell FROST_STEP;
-    // paralysis
+    public static final Spell PARALYSIS;
     public static final Spell SHULKER_BULLET;
     public static final Spell CURSE_OF_UNDEATH;
     public static final Spell DRAGON_FIREBALL;
@@ -200,27 +207,29 @@ public final class Spells {
     public static final Spell GREATER_WARD;
     public static final Spell RAY_OF_PURIFICATION;
     public static final Spell REMOVE_CURSE;
-    // possession
+    public static final Spell POSSESSION;
     public static final Spell CURSE_OF_ENFEEBLEMENT;
-    // forest_of_thorns
+    public static final Spell FOREST_OF_THORNS;
     public static final Spell SPEED_TIME;
-    // slow time
-    // resurrection
-    // frost barrier
+    public static final Spell SLOW_TIME;
+    public static final Spell RESURRECTION;
+    public static final Spell FROST_BARRIER;
     public static final Spell BLINDING_FLASH;
     public static final Spell ENRAGE;
-    // mark sacrifice
+    public static final Spell MARK_SACRIFICE;
     public static final Spell PERMAFROST;
-    // storm cloud
-    // withering totem
+    public static final Spell STORMCLOUD;
+    public static final Spell WITHERING_TOTEM;
     public static final Spell FANGS;
     public static final Spell GUARDIAN_BEAM;
-    // radiant totem
+    public static final Spell RADIANT_TOTEM;
+    // Original spells, not from 1.12
+    public static final Spell AERIAL_PRISON;
+    public static final Spell DISPOSSESS;
     public static final Spell FIRESTORM;
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
     public static final Spell BOULDER;
-    // celestial smite
 
     // TEST SPELLS (SENSIBLES)
     public static final Spell OJOSPOCOS;
@@ -490,6 +499,24 @@ public final class Spells {
                         .build()
         ));
 
+        ICE_SHROUD = spell("ice_shroud", () -> new BuffSpell(0.3f, 0.5f, 1, EBMobEffects.ICE_SHROUD).soundValues(1, 1.6f, 0.4f).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.ICE, SpellTypes.DEFENCE, SpellAction.POINT_UP, 40, 0, 250)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.ICE_SHROUD.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.ICE_SHROUD.get()), 0)
+                        .add(DefaultProperties.EFFECT_DURATION, 100)
+                        .add(DefaultProperties.EFFECT_STRENGTH, 0)
+                        .build()
+        ));
+
+        MUFFLE = spell("muffle", () -> new BuffSpell(0.3f, 0.4f, 0.8f, EBMobEffects.MUFFLE).soundValues(0.7f, 1.2f, 0.4f).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.NOVICE, Elements.SORCERY, SpellTypes.BUFF, SpellAction.POINT_UP, 5, 0, 25)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.MUFFLE.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.MUFFLE.get()), 0)
+                        .build()
+        ));
+
         GREATER_WARD = spell("greater_ward", () -> new BuffSpell(0.75f, 0.6f, 0.8f, EBMobEffects.WARD).assignProperties(
                 SpellProperties.builder()
                         .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.BUFF, SpellAction.POINT_UP, 20, 10, 65)
@@ -555,6 +582,20 @@ public final class Spells {
                         .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 20, 0, 50)
                         .add(BuffSpell.getEffectDurationProperty(EBMobEffects.OAKFLESH.get()), 600)
                         .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.OAKFLESH.get()), 0)
+                        .build()));
+
+        IRONFLESH = spell("ironflesh", () -> new BuffSpell(0.4f, 0.5f, 0.6f, EBMobEffects.IRONFLESH).soundValues(0.7f, 1.2f, 0.4f)
+                .assignProperties(SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 30, 15, 100)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.IRONFLESH.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.IRONFLESH.get()), 0)
+                        .build()));
+
+        DIAMONDFLESH = spell("diamondflesh", () -> new BuffSpell(0.1f, 0.7f, 1, EBMobEffects.DIAMONDFLESH).soundValues(0.7f, 1.2f, 0.4f)
+                .assignProperties(SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.MASTER, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 100, 25, 300)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.DIAMONDFLESH.get()), 600)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.DIAMONDFLESH.get()), 0)
                         .build()));
 
         FROST_STEP = spell("frost_step", () -> new BuffSpell(0.3f, 0.4f, 0.8f, EBMobEffects.FROST_STEP).soundValues(0.7f, 1.2f, 0.4f)
@@ -659,7 +700,7 @@ public final class Spells {
                         .add(DefaultProperties.HEALTH, 1F)
                         .build()));
 
-        //FROST_BARRIER = spell("frost_barrier", FrostBarrier::new);
+        FROST_BARRIER = spell("frost_barrier", FrostBarrier::new);
 
         COMBUSTION_RUNE = spell("combustion_rune", () -> new ConstructRangedSpell<>(CombustionRuneConstruct::new, true).floor(true)
                 .assignProperties(SpellProperties.builder()
@@ -682,7 +723,7 @@ public final class Spells {
 
         CURSE_OF_SOULBINDING = spell("curse_of_soulbinding", CurseOfSoulbinding::new);
 
-        GREATER_TELEKINESIS = spell("greater_telekinesis", BlockWithSurprise::new); // todo
+        GREATER_TELEKINESIS = spell("greater_telekinesis", GreaterTelekinesis::new);
 
         LIGHTNING_PULSE = spell("lightning_pulse", LightningPulse::new);
 
@@ -840,13 +881,188 @@ public final class Spells {
 
         SLIME = spell("slime", TrapSlime::new);
 
+        GRAPPLE = spell("grapple", Grapple::new);
+
+        MIRAGE = spell("mirage", () -> new BuffSpell(0.64f, 0.47f, 0.9f, EBMobEffects.MIRAGE).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.SORCERY, SpellTypes.ALTERATION, SpellAction.POINT_UP, 40, 10, 200)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.MIRAGE.get()), 400)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.MIRAGE.get()), 0)
+                        .build()
+        ));
+
+        RESURRECTION = spell("resurrection", Resurrection::new);
+
+        LIGHTNING_HAMMER = spell("lightning_hammer", LightningHammer::new);
+
+        WITHERING_TOTEM = spell("withering_totem", WitheringTotem::new);
+
+        RADIANT_TOTEM = spell("radiant_totem", RadiantTotem::new);
+
+        STORMCLOUD = spell("stormcloud", Stormcloud::new);
+
+        AERIAL_PRISON = spell("aerial_prison", AerialPrison::new);
+
+        DISPOSSESS = spell("dispossess", Dispossess::new);
+
+        FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.THRUST, 45, 15, 200)
+                        .add(DefaultProperties.DURATION, 600)
+                        .add(DefaultProperties.EFFECT_RADIUS, 3)
+                        .build()
+        ));
+
+        BLACK_HOLE = spell("black_hole", () -> new ConstructRangedSpell<>(BlackHoleConstruct::new, false)
+                .soundValues(2, 0.7f, 0).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.SORCERY, SpellTypes.CONSTRUCT, SpellAction.POINT, 150, 25, 400)
+                                .add(DefaultProperties.DURATION, 400)
+                                .add(DefaultProperties.RANGE, 10F)
+                                .add(DefaultProperties.EFFECT_RADIUS, 3)
+                                .build()
+                ));
+
+        DECOY = spell("decoy", Decoy::new);
+
+        IMBUE_WEAPON = spell("imbue_weapon", ImbueWeapon::new);
+
+        FREEZING_WEAPON = spell("freezing_weapon", FreezingWeapon::new);
+
+        LIGHTNING_DISC = spell("lightning_disc", () -> new ProjectileSpell<>(LightningDiscEntity::new)
+                .soundValues(1, 0.95f, 0.3f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.ADVANCED, Elements.LIGHTNING, SpellTypes.PROJECTILE, SpellAction.POINT, 25, 5, 60)
+                                .add(DefaultProperties.RANGE, 30f)
+                                .add(DefaultProperties.DAMAGE, 12f)
+                                .add(DefaultProperties.SEEKING_STRENGTH, 5)
+                                .build()
+                ));
+
+        GREATER_FIREBALL = spell("greater_fireball", GreaterFireball::new);
+
+        SUMMON_PHOENIX = spell("summon_phoenix", () -> new MinionSpell<>((l) -> new Phoenix(EBEntities.PHOENIX.get(), l))
+                .flying(true).soundValues(1, 1.1f, 0.1f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.FIRE, SpellTypes.MINION, SpellAction.SUMMON, 150, 20, 400)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                ));
+
+        SUMMON_IRON_GOLEM = spell("summon_iron_golem", () -> new MinionSpell<>((l) -> new SpectralGolem(EBEntities.SPECTRAL_GOLEM.get(), l))
+                .soundValues(1, 1.1f, 0.1f).assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.SORCERY, SpellTypes.MINION, SpellAction.SUMMON, 175, 20, 400)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                ));
+
+        SUMMON_SPIRIT_WOLF = spell("summon_spirit_wolf", SummonSpiritWolf::new);
+
+        SUMMON_SPIRIT_HORSE = spell("summon_spirit_horse", SummonSpiritHorse::new);
+
+        SHIELD = spell("shield", Shield::new);
+
+        POSSESSION = spell("possession", Possession::new);
+
+        SLOW_TIME = spell("slow_time", SlowTime::new);
+
+        TRANSPORTATION = spell("transportation", Transportation::new);
+
+        MIND_CONTROL = spell("mind_control", MindControl::new);
+
+        ICE_STATUE = spell("ice_statue", IceStatue::new);
+
+        WALL_OF_FROST = spell("wall_of_frost", WallOfFrost::new);
+
+        LIGHT = spell("light", Light::new);
+
+        FOREST_OF_THORNS = spell("forest_of_thorns", ForestOfThorns::new);
+
+        SNARE = spell("snare", Snare::new);
+
+        CLAIRVOYANCE = spell("clairvoyance", Clairvoyance::new);
+
+        SIXTH_SENSE = spell("sixth_sense", SixthSense::new);
+
+        TRANSIENCE = spell("transience", Transience::new);
+
+        EMPOWERING_PRESENCE = spell("empowering_presence", EmpoweringPresence::new);
+
+        MARK_SACRIFICE = spell("mark_sacrifice", MarkSacrifice::new);
+
+        INTIMIDATE = spell("intimidate", Intimidate::new);
+
+        MIND_TRICK = spell("mind_trick", MindTrick::new);
+
+        PARALYSIS = spell("paralysis", Paralysis::new);
+
+        MINE = spell("mine", Mine::new);
+
+        BLINK = spell("blink", Blink::new);
+
+        SHADOW_WARD = spell("shadow_ward", ShadowWard::new);
+
+        DIVINATION = spell("divination", Divination::new);
+
+        GLIDE = spell("glide", Glide::new);
+
+        THUNDERSTORM = spell("thunderstorm", Thunderstorm::new);
+
+        CELESTIAL_SMITE = spell("celestial_smite", CelestialSmite::new);
+
         ARC = spell("arc", Arc::new);
+
+        LIGHTNING_RAY = spell("lightning_ray", LightningRay::new);
+
+        CHAIN_LIGHTNING = spell("chain_lightning", ChainLightning::new);
+
+        LIGHTNING_BOLT = spell("lightning_bolt", LightningBoltSpell::new);
+
+        LIGHTNING_WEB = spell("lightning_web", LightningWeb::new);
 
         SUMMON_LIGHTNING_WRAITH = spell("summon_lightning_wraith", () -> new MinionSpell<>((l) -> new LightningWraith(EBEntities.LIGHTNING_WRAITH.get(), l)))
                 .soundValues(1, 1.1f, 0.2f)
                 .assignProperties(
                         SpellProperties.builder()
                                 .assignBaseProperties(SpellTiers.ADVANCED, Elements.LIGHTNING, SpellTypes.MINION, SpellAction.SUMMON, 40, 10, 200)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_ICE_WRAITH = spell("summon_ice_wraith", () -> new MinionSpell<>((l) -> new IceWraith(EBEntities.ICE_WRAITH.get(), l)))
+                .soundValues(1, 1.1f, 0.2f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.ADVANCED, Elements.ICE, SpellTypes.MINION, SpellAction.SUMMON, 40, 10, 200)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_STORM_ELEMENTAL = spell("summon_storm_elemental", () -> new MinionSpell<>((l) -> new StormElemental(EBEntities.STORM_ELEMENTAL.get(), l)))
+                .soundValues(1, 1.1f, 0.1f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.LIGHTNING, SpellTypes.MINION, SpellAction.SUMMON, 100, 20, 400)
+                                .add(DefaultProperties.MINION_COUNT, 1)
+                                .add(DefaultProperties.MINION_LIFETIME, 600)
+                                .add(DefaultProperties.SUMMON_RADIUS, 2)
+                                .build()
+                );
+
+        SUMMON_SHADOW_WRAITH = spell("summon_shadow_wraith", () -> new MinionSpell<>((l) -> new ShadowWraith(EBEntities.SHADOW_WRAITH.get(), l)))
+                .soundValues(1, 1.1f, 0.1f)
+                .assignProperties(
+                        SpellProperties.builder()
+                                .assignBaseProperties(SpellTiers.MASTER, Elements.NECROMANCY, SpellTypes.MINION, SpellAction.SUMMON, 100, 20, 400)
                                 .add(DefaultProperties.MINION_COUNT, 1)
                                 .add(DefaultProperties.MINION_LIFETIME, 600)
                                 .add(DefaultProperties.SUMMON_RADIUS, 2)

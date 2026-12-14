@@ -117,6 +117,14 @@ public final class EBRecipeProvider extends RecipeProvider {
                 .requires(Items.STRING)
                 .unlockedBy("has_paper", has(Items.PAPER)).save(consumer);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EBItems.WIZARD_HANDBOOK.get())
+                .requires(Items.BOOK)
+                .requires(Ingredient.of(EBItems.MAGIC_CRYSTAL.get(), EBItems.MAGIC_CRYSTAL_FIRE.get(),
+                        EBItems.MAGIC_CRYSTAL_ICE.get(), EBItems.MAGIC_CRYSTAL_LIGHTNING.get(),
+                        EBItems.MAGIC_CRYSTAL_NECROMANCY.get(), EBItems.MAGIC_CRYSTAL_EARTH.get(),
+                        EBItems.MAGIC_CRYSTAL_SORCERY.get(), EBItems.MAGIC_CRYSTAL_HEALING.get()))
+                .unlockedBy("has_crystal", has(EBTags.MAGIC_CRYSTAL_ITEM)).save(consumer);
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EBItems.MAGIC_CRYSTAL.get(), 2)
                 .requires(EBBlocks.CRYSTAL_FLOWER.get())
                 .unlockedBy("has_crystal", has(EBTags.MAGIC_CRYSTAL_ITEM)).save(consumer);
@@ -203,6 +211,15 @@ public final class EBRecipeProvider extends RecipeProvider {
                 .define('g', Items.GOLD_INGOT)
                 .define('p', Items.FLOWER_POT)
                 .unlockedBy("has_flower_pot", has(Items.FLOWER_POT))
+                .save(consumer);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, EBBlocks.TRANSPORTATION_STONE.get(), 2)
+                .pattern(" x ")
+                .pattern("xyx")
+                .pattern(" x ")
+                .define('x', Ingredient.of(Items.STONE, Items.GRANITE, Items.DIORITE, Items.ANDESITE))
+                .define('y', EBTags.MAGIC_CRYSTAL_ITEM)
+                .unlockedBy("has_magic_crystal", has(EBTags.MAGIC_CRYSTAL_ITEM))
                 .save(consumer);
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, EBItems.POISON_BOMB.get(), 3)

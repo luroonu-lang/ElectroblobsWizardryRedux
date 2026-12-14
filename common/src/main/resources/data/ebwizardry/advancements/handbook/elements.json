@@ -1,0 +1,99 @@
+{
+  "criteria": {
+    "fire": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_fire"
+            ]
+          }
+        ]
+      }
+    },
+    "ice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_ice"
+            ]
+          }
+        ]
+      }
+    },
+    "lightning": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_lightning"
+            ]
+          }
+        ]
+      }
+    },
+    "necromancy": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_necromancy"
+            ]
+          }
+        ]
+      }
+    },
+    "earth": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_earth"
+            ]
+          }
+        ]
+      }
+    },
+    "sorcery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_sorcery"
+            ]
+          }
+        ]
+      }
+    },
+    "healing": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:magic_crystal_healing"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fire",
+      "ice",
+      "lightning",
+      "necromancy",
+      "earth",
+      "sorcery",
+      "healing"
+    ]
+  ]
+}

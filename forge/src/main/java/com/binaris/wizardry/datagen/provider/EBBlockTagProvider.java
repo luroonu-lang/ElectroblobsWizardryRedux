@@ -5,7 +5,9 @@ import com.binaris.wizardry.setup.registries.EBBlocks;
 import com.binaris.wizardry.setup.registries.EBTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.NotNull;
@@ -55,6 +57,7 @@ public final class EBBlockTagProvider extends BlockTagsProvider {
                 .add(EBBlocks.IMBUEMENT_ALTAR.get());
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(EBBlocks.TRANSPORTATION_STONE.get())
                 .add(EBBlocks.IMBUEMENT_ALTAR.get())
                 .add(EBBlocks.ARCANE_WORKBENCH.get())
                 .add(EBBlocks.RECEPTACLE.get())
@@ -113,5 +116,13 @@ public final class EBBlockTagProvider extends BlockTagsProvider {
                 .add(EBBlocks.GILDED_OAK_WOOD.get())
                 .add(EBBlocks.GILDED_JUNGLE_WOOD.get())
                 .add(EBBlocks.GILDED_SPRUCE_WOOD.get());
+
+        this.tag(EBTags.DIVINATION_ORES)
+                .addTags(BlockTags.COAL_ORES, BlockTags.IRON_ORES, BlockTags.COPPER_ORES, BlockTags.GOLD_ORES,
+                        BlockTags.REDSTONE_ORES, BlockTags.LAPIS_ORES, BlockTags.DIAMOND_ORES, BlockTags.EMERALD_ORES)
+                .add(Blocks.NETHER_QUARTZ_ORE, Blocks.ANCIENT_DEBRIS)
+                .add(EBBlocks.CRYSTAL_ORE.get(), EBBlocks.DEEPSLATE_CRYSTAL_ORE.get())
+                .addOptionalTag(new ResourceLocation("c", "ores"))
+                .addOptionalTag(new ResourceLocation("forge", "ores"));
     }
 }

@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "has_arcane_tome": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:arcane_tome",
+              "ebwizardry:arcane_tome_apprentice",
+              "ebwizardry:arcane_tome_advanced",
+              "ebwizardry:arcane_tome_master"
+            ]
+          }
+        ]
+      }
+    },
+    "wand_levelup": {
+      "trigger": "ebwizardry:wand_levelup"
+    }
+  },
+  "requirements": [
+    [
+      "has_arcane_tome",
+      "wand_levelup"
+    ]
+  ]
+}

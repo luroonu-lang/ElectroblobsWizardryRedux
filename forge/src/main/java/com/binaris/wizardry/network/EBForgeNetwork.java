@@ -50,6 +50,8 @@ public class EBForgeNetwork {
         register(LecternSpellPacketC2S.class, LecternSpellPacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
         register(WorkbenchTakeBookPacketC2S.class, WorkbenchTakeBookPacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
         register(WorkbenchStoreBookPacketC2S.class, WorkbenchStoreBookPacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
+        register(TransportationS2C.class, TransportationS2C::new, NetworkDirection.PLAY_TO_CLIENT);
+        register(HandbookProgressS2C.class, HandbookProgressS2C::new, NetworkDirection.PLAY_TO_CLIENT);
     }
 
     private static <T extends Message> void register(Class<T> clazz, Function<FriendlyByteBuf, T> factory, NetworkDirection direction) {

@@ -66,7 +66,7 @@ public final class EBItems {
     public static final DeferredObject<Item> RUINED_SPELL_BOOK = item("ruined_spell_book");
     public static final DeferredObject<Item> SCROLL = item("scroll", () -> new ScrollItem(new Item.Properties().stacksTo(16)));
     public static final DeferredObject<Item> SPELL_BOOK = item("spell_book", () -> new SpellBookItem(new Item.Properties().stacksTo(16)));
-    public static final DeferredObject<Item> WIZARD_HANDBOOK = item("wizard_handbook");
+    public static final DeferredObject<Item> WIZARD_HANDBOOK = item("wizard_handbook", () -> new WizardHandbookItem(new Item.Properties().stacksTo(1)), true, true);
     public static final DeferredObject<Item> RANDOM_SPELL_BOOK = item("random_spell_book", () -> new RandomSpellBookItem(new Item.Properties().stacksTo(1)), true, false);
     public static final DeferredObject<Item> ASTRAL_DIAMOND = item("astral_diamond");
     public static final DeferredObject<Item> CRYSTAL_SILVER_PLATING = armorUpgrade("crystal_silver_plating", WizardArmorTypes.BATTLEMAGE);
@@ -298,7 +298,7 @@ public final class EBItems {
     public static final DeferredObject<Item> CHARM_MINION_VARIANTS = charmArtifact("charm_minion_variants", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_MOUNT_TELEPORTING = charmArtifact("charm_mount_teleporting", Rarity.RARE, null);
     public static final DeferredObject<Item> CHARM_MOVE_SPEED = charmArtifact("charm_move_speed", Rarity.RARE, null);
-    public static final DeferredObject<Item> CHARM_SILK_TOUCH = charmArtifact("charm_silk_touch", Rarity.EPIC, null); // TODO
+    public static final DeferredObject<Item> CHARM_SILK_TOUCH = charmArtifact("charm_silk_touch", Rarity.EPIC, null);
     public static final DeferredObject<Item> CHARM_SIXTH_SENSE = charmArtifact("charm_sixth_sense", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_SPELL_DISCOVERY = charmArtifact("charm_spell_discovery", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_STOP_TIME = charmArtifact("charm_stop_time", Rarity.EPIC, null);
@@ -314,13 +314,14 @@ public final class EBItems {
     public static final DeferredObject<Item> AMULET_CHANNELING = necklaceArtifact("amulet_channeling", Rarity.RARE, new ChannelingAmuletEffect());
     public static final DeferredObject<Item> AMULET_FIRE_CLOAKING = necklaceArtifact("amulet_fire_cloaking", Rarity.RARE, new FireCloakingAmuletEffect());
     public static final DeferredObject<Item> AMULET_FIRE_PROTECTION = necklaceArtifact("amulet_fire_protection", Rarity.UNCOMMON, changeDamageIfSource(EBDamageSources.FIRE, -0.3F, SpellModifiers.Operation.MULTIPLY_TOTAL));
+    public static final DeferredObject<Item> AMULET_GLIDE = necklaceArtifact("amulet_glide", Rarity.EPIC, new GlideAmuletEffect());
     public static final DeferredObject<Item> AMULET_FROST_WARDING = necklaceArtifact("amulet_frost_warding", Rarity.RARE, new FrostWardingAmuletEffect());
     public static final DeferredObject<Item> AMULET_ICE_IMMUNITY = necklaceArtifact("amulet_ice_immunity", Rarity.EPIC, null);
     public static final DeferredObject<Item> AMULET_ICE_PROTECTION = necklaceArtifact("amulet_ice_protection", Rarity.UNCOMMON, changeDamageIfSource(EBDamageSources.FROST, -0.3F, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> AMULET_LICH = necklaceArtifact("amulet_lich", Rarity.UNCOMMON, new LichAmuletEffect());
     public static final DeferredObject<Item> AMULET_POTENTIAL = necklaceArtifact("amulet_potential", Rarity.RARE, new AmuletPotentialEffect());
     public static final DeferredObject<Item> AMULET_RECOVERY = necklaceArtifact("amulet_recovery", Rarity.UNCOMMON, new RecoveryAmuletEffect());
-    public static final DeferredObject<Item> AMULET_RESURRECTION = necklaceArtifact("amulet_resurrection", Rarity.EPIC, null); // TODO PlayerDropsEvent
+    public static final DeferredObject<Item> AMULET_RESURRECTION = necklaceArtifact("amulet_resurrection", Rarity.EPIC, null); // See ResurrectionAmulet
     public static final DeferredObject<Item> AMULET_TRANSIENCE = necklaceArtifact("amulet_transience", Rarity.EPIC, new TransienceAmuletEffect());
     public static final DeferredObject<Item> AMULET_WARDING = necklaceArtifact("amulet_warding", Rarity.UNCOMMON, changeDamageIfSource(null, -0.1F, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> AMULET_WISDOM = necklaceArtifact("amulet_wisdom", Rarity.RARE, null);
@@ -335,7 +336,7 @@ public final class EBItems {
     public static final DeferredObject<Item> RING_COMBUSTION = ringArtifact("ring_combustion", Rarity.EPIC, new CombustionRingEffect());
     public static final DeferredObject<Item> RING_CONDENSING = ringArtifact("ring_condensing", Rarity.RARE, new CondensingRingEffect());
     public static final DeferredObject<Item> RING_DEFENDER = ringArtifact("ring_defender", Rarity.RARE, null);
-    public static final DeferredObject<Item> RING_DISINTEGRATION = ringArtifact("ring_disintegration", Rarity.RARE, null);
+    public static final DeferredObject<Item> RING_DISINTEGRATION = ringArtifact("ring_disintegration", Rarity.RARE, new DisintegrationRingEffect());
     public static final DeferredObject<Item> RING_EARTH_BIOME = ringArtifact("ring_earth_biome", Rarity.UNCOMMON, changeModifiersByBiomeElement(Elements.EARTH, Services.PLATFORM::inEarthBiomes, SpellModifiers.POTENCY, 1.3f, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> RING_EARTH_MELEE = ringArtifact("ring_earth_melee", Rarity.UNCOMMON, meleeRing(Elements.EARTH, MobEffects.POISON, 0, 200));
     public static final DeferredObject<Item> RING_EVOKER = ringArtifact("ring_evoker", Rarity.RARE, null);
@@ -372,7 +373,7 @@ public final class EBItems {
     public static final DeferredObject<Item> FLAMECATCHER = item("flamecatcher", FlameCatcherItem::new, false, true);
     public static final DeferredObject<Item> FLAMING_AXE = item("flaming_axe", FlamingAxeItem::new, false, true);
     public static final DeferredObject<Item> FROST_AXE = item("frost_axe", FrostAxeItem::new, false, true);
-    public static final DeferredObject<Item> LIGHTNING_HAMMER = item("lightning_hammer", () -> new Item(new Item.Properties().stacksTo(1)), false, true);
+    public static final DeferredObject<Item> LIGHTNING_HAMMER = item("lightning_hammer", LightningHammerItem::new, false, true);
     //Bombs
     public static final DeferredObject<Item> FIREBOMB = item("firebomb", () -> new BombItem<>(EBEntities.FIRE_BOMB, EBSounds.ENTITY_FIREBOMB_THROW), true, true);
     public static final DeferredObject<Item> POISON_BOMB = item("poison_bomb", () -> new BombItem<>(EBEntities.POISON_BOMB, EBSounds.ENTITY_POISON_BOMB_THROW), true, true);

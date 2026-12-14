@@ -103,25 +103,13 @@
   },
   "requirements": [
     [
-      "fire"
-    ],
-    [
-      "ice"
-    ],
-    [
-      "lightning"
-    ],
-    [
-      "necromancy"
-    ],
-    [
-      "earth"
-    ],
-    [
+      "earth",
+      "fire",
+      "healing",
+      "ice",
+      "lightning",
+      "necromancy",
       "sorcery"
-    ],
-    [
-      "healing"
     ]
   ],
   "sends_telemetry_event": true

@@ -1,0 +1,760 @@
+{
+	"bookmark_start_section": "introduction",
+	"colours": {
+		"text": "#000000",
+		"caption": "#666666",
+		"hyperlink": "#601ba0",
+		"highlight": "#dd4c1d",
+		"new_section": "#ee88f7"
+	},
+	"images": {
+		"workbench": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/arcane_workbench.png",
+			"caption": "La mesa de trabajo arcana",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 110
+		},
+		"crystal_ore": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/crystal_ore.png",
+			"caption": "Mena de cristal",
+			"u": 0,
+			"v": 0,
+			"width": 64,
+			"height": 64
+		},
+		"magic_crystal": {
+			"location": "ebwizardry:textures/item/magic_crystal.png",
+			"caption": "Un cristal mágico",
+			"u": 6,
+			"v": 6,
+			"width": 36,
+			"height": 33,
+			"texture_width": 48,
+			"texture_height": 48,
+			"border": false
+		},
+		"magic_wand": {
+			"location": "ebwizardry:textures/item/wand_novice.png",
+			"caption": "Una varita mágica",
+			"u": 0,
+			"v": 0,
+			"width": 64,
+			"height": 64,
+			"border": false
+		},
+		"crystal_flower": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/crystal_flower.png",
+			"caption": "Una flor de cristal",
+			"u": 0,
+			"v": 0,
+			"width": 48,
+			"height": 48
+		},
+		"wizard_tower": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/wizard_tower.png",
+			"caption": "La torre de un mago",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 110
+		},
+		"wizard_armour": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/wizard_armour.png",
+			"caption": "Un conjunto de armadura de mago",
+			"u": 0,
+			"v": 0,
+			"width": 90,
+			"height": 90
+		},
+		"classes": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/classes.png",
+			"caption": "Las tres clases",
+			"u": 0,
+			"v": 0,
+			"width": 96,
+			"height": 32,
+			"border": false
+		},
+		"obelisk": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/obelisk.png",
+			"caption": "Un obelisco",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 67
+		},
+		"shrine": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/shrine.png",
+			"caption": "Un santuario de tierra",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 67
+		},
+		"library_ruins": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/library_ruins.png",
+			"caption": "Ruinas de una biblioteca",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 57
+		},
+		"remnant": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/remnant.png",
+			"caption": "Un remanente de fuego",
+			"u": 0,
+			"v": 0,
+			"width": 110,
+			"height": 73
+		},
+		"tiers": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/tiers.png",
+			"caption": "Los 4 niveles de varita",
+			"u": 0,
+			"v": 0,
+			"width": 96,
+			"height": 24,
+			"border": false
+		},
+		"elements": {
+			"location": "ebwizardry:textures/gui/handbook/pictures/elements.png",
+			"caption": "Los 7 elementos arcanos",
+			"u": 0,
+			"v": 0,
+			"width": 106,
+			"height": 20,
+			"border": false
+		}
+	},
+	"recipes": {
+		"arcane_workbench": {
+			"locations": [
+				"ebwizardry:arcane_workbench"
+			]
+		},
+		"magic_wand": {
+			"locations": [
+				"ebwizardry:wand_novice"
+			]
+		},
+		"novice_wands": {
+			"locations": [
+				"ebwizardry:wand_novice",
+				"ebwizardry:wand_novice_fire",
+				"ebwizardry:wand_novice_ice",
+				"ebwizardry:wand_novice_lightning",
+				"ebwizardry:wand_novice_necromancy",
+				"ebwizardry:wand_novice_earth",
+				"ebwizardry:wand_novice_sorcery",
+				"ebwizardry:wand_novice_healing"
+			]
+		},
+		"magic_missile_spell_book": {
+			"locations": [
+				"ebwizardry:spell_book"
+			]
+		},
+		"wizard_handbook": {
+			"locations": [
+				"ebwizardry:wizard_handbook"
+			]
+		},
+		"crystal_flower_to_crystals": {
+			"locations": [
+				"ebwizardry:magic_crystal"
+			]
+		},
+		"crystal_blocks": {
+			"locations": [
+				"minecraft:crystal_block_magic",
+				"minecraft:crystal_block_fire",
+				"minecraft:crystal_block_ice",
+				"minecraft:crystal_block_lightning",
+				"minecraft:crystal_block_necromancy",
+				"minecraft:crystal_block_earth",
+				"minecraft:crystal_block_sorcery",
+				"minecraft:crystal_block_healing"
+			]
+		},
+		"crystal_blocks_to_crystals": {
+			"locations": [
+				"minecraft:magic_crystal_from_magic_crystal_block",
+				"minecraft:magic_crystal_fire_from_magic_crystal_fire_block",
+				"minecraft:magic_crystal_ice_from_magic_crystal_ice_block",
+				"minecraft:magic_crystal_lightning_from_magic_crystal_lightning_block",
+				"minecraft:magic_crystal_necromancy_from_magic_crystal_necromancy_block",
+				"minecraft:magic_crystal_earth_from_magic_crystal_earth_block",
+				"minecraft:magic_crystal_sorcery_from_magic_crystal_sorcery_block",
+				"minecraft:magic_crystal_healing_from_magic_crystal_healing_block"
+			]
+		},
+		"crystal_shard": {
+			"locations": [
+				"ebwizardry:magic_crystal_shard"
+			]
+		},
+		"small_mana_flask": {
+			"locations": [
+				"ebwizardry:mana_flask_small"
+			]
+		},
+		"medium_mana_flask": {
+			"locations": [
+				"ebwizardry:mana_flask_medium"
+			]
+		},
+		"large_mana_flask": {
+			"locations": [
+				"ebwizardry:mana_flask_large"
+			]
+		},
+		"runestone": {
+			"locations": [
+				"ebwizardry:fire_runestone",
+				"ebwizardry:ice_runestone",
+				"ebwizardry:lightning_runestone",
+				"ebwizardry:necromancy_runestone",
+				"ebwizardry:earth_runestone",
+				"ebwizardry:sorcery_runestone",
+				"ebwizardry:healing_runestone"
+			]
+		},
+		"runestone_pedestal": {
+			"locations": [
+				"ebwizardry:fire_runestone_pedestal",
+				"ebwizardry:ice_runestone_pedestal",
+				"ebwizardry:lightning_runestone_pedestal",
+				"ebwizardry:necromancy_runestone_pedestal",
+				"ebwizardry:earth_runestone_pedestal",
+				"ebwizardry:sorcery_runestone_pedestal",
+				"ebwizardry:healing_runestone_pedestal"
+			]
+		},
+		"transportation_stone": {
+			"locations": [
+				"ebwizardry:transportation_stone"
+			]
+		},
+		"magic_silk": {
+			"locations": [
+				"ebwizardry:magic_silk"
+			]
+		},
+		"wizard_hat": {
+			"locations": [
+				"ebwizardry:wizard_hat"
+			]
+		},
+		"wizard_robe": {
+			"locations": [
+				"ebwizardry:wizard_robe"
+			]
+		},
+		"wizard_leggings": {
+			"locations": [
+				"ebwizardry:wizard_leggings"
+			]
+		},
+		"wizard_boots": {
+			"locations": [
+				"ebwizardry:wizard_boots"
+			]
+		},
+		"blank_scroll": {
+			"locations": [
+				"ebwizardry:blank_scroll"
+			]
+		},
+		"firebomb": {
+			"locations": [
+				"ebwizardry:firebomb"
+			]
+		},
+		"poison_bomb": {
+			"locations": [
+				"ebwizardry:poison_bomb"
+			]
+		},
+		"smoke_bomb": {
+			"locations": [
+				"ebwizardry:smoke_bomb"
+			]
+		},
+		"spark_bomb": {
+			"locations": [
+				"ebwizardry:spark_bomb"
+			]
+		},
+		"gilded_wood": {
+			"locations": [
+				"ebwizardry:gilded_oak_wood",
+				"ebwizardry:gilded_spruce_wood",
+				"ebwizardry:gilded_birch_wood",
+				"ebwizardry:gilded_jungle_wood",
+				"ebwizardry:gilded_acacia_wood",
+				"ebwizardry:gilded_dark_oak_wood"
+			]
+		},
+		"bookshelves": {
+			"locations": [
+				"ebwizardry:oak_bookshelf",
+				"ebwizardry:spruce_bookshelf",
+				"ebwizardry:birch_bookshelf",
+				"ebwizardry:jungle_bookshelf",
+				"ebwizardry:acacia_bookshelf",
+				"ebwizardry:dark_oak_bookshelf"
+			]
+		},
+		"lecterns": {
+			"locations": [
+				"ebwizardry:oak_lectern",
+				"ebwizardry:spruce_lectern",
+				"ebwizardry:birch_lectern",
+				"ebwizardry:jungle_lectern",
+				"ebwizardry:acacia_lectern",
+				"ebwizardry:dark_oak_lectern"
+			]
+		},
+		"receptacle": {
+			"locations": [
+				"ebwizardry:receptacle"
+			]
+		}
+	},
+	"sections": {
+		"inside_cover": {
+			"centre": {
+				"x": true,
+				"y": true
+			},
+			"text": [
+				"El manual del mago",
+				"Por Electroblob"
+			]
+		},
+		"introduction": {
+			"title": "Introducción",
+			"text": [
+				"¡Saludos, mago! Este libro explica los muchos caminos de lo arcano y cómo usarlos. Pero no es un libro cualquiera: sus páginas se materializarán ante ti a medida que descubras más cosas sobre el mundo mágico.",
+				"Usa los botones de flecha para pasar de página y los de doble flecha para saltar rápidamente entre secciones. Usa el botón central de menú para volver a la página de índice principal.",
+				"Haz clic en cualquier texto de enlace morado para ir directamente a la página correspondiente. Haz clic derecho en el marcapáginas para moverlo a la página actual y clic izquierdo para volver a la página marcada."
+			]
+		},
+		"main_contents": {
+			"title": "Índice",
+			"contents": {
+				"id": "main_contents",
+				"hyperlinks": true,
+				"page_numbers": true,
+				"separator": "."
+			}
+		},
+		"setting_up": {
+			"title": "Primeros pasos",
+			"include_in_contents": "main_contents",
+			"text": [
+				"Para empezar con la magia necesitarás:",
+				"- Una varita mágica, fabricada así:",
+				"#recipe magic_wand",
+				"- Una @arcane_workbench mesa de trabajo arcana@, fabricada así:",
+				"#recipe arcane_workbench",
+				"- Un libro de @spells hechizos@. Se pueden encontrar en cofres, obtener como botín, comprar a los magos, o puedes crear un hechizo para principiantes, misil mágico, como se muestra:",
+				"#recipe magic_missile_spell_book",
+				"También necesitarás unos cuantos cristales mágicos más para dotar de @mana@ a tu varita."
+			]
+		},
+		"mana": {
+			"title": "Maná",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:crystal"
+			],
+			"text": [
+				"El maná es la energía arcana que otorga sus poderes a los magos. No es una sustancia física por sí misma, sino un aura omnipresente que lo impregna todo en el mundo. En particular, se manifiesta en cristales naturales que pueden encontrarse incrustados en la roca bajo tierra. Las @wands varitas@ pueden almacenar maná en su interior, y ese maná se canaliza hacia los @spells@ que lanzas. Cada hechizo requiere una cantidad distinta de maná, según su potencia y su duración.",
+				"#image crystal_ore",
+				"#image magic_crystal",
+				"Se acepta ampliamente que el maná no puede crearse ni destruirse, y que cuando se lanza un hechizo, el maná que canaliza simplemente se disipa en el entorno. De hecho, así es como existe la gran mayoría del maná: esparcido muy tenuemente por todo el mundo. Sin embargo, para ser útil debe concentrarse, ya sea de forma natural a lo largo de miles de años, como ocurre con los cristales subterráneos, o de forma artificial, un tema avanzado que este libro no cubre. También existen diversas maneras de hacer los hechizos más eficientes en maná y de recuperar parte del maná disipado al lanzarlos."
+			]
+		},
+		"wands": {
+			"title": "Varitas",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:arcane_initiate"
+			],
+			"text": [
+				"La varita es el instrumento predilecto de un mago. Con ella puedes lanzar cualquier @spells hechizo@ siempre que la varita pueda contener su poder (consulta @tiers Niveles@). Las varitas existen en muchas variedades, pero casi con seguridad empezarás con una varita mágica básica.",
+				"#image magic_wand",
+				"La mayoría de las varitas comienzan su vida como un sencillo conjunto formado por un cristal mágico unido a un palo de madera, con una pepita de oro fijada en el otro extremo. El cristal es, por supuesto, la fuente del poder de la varita, ya que aporta el foco necesario para canalizar @spells@. Pero el resto de la varita también es importante: no solo permite sostenerla, sino que además ofrece un cauce por el que el @mana@ puede canalizarse y dirigirse.",
+				"A medida que se lanzan más hechizos con una varita, esta se vuelve más eficaz canalizando @spells@ y, por tanto, puede lanzar hechizos de mayor poder. Este efecto se aprecia en los sutiles cambios que ocurren en la forma y el aspecto de la propia varita: según gana poder, su cristal se vuelve más vibrante, su color puede cambiar según su @elements elemento@ y, pasado un tiempo, la madera de la que está hecha empezará a crecer y retorcerse en formas más complejas.",
+				"Al sostener una varita, aparece una pequeña interfaz en una esquina de la pantalla. Indica el hechizo seleccionado en ese momento junto con una representación gráfica del mismo y, si el hechizo se ha lanzado, una barra de reutilización que marca el tiempo restante hasta poder lanzarlo de nuevo. También muestra los nombres de los hechizos siguiente y anterior vinculados a la varita. Para cambiar de hechizo, usa las teclas #next_spell_key y #previous_spell_key (se pueden cambiar en opciones -> controles). También puedes cambiar de hechizo girando la rueda del ratón mientras te agachas.",
+				"Al ver un inventario, pasar el cursor sobre una varita mostrará cuánto @mana@ tiene almacenado, junto con su @spells hechizo@ seleccionado y las habilidades específicas que pueda tener. Se puede consultar información más detallada sobre una varita colocándola en una @arcane_workbench mesa de trabajo arcana@."
+			]
+		},
+		"spells": {
+			"title": "Hechizos",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:handbook/spells"
+			],
+			"text": [
+				"Una @wands varita@ no sirve de nada sin hechizos que lanzar con ella. Los hechizos se registran de dos formas: en libros, que son permanentes, y en pergaminos, que son temporales.",
+				"Los libros de hechizos sirven de poco por sí solos; se usan para vincular el hechizo que contienen a las @wands@. Hay libros de hechizos repartidos por todo el mundo y no tardarás en encontrar uno. Cuando lo hagas, puedes pasar el cursor sobre el libro para ver de un vistazo la información básica del hechizo. También puedes hacer clic derecho con un libro de hechizos en la mano para leer más sobre él.",
+				"Los pergaminos, en cambio, cumplen otro propósito: al hacer clic derecho con uno en la mano se lanza el hechizo vinculado a él y el pergamino se destruye. Como los libros de hechizos, los pergaminos se encuentran por el mundo, pero también puedes fabricarlos tú mismo (consulta @enchanting_scrolls Encantar pergaminos@).",
+				"Los pergaminos son muy útiles cuando necesitas un hechizo una o dos veces en una misión concreta pero no quieres que ocupe una ranura de tu @wands varita@. También tienen la ventaja de poder lanzar al instante hechizos que normalmente requerirían un periodo de carga. Eso sí, conviene señalar que son un método ineficiente de lanzar hechizos en comparación con usar una varita.",
+				"Para un ojo no entrenado, las runas mágicas con las que se escriben los hechizos son ilegibles. Para identificar un hechizo podrías, claro, lanzarlo y ver qué pasa, aunque hacerlo puede causar efectos secundarios no deseados y muchos hechizos necesitan ciertas condiciones para funcionar. Además, siempre existe la posibilidad de leer mal un hechizo desconocido al lanzarlo, con consecuencias potencialmente peligrosas según lo poderoso que sea. Una opción más segura y fiable es usar un pergamino de identificación, que se puede encontrar en cofres o comprar a un mago. Al hacer clic derecho con uno en la mano se identificará el primer libro de hechizos o pergamino desconocido de tu barra de acceso rápido, y el pergamino de identificación se consumirá."
+			]
+		},
+		"arcane_workbench": {
+			"title": "Mesa de trabajo arcana",
+			"include_in_contents": "main_contents",
+			"contents": {
+				"id": "arcane_workbench_subsections",
+				"hyperlinks": true,
+				"page_numbers": true,
+				"separator": "."
+			},
+			"triggers": [
+				"ebwizardry:handbook/arcane_workbench"
+			],
+			"text": [
+				"La mesa de trabajo arcana es un bloque de aspecto similar a la mesa de encantamientos donde puedes cargar, mejorar y vincular @spells@ a tu @wands varita@. Se fabrica de la siguiente manera:",
+				"#recipe arcane_workbench",
+				"Las páginas siguientes explican las diversas acciones que pueden realizarse en la mesa de trabajo arcana.",
+				"#image workbench"
+			],
+			"sections": {
+				"binding_spells": {
+					"title": "Binding Spells",
+					"include_in_contents": "arcane_workbench_subsections",
+					"triggers": [
+						"ebwizardry:handbook/arcane_workbench"
+					],
+					"text": [
+						"To bind a @spells spell@ to your @wands wand@, simply place your wand in the central slot of the workbench, then place the spell book in one of the surrounding slots and press apply. You will notice that the spell book is left untouched during this process - this is because the act of spell binding does not 'take' the spell from the spell book; rather, it attunes the wand to the spell. As such, you may change the spells bound to your wand as much as you wish by simply repeating the spell binding process. You can bind up to five spells to a wand at one time, though this number may be increased with attunement upgrades."
+					]
+				},
+				"charging_wands": {
+					"title": "Charging Wands",
+					"include_in_contents": "arcane_workbench_subsections",
+					"triggers": [
+						"ebwizardry:handbook/arcane_workbench"
+					],
+					"text": [
+						"To charge your @wands wand@, place the wand in the central slot of the arcane workbench and place some magic crystals in the bottom-left slot, and then press apply. Each crystal is worth #mana_per_crystal @mana@, and the wand will only take what it needs, so you can keep a supply of crystals in the workbench for when you need them. However, bear in mind that the wand can only take a whole number of crystals, so if the wand needs, for example, 30 more mana, #example_charging_loss mana will be lost when charging it."
+					]
+				},
+				"upgrading_wands": {
+					"title": "Upgrading Wands",
+					"include_in_contents": "arcane_workbench_subsections",
+					"triggers": [
+						"ebwizardry:handbook/tome_of_arcana"
+					],
+					"text": [
+						"To upgrade your @wands wand@, you will need a tome of arcana of the appropriate @tiers tier@ or a special wand upgrade. Both of these can be found as loot or purchased from a wizard. To upgrade your wand, place it in the central slot and the upgrade in the top-right slot, then press apply.",
+						"Special wand upgrades improve a particular aspect of a wand. Each type of upgrade can stack up to three times, and the total number of upgrades that a wand can take depends on its tier. Upgrades cannot be removed."
+					]
+				},
+				"enchanting_scrolls": {
+					"title": "Enchanting Scrolls",
+					"include_in_contents": "arcane_workbench_subsections",
+					"triggers": [
+						"ebwizardry:handbook/scrolls"
+					],
+					"text": [
+						"The arcane workbench can also be used to enchant @spells spell@ scrolls. To do so, you will require a blank scroll, crafted from a piece of paper and some string, a spell book for your chosen spell, and enough magic crystals to provide @mana@ to cast it.",
+						"#recipe blank_scroll",
+						"Place the crystals in the bottom-left slot, the blank scroll in the central slot, and the spell book in the single slot above it, then press confirm to enchant the scroll."
+					]
+				}
+			}
+		},
+		"wizard_armour": {
+			"title": "Armadura de mago",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:arcane_initiate"
+			],
+			"text": [
+				"Como mago, necesitarás algo que te proteja de las criaturas a las que te enfrentas. Pero no vale cualquier armadura. Para sacar el máximo partido a tus hechizos necesitarás armadura de mago: sombrero, túnica, mallas y botas. A diferencia de la armadura normal, esta no se rompe. En su lugar, usa energía arcana para proteger a quien la lleva. Eso significa, por supuesto, que debe cargarse con cristales mágicos, igual que las varitas. Por suerte, estas prendas no consumen mucho @mana@. Cárgalas como una varita en la @arcane_workbench mesa de trabajo arcana@ o con un @mana_flasks frasco de maná@, pero ten cuidado: si se quedan sin maná, te quedarás indefenso.",
+				"#image wizard_armour",
+				"Puedes conseguir armadura de mago fabricándola con seda mágica:",
+				"#recipe magic_silk",
+				"#recipe wizard_hat",
+				"#recipe wizard_robe",
+				"#recipe wizard_leggings",
+				"#recipe wizard_boots",
+				"Se puede encantar la armadura de mago en una mesa de encantamientos normal y, por las propiedades de la seda mágica, suele retener muy bien los encantamientos. De especial utilidad para un mago son los encantamientos de protección mágica, contra el hielo y contra los rayos, que pueden servir para defenderse de otros usuarios de la magia.",
+				"Los magos que se dedican a la práctica de un solo elemento a veces visten prendas especiales que otorgan bonificaciones para ese elemento. Los conjuntos completos de estas prendas son muy codiciados entre los magos y no son fáciles de encontrar.",
+				"Una vez dominados los fundamentos de la magia, muchos magos eligen seguir un camino concreto, o clase, para continuar su formación. Hay tres clases principales a las que un mago puede adscribirse: sabio, mago de batalla y brujo. Los miembros de cada clase se distinguen fácilmente por sus túnicas, modificadas, normalmente con materiales raros y exóticos, para adaptarse mejor a sus necesidades.",
+				"#image classes",
+				"El sabio",
+				"Al dedicar su vida a la búsqueda del conocimiento, el sabio ha perfeccionado el arte de lanzar hechizos con eficiencia, lo que le permite lanzarlos gastando la menor cantidad posible de maná. La elegancia de sus túnicas de seda disimula la protección considerable que ofrecen, pues el sabio también es un hábil encantador, aunque aun así no igualan a una sólida armadura de metal. Pasar tanto tiempo en la seguridad de una biblioteca lo vuelve, eso sí, bastante lento en combate.",
+				"El mago de batalla",
+				"El mago de batalla está preparado para el combate, vestido con una combinación de tela reforzada y placas de plata cristalina procedentes de las fundiciones más hábiles. Mediante la disciplina y el entrenamiento, también ha mejorado su velocidad y sus reflejos, lo que le permite lanzar hechizos con más frecuencia. Esto no sale barato, sin embargo, y el mago de batalla debe tener cuidado de no gastar el maná demasiado rápido.",
+				"El brujo",
+				"El brujo vive para explorar, empujando los límites de lo posible para desenterrar secretos arcanos perdidos. Esto, junto con su disposición a experimentar con lo que otros considerarían prohibido, le ha permitido romper las ataduras del entrenamiento tradicional y lanzar hechizos a un ritmo formidable, además de reducir su gasto de maná. Sus túnicas ligeras, aunque buenas para explorar, ofrecen menos protección en combate que las de sus homólogos."
+			]
+		},
+		"magical_world": {
+			"title": "La magia en el mundo",
+			"include_in_contents": "main_contents",
+			"contents": {
+				"id": "magical_world_subsections",
+				"hyperlinks": true,
+				"page_numbers": true,
+				"separator": "."
+			},
+			"triggers": [
+				"ebwizardry:handbook/on_subsection_unlock"
+			],
+			"text": [
+				"No se puede dominar lo arcano quedándose en casa: ¡allá fuera hay un mundo lleno de magia por explorar! Ruinas antiguas, reliquias y seres misteriosos, buenos y malos, esperan ser descubiertos, si sabes dónde buscar. Los magos más grandes son también los más curiosos, y adquieren buena parte de su conocimiento y poder explorando el entorno que los rodea y experimentando con lo que encuentran.",
+				"Aunque buena parte del tiempo de un mago transcurre inevitablemente en soledad, compartir el conocimiento también es vital para aprender las artes arcanas. Busca a otros practicantes de la magia y aprende todo lo que puedas de ellos: la comunicación es, probablemente, el mayor poder de todos."
+			],
+			"sections": {
+				"crystal_flowers": {
+					"title": "Crystal Flowers",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:handbook/crystal_flowers"
+					],
+					"text": [
+						"During your travels, you will probably come across curious glowing flowers growing in the wild from time to time. These distinctive blooms are known as crystal flowers, and they are strangely effective at concentrating @mana@ - to this day, nobody is quite sure why. We do know, however, that they can be harvested and crafted to extract the mana as crystals, making them a rather useful above-ground source of mana. The amount of mana obtainable this way is limited, though, by the small size of the flowers and due to them only growing in small patches.",
+						"#image crystal_flower",
+						"#recipe crystal_flower_to_crystals"
+					]
+				},
+				"wizard_towers": {
+					"title": "Wizard Towers",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:wizard_tower"
+					],
+					"text": [
+						"Fear not - you are not the only practicioner of magic in this world. On your travels, you may well encounter a tall tower or two with a distinctive pointed roof. This is the residence of a fellow wizard. A life of solitude can make wizards a little grumpy at times, but they are usually friendly folk who are willing to share their knowledge with you - albeit for a price. Expect to pay precious metals and gems, and in return you will recieve many a great arcane wonder.",
+						"If, however, it is a @tiers master@ spell you seek, you will need to speak to a specialist.",
+						"#image wizard_tower",
+						"Unfortunately, there are a few wizards out there who do not welcome visitors. These wizards are typically outcasts, and are hostile to anyone crossing their path. Approach these individuals with caution, and be prepared to defend yourself against powerful magic. Defeat them however, and their knowledge is yours for the taking.",
+						"It should also be noted that no wizard will take kindly to being attacked or stolen from - and they will readily take the law into their own hands."
+					]
+				},
+				"obelisks": {
+					"title": "Obelisks",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:handbook/obelisks"
+					],
+					"text": [
+						"Vestiges of ancient magic are scattered throughout the world, the most notable of which are carved stone structures which bear a great many symbols and runes. These ruins are all that remain of what appears to have been some kind of ancient civilisation. Whoever, or whatever, built them, they clearly had a considerable knowledge of magic, and used it to place protective enchantments over such locations that still persist to this day.",
+						"These stuctures fit broadly into two types. The first, and more common, of these are obelisks: tall spikes of carved stone, known as runestone, with an open structure at the bottom containing minor arcane relics from the forgotten past.",
+						"#image obelisk",
+						"These structures are typically protected by an enchantment that summons hostile @creatures magical creatures@ should any human stray too close. Fend off these creatures and destroy their source, and the relics are yours."
+					]
+				},
+				"shrines": {
+					"title": "Shrines",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:visit_shrine"
+					],
+					"text": [
+						"The second, and rarer, kind of structure is known as a shrine. These structures consist of a circle of runestone pillars surrounding a central pedestal, upon which sits a chest filled with ancient @artefacts artifacts@. This chest is typically protected by an arcane lock enchantment, preventing anyone except the owner from opening it. The entire structure is also protected by a containment field, which prevents anything that strays too close from escaping.",
+						"#image shrine",
+						"Due to their great arcane power and significance, not to mention the riches within, these structures are particularly attractive to any aspiring wizard - but be cautious. There are numerous reports of wizards becoming trapped within containment fields and slowly being driven insane, perhaps by claustrophobia. A growing number, however, believe such occurences to be a deliberate part of the shrine's protective magic, and that the wizards trapped within are in fact being controlled to protect the structure. A chilling prospect, surely, for anyone who dares to venture near..."
+					]
+				},
+				"library_ruins": {
+					"title": "Library Ruins",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:find_library_ruins"
+					],
+					"text": [
+						"Wizards tend to accumulate rather a lot of spell books during their lifetime, and it is therefore usual for a wizard to build a library to store their collection. Some particularly secretive wizards have even been known to store their arcane knowledge underground, away from prying eyes. However, a library requires upkeep, and if its owner dies without an apprentice to inherit the books, the structure will quickly fall into disrepair. Thousands of years of magic use have seen more and more libraries left abandoned in this way, and you may perhaps stumble across one when exploring. They are often worth searching for any spell books or other items that might have survived the ravages of time.",
+						"#image library_ruins",
+						"Libraries are not just used for storing books, though. Wizards of the past harnessed the power of the imbuement altar, used to perform elemental imbuement rituals on magical materials. The positioning of the altar is a precise and difficult art as it must be aligned according to particular celestial movements and local mana fluctuations. The practice of building them has become much rarer in recent history, mainly because once built, a solid rock altar lasts for centuries, so there is little need for new ones. Instead, most wizards find and repair an existing altar for when they need to perform imbuement rituals - and library ruins are the perfect place to look.",
+						"You, too, may at some point find it useful to construct your own library, which will of course require some bookshelves:",
+						"#recipe bookshelves",
+						"#recipe gilded_wood",
+						"These bookshelves are not mere furniture, however. Infusing the most potent magic crystals into your bookshelves allows effortless transfer of knowledge between them and a nearby @arcane_workbench arcane workbench@ - very handy as one's collection expands. Equally useful is a lectern:",
+						"#recipe lecterns",
+						"The tome that floats above a lectern gathers the knowledge from nearby spell books, allowing each to be perused at leisure without remembering its precise location."
+					]
+				},
+				"creatures": {
+					"title": "Magical Creatures",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:handbook/magical_creatures"
+					],
+					"text": [
+						"Besides wizards, a multitude of other creatures also use magic. Many of these creatures are arcane in origin, and most can be summoned using certain magical @spells spells@. One may encounter these creatures guarding an @obelisks obelisk@, or perhaps a powerful summoner. Lesser arcane beings are even found occasionally in the wilderness.",
+						"A notable example is the remnant, a spirit-like being that forms naturally from the traces left behind by powerful magic and typically takes on one of the seven arcane @elements@. On their own, they are little more than a nuisance, but a swarm can quickly overwhelm the unprepared adventurer, and their innate resistance to magic makes it advisable to carry a bow or other ranged weapon.",
+						"#image remnant",
+						"Once slain, their spectral dust can be collected, which, besides emitting a colorful glow, has a variety of useful properties. A receptacle, crafted as shown, provides a convenient means of containing it.",
+						"#recipe receptacle",
+						"Receptacles may be placed atop a surface or affixed to a wall and right-clicked with spectral dust to fill them, acting as a soft light source. Right-clicking a filled receptacle empties it and retreives the dust."
+					]
+				},
+				"artefacts": {
+					"title": "Artifacts",
+					"include_in_contents": "magical_world_subsections",
+					"triggers": [
+						"ebwizardry:artifact"
+					],
+					"text": [
+						"When exploring a @shrines shrine@, you may be lucky enough to uncover some kind of ancient magical artifact - an object capable of granting its wearer unique and powerful buffs and special powers. Three types are known to have been found: rings, which grant bonuses and effects to spells, amulets, which improve defensive abilities, and charms, which give utility effects. These artifacts appear to function only when worn appropriately; simply having them on one's person is insufficient."
+					]
+				}
+			}
+		},
+		"tiers": {
+			"title": "Niveles",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:handbook/tome_of_arcana"
+			],
+			"text": [
+				"Las @wands varitas@ y los @spells@ se dividen en cuatro niveles: #colour_novicenovato#colour_reset, #colour_apprenticeaprendiz#colour_reset, #colour_advancedavanzado#colour_reset y #colour_mastermaestro#colour_reset. Cada nivel es más poderoso que el anterior.",
+				"#image tiers",
+				"#colour_noviceNovice #colour_resetwands are the ones that can be crafted. They hold up to #novice_max_charge mana, and can only cast novice spells. Novice spells are simple enough to be cast by anyone and they do not usually cost much mana. This does not necessarily mean that they are useless at higher tiers however; their low cost makes some novice spells useful even when you have access to master spells.",
+				"#colour_apprenticeApprentice #colour_resetwands are the next tier up from novice wands. They hold up to #apprentice_max_charge mana and can cast novice and apprentice spells. Apprentice spells are a little more impressive than novice spells but usually cost more.",
+				"#colour_advancedAdvanced #colour_resetwands are quite rare and are much more powerful. They can cast all spells except master spells, and hold #advanced_max_charge mana. Advanced spells can grant superhuman powers such as invisibility and wreak havoc on foes.",
+				"#colour_masterMaster #colour_resetwands are the most powerful wands in existence. They hold up to #master_max_charge mana, and can cast any spell. Master spell books are very rare and the spells can cause complete devastation not only to enemies but even the world itself. Use with caution.",
+				"Para mejorar a un nivel superior, una varita debe volverse primero lo bastante poderosa como para canalizar hechizos de ese nivel. Las varitas ganan poder a medida que se lanzan hechizos con ellas. La variedad de hechizos, su potencia, los efectos elementales y otros factores externos pueden influir en la rapidez con que madura una varita.",
+				"Cuando una varita es lo bastante poderosa, un tomo de arcanos aporta el catalizador final necesario para elevarla al siguiente nivel (consulta @upgrading_wands Mejorar varitas@), y una vez hecho esto, el proceso de maduración puede comenzar de nuevo para el siguiente nivel."
+			]
+		},
+		"elements": {
+			"title": "Elementos",
+			"include_in_contents": "main_contents",
+			"triggers": [
+				"ebwizardry:handbook/elements"
+			],
+			"text": [
+				"Los @spells hechizos@ pertenecen a distintos elementos, que determinan la naturaleza del hechizo y además otorgan ventajas al usarse con ciertas @wands@.",
+				"#image elements",
+				"#colour_fireFire#colour_reset \nPerhaps the most destructive element, fire concerns burning, lava, and explosions. A powerful pyromancer will unleash hell upon their enemies and probably set the world alight in the process. Most fire attack spells set fire to their target, causing ongoing damage over time. However, be wary that fire spells may have no effect on nether mobs.",
+				"#colour_iceIce#colour_reset \nThe element of ice is made of all that is cold. Frost spells often slow enemies down or freeze them completely, and are especially effective on creatures of fire. Frost magic can prove equally useful outside of combat, such as freezing water to cross a river.",
+				"#colour_lightningLightning#colour_reset \nThis element concerns lightning, storms, and the weather. A powerful storm mage is a force to be reckoned with, and some posess the ability to call down lightning at will. Lightning spells often damage multiple enemies at once and usually seek their target, making them an effective attack against any mob... but beware of creepers.",
+				"#colour_necromancyNecromancy#colour_reset \nNecromancy is the element of darkness, chaos and the undead. Necromancers are mysterious and often regarded as evil, though this is usually not the case. Necromancy spells are commonly used to summon @creatures@ to fight for you or even bend the will of your enemies.",
+				"#colour_earthEarth#colour_reset \nThe element of earth is focused on the natural world: animals, plants, the wind, and such like. Earth magic is diverse and takes a wide variety of forms, from poisoning enemies to unleashing the fury of the weather. Earth spells are a mixture of attack, defense and utility.",
+				"#colour_sorcerySorcery#colour_reset \nSorcery is the element of force and change. Sorcerers manipulate light, gravity and even reality itself to fit their needs. Sorcery spells can be used, among other things, to grant their caster magical powers or move objects to their will.",
+				"#colour_healingHealing#colour_reset \nThe element of healing is concerned with defense and regeneration. Healers seek to protect themselves and their allies as much as possible and as such can be very difficult opponents. Though generally not used as an attack, the purifying light of some healing spells will do considerable damage to the undead. Healing spells are indispensable when in combat.",
+				"Los límites entre los distintos elementos no siempre son nítidos, y algunos hechizos presentan rasgos de elementos distintos al suyo.",
+				"Si tienes suerte, puede que te topes con un cristal elemental. Los cristales elementales son cristales mágicos que han absorbido propiedades elementales al crecer, aunque las condiciones exactas y el mecanismo por el que esto ocurre siguen siendo un misterio. Sí sabemos, no obstante, que estos cristales sirven para crear varitas elementales, que permiten lanzar hechizos del elemento adecuado con más potencia de lo normal."
+			]
+		},
+		"miscellaneous": {
+			"title": "Varios",
+			"include_in_contents": "main_contents",
+			"contents": {
+				"id": "miscellaneous_subsections",
+				"hyperlinks": true,
+				"page_numbers": true,
+				"separator": "."
+			},
+			"triggers": [
+				"ebwizardry:on_subsection_unlock"
+			],
+			"sections": {
+				"mana_flasks": {
+					"title": "Mana Flasks",
+					"include_in_contents": "miscellaneous_subsections",
+					"triggers": [
+						"ebwizardry:handbook/mana_flasks"
+					],
+					"text": [
+						"Arkendur's Arcane Supplies Co. - magical items for your every need!",
+						"Need to recharge your @wands wand@ on the go? No problem! @mana Mana@ can now be bottled. Simply craft a mana flask with a glass bottle and eight magic crystals and take it with you. When you need to use it, simply craft it with your wand and it will restore some of the charge. *",
+						"#recipe medium_mana_flask",
+						"NEW! Introducing the brand-new small and large mana flasks - now you can choose a size of mana flask to meet your needs!",
+						"#recipe small_mana_flask",
+						"#recipe large_mana_flask",
+						"* This process will destroy the bottle. Some mana is lost during bottling."
+					]
+				},
+				"throwable_items": {
+					"title": "Throwable Items",
+					"include_in_contents": "miscellaneous_subsections",
+					"triggers": [
+						"ebwizardry:handbook/throwables"
+					],
+					"text": [
+						"Various @spells@ conjure physical items, some of which can also be crafted directly. Firebombs, poison bombs, spark bombs and smoke bombs can all be crafted:",
+						"#recipe firebomb",
+						"#recipe poison_bomb",
+						"#recipe smoke_bomb",
+						"#recipe spark_bomb"
+					]
+				},
+				"automated_casting": {
+					"title": "Automated Casting",
+					"include_in_contents": "miscellaneous_subsections",
+					"triggers": [
+						"ebwizardry:enchant_scroll"
+					],
+					"text": [
+						"Recent experimentation has revealed that it is possible to automate @spells spell@ casting, to a degree, using nothing more than a simple dispenser. Nobody is quite sure why, but it would appear that the strange properties of redstone even extend to triggering the activation of spell scrolls. Placing a few into a dispenser and powering it ought to do the trick..."
+					]
+				}
+			}
+		},
+		"crafting_recipes": {
+			"title": "Recetas de fabricación",
+			"include_in_contents": "main_contents",
+			"text": [
+				"#recipe arcane_workbench",
+				"#recipe novice_wands",
+				"#recipe magic_missile_spell_book",
+				"#recipe wizard_handbook",
+				"#recipe crystal_flower_to_crystals",
+				"#recipe crystal_blocks",
+				"#recipe crystal_blocks_to_crystals",
+				"#recipe crystal_shard",
+				"#recipe small_mana_flask",
+				"#recipe medium_mana_flask",
+				"#recipe large_mana_flask",
+				"#recipe runestone",
+				"#recipe runestone_pedestal",
+				"#recipe transportation_stone",
+				"#recipe magic_silk",
+				"#recipe wizard_hat",
+				"#recipe wizard_robe",
+				"#recipe wizard_leggings",
+				"#recipe wizard_boots",
+				"#recipe blank_scroll",
+				"#recipe firebomb",
+				"#recipe poison_bomb",
+				"#recipe smoke_bomb",
+				"#recipe spark_bomb",
+				"#recipe gilded_wood",
+				"#recipe bookshelves",
+				"#recipe lecterns",
+				"#recipe receptacle"
+			]
+		},
+		"credits": {
+			"title": "Créditos",
+			"include_in_contents": "main_contents",
+			"text": [
+				"Electroblob's Wizardry \nVersión #version \nPara Minecraft #mcversion",
+				"Diseñado, programado y texturizado por Electroblob",
+				"Gracias a Minecraft Forge y MCP, sin los cuales este mod no habría sido posible.",
+				"Gracias también a la comunidad de modding de Minecraft, ¡que siempre tiene una respuesta para mis problemas de modding!",
+				"Además, me gustaría agradecer a las siguientes personas sus contribuciones al mod:",
+				"Código:",
+				"- Corail31 \n- 12foo \n- Shadows-of-Fire \n- HellFirePvP \n- Tora-B \n- Avatair \n- Aeronica \n- UltraHex \n- Azim-Palmer \n- raoulvdberge \n- rafasoares \n- xinyuan-liu \n- SettingDust",
+				"Traducciones:",
+				"- Español: generado con Claude (Anthropic) \n- Ruso: VilagVil, kellixon, bigenergy, MugGod2, DrHesperus \n- Francés: Hahdrim \n- Portugués brasileño: lorrampi \n- Chino (simplificado): ZHENGLOC, dragon-evol, Hokorizero, TUsama, Determancer \n- Coreano: shejery, rewi_wire, 방통, red1854th \n- Polaco: Trozuu, Olej \n- Alemán: BirdyDragon, Lemopav \n- Chino (tradicional): chesterccj305 \n- Húngaro: Bombadil",
+				"Efectos de sonido:",
+				"- OhhWowProductions\n- fredzed\n- deleted_user_3277771\n- DiscoveryME\n- OGSoundFX\n- leosalom\n- juskiddink",
+				"Para más información, consulta la @https://github.com/Electroblob77/Wizardry/wiki wiki@.",
+				"¿No te basta con la magia? ¡Únete al @https://discord.gg/hs8yJP2 servidor de Discord@ para ver las últimas novedades, charlas y extras!"
+			]
+		}
+	}
+}

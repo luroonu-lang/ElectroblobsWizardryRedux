@@ -3,7 +3,10 @@ package com.binaris.wizardry.setup.registries.client;
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.api.content.DeferredObject;
 import com.binaris.wizardry.client.model.BoulderModel;
+import com.binaris.wizardry.client.model.IceBarrierModel;
 import com.binaris.wizardry.client.model.IceGiantModel;
+import com.binaris.wizardry.client.model.HammerModel;
+import com.binaris.wizardry.client.model.PhoenixModel;
 import com.binaris.wizardry.client.model.RemnantModel;
 import com.binaris.wizardry.client.model.WizardModel;
 import com.binaris.wizardry.client.model.armor.RobeArmorModel;
@@ -41,6 +44,9 @@ public final class EBRenderers {
         consumer.accept(WizardModel.LAYER_LOCATION, WizardModel::createBodyLayer);
         consumer.accept(IceGiantModel.LAYER_LOCATION, IceGiantModel::createBodyLayer);
         consumer.accept(BoulderModel.LAYER_LOCATION, BoulderModel::createBodyLayer);
+        consumer.accept(IceBarrierModel.LAYER_LOCATION, IceBarrierModel::createBodyLayer);
+        consumer.accept(PhoenixModel.LAYER_LOCATION, PhoenixModel::createBodyLayer);
+        consumer.accept(HammerModel.LAYER_LOCATION, HammerModel::createBodyLayer);
     }
 
     public static void registerRenderers() {
@@ -77,6 +83,8 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.SPARK, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/spark.png"))));
         registerEntityRender(EBEntities.ICE_CHARGE, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/ice_charge.png"))));
         registerEntityRender(EBEntities.MAGIC_FIREBALL, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/magic_fireball.png"))));
+        registerEntityRender(EBEntities.LARGE_MAGIC_FIREBALL, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/magic_fireball.png"), false, 1.5f)));
+        registerEntityRender(EBEntities.LIGHTNING_DISC, (ctx -> new LightningDiscRenderer<>(ctx, WizardryMainMod.location("textures/entity/lightning_sigil.png"), 2.0f)));
         registerEntityRender(EBEntities.ICE_BALL, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/iceball.png"))));
         registerEntityRender(EBEntities.DARKNESS_ORB, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/darkness_orb.png"), true)));
         registerEntityRender(EBEntities.FORCE_ORB, (ctx -> new MagicProjectileRenderer<>(ctx, WizardryMainMod.location("textures/entity/force_orb.png"), true)));
@@ -112,6 +120,20 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.SHADOW_WRAITH, BlankRenderer::new);
         registerEntityRender(EBEntities.STORM_ELEMENTAL, BlankRenderer::new);
         registerEntityRender(EBEntities.BOULDER, BoulderRenderer::new);
+        registerEntityRender(EBEntities.ICE_BARRIER, IceBarrierRenderer::new);
+        registerEntityRender(EBEntities.SHIELD, BlankRenderer::new);
+        registerEntityRender(EBEntities.SPIRIT_WOLF, SpiritWolfRenderer::new);
+        registerEntityRender(EBEntities.SPIRIT_HORSE, SpiritHorseRenderer::new);
+        registerEntityRender(EBEntities.SPECTRAL_GOLEM, SpectralGolemRenderer::new);
+        registerEntityRender(EBEntities.PHOENIX, PhoenixRenderer::new);
+        registerEntityRender(EBEntities.DECOY, DecoyRenderer::new);
+        registerEntityRender(EBEntities.BLACK_HOLE, BlackHoleRenderer::new);
+        registerEntityRender(EBEntities.FORCEFIELD, ForcefieldRenderer::new);
+        registerEntityRender(EBEntities.STORMCLOUD, BlankRenderer::new);
+        registerEntityRender(EBEntities.WITHERING_TOTEM, TotemRenderer.Withering::new);
+        registerEntityRender(EBEntities.RADIANT_TOTEM, TotemRenderer.Radiant::new);
+        registerEntityRender(EBEntities.LIGHTNING_HAMMER, HammerRenderer::new);
+        registerEntityRender(EBEntities.LEVITATING_BLOCK, LevitatingBlockRenderer::new);
         registerEntityRender(EBEntities.ZOMBIE_SPAWNER, ZombieSpawnerRenderer::new);
 
     }

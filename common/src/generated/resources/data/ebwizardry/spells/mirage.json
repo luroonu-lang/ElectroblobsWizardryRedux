@@ -1,0 +1,24 @@
+{
+  "type": "ebwizardry:alteration",
+  "base_properties": {
+    "effect.ebwizardry.mirage_duration": 400,
+    "effect.ebwizardry.mirage_strength": 0
+  },
+  "chargeup": 10,
+  "cooldown": 200,
+  "cost": 40,
+  "element": "ebwizardry:sorcery",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point_up",
+  "tier": "ebwizardry:advanced"
+}

@@ -1,0 +1,1148 @@
+{
+  "parent": "ebwizardry:artifact",
+  "criteria": {
+    "amulet_absorption": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_absorption"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_anchoring": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_anchoring"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_arcane_defence": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_arcane_defence"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_auto_shield": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_auto_shield"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_banishing": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_banishing"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_channeling": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_channeling"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_fire_cloaking": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_fire_cloaking"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_fire_protection": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_fire_protection"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_frost_warding": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_frost_warding"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_glide": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_glide"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_ice_immunity": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_ice_immunity"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_ice_protection": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_ice_protection"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_lich": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_lich"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_potential": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_potential"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_recovery": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_recovery"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_resurrection": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_resurrection"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_transience": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_transience"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_warding": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_warding"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_wisdom": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_wisdom"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "amulet_wither_immunity": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:amulet_wither_immunity"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_abseiling": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_abseiling"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_auto_smelt": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_auto_smelt"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_black_hole": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_black_hole"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_experience_tome": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_experience_tome"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_feeding": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_feeding"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_flight": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_flight"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_growth": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_growth"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_haggler": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_haggler"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_hunger_casting": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_hunger_casting"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_lava_walking": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_lava_walking"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_light": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_light"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_minion_health": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_minion_health"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_minion_variants": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_minion_variants"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_mount_teleporting": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_mount_teleporting"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_move_speed": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_move_speed"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_silk_touch": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_silk_touch"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_sixth_sense": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_sixth_sense"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_spell_discovery": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_spell_discovery"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_stop_time": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_stop_time"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_storm": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_storm"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_transportation": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_transportation"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "charm_undead_helmets": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:charm_undead_helmets"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_arcane_frost": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_arcane_frost"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_battlemage": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_battlemage"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_blockwrangler": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_blockwrangler"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_combustion": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_combustion"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_condensing": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_condensing"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_conjurer": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_conjurer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_defender": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_defender"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_disintegration": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_disintegration"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_earth_biome": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_earth_biome"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_earth_melee": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_earth_melee"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_evoker": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_evoker"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_extraction": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_extraction"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_fire_biome": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_fire_biome"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_fire_melee": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_fire_melee"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_full_moon": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_full_moon"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_hammer": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_hammer"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_ice_biome": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_ice_biome"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_ice_melee": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_ice_melee"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_interdiction": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_interdiction"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_leeching": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_leeching"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_lightning_melee": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_lightning_melee"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_mana_return": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_mana_return"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_meteor": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_meteor"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_mind_control": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_mind_control"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_necromancy_melee": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_necromancy_melee"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_paladin": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_paladin"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_poison": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_poison"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_seeking": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_seeking"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_shattering": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_shattering"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_siphoning": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_siphoning"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_soulbinding": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_soulbinding"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_storm": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_storm"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "ring_stormcloud": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ebwizardry:ring_stormcloud"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.ebwizardry.all_artifacts.desc"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "ebwizardry:amulet_resurrection"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.ebwizardry.all_artifacts"
+    }
+  },
+  "requirements": [
+    [
+      "amulet_absorption"
+    ],
+    [
+      "amulet_anchoring"
+    ],
+    [
+      "amulet_arcane_defence"
+    ],
+    [
+      "amulet_auto_shield"
+    ],
+    [
+      "amulet_banishing"
+    ],
+    [
+      "amulet_channeling"
+    ],
+    [
+      "amulet_fire_cloaking"
+    ],
+    [
+      "amulet_fire_protection"
+    ],
+    [
+      "amulet_frost_warding"
+    ],
+    [
+      "amulet_glide"
+    ],
+    [
+      "amulet_ice_immunity"
+    ],
+    [
+      "amulet_ice_protection"
+    ],
+    [
+      "amulet_lich"
+    ],
+    [
+      "amulet_potential"
+    ],
+    [
+      "amulet_recovery"
+    ],
+    [
+      "amulet_resurrection"
+    ],
+    [
+      "amulet_transience"
+    ],
+    [
+      "amulet_warding"
+    ],
+    [
+      "amulet_wisdom"
+    ],
+    [
+      "amulet_wither_immunity"
+    ],
+    [
+      "charm_abseiling"
+    ],
+    [
+      "charm_auto_smelt"
+    ],
+    [
+      "charm_black_hole"
+    ],
+    [
+      "charm_experience_tome"
+    ],
+    [
+      "charm_feeding"
+    ],
+    [
+      "charm_flight"
+    ],
+    [
+      "charm_growth"
+    ],
+    [
+      "charm_haggler"
+    ],
+    [
+      "charm_hunger_casting"
+    ],
+    [
+      "charm_lava_walking"
+    ],
+    [
+      "charm_light"
+    ],
+    [
+      "charm_minion_health"
+    ],
+    [
+      "charm_minion_variants"
+    ],
+    [
+      "charm_mount_teleporting"
+    ],
+    [
+      "charm_move_speed"
+    ],
+    [
+      "charm_silk_touch"
+    ],
+    [
+      "charm_sixth_sense"
+    ],
+    [
+      "charm_spell_discovery"
+    ],
+    [
+      "charm_stop_time"
+    ],
+    [
+      "charm_storm"
+    ],
+    [
+      "charm_transportation"
+    ],
+    [
+      "charm_undead_helmets"
+    ],
+    [
+      "ring_arcane_frost"
+    ],
+    [
+      "ring_battlemage"
+    ],
+    [
+      "ring_blockwrangler"
+    ],
+    [
+      "ring_combustion"
+    ],
+    [
+      "ring_condensing"
+    ],
+    [
+      "ring_conjurer"
+    ],
+    [
+      "ring_defender"
+    ],
+    [
+      "ring_disintegration"
+    ],
+    [
+      "ring_earth_biome"
+    ],
+    [
+      "ring_earth_melee"
+    ],
+    [
+      "ring_evoker"
+    ],
+    [
+      "ring_extraction"
+    ],
+    [
+      "ring_fire_biome"
+    ],
+    [
+      "ring_fire_melee"
+    ],
+    [
+      "ring_full_moon"
+    ],
+    [
+      "ring_hammer"
+    ],
+    [
+      "ring_ice_biome"
+    ],
+    [
+      "ring_ice_melee"
+    ],
+    [
+      "ring_interdiction"
+    ],
+    [
+      "ring_leeching"
+    ],
+    [
+      "ring_lightning_melee"
+    ],
+    [
+      "ring_mana_return"
+    ],
+    [
+      "ring_meteor"
+    ],
+    [
+      "ring_mind_control"
+    ],
+    [
+      "ring_necromancy_melee"
+    ],
+    [
+      "ring_paladin"
+    ],
+    [
+      "ring_poison"
+    ],
+    [
+      "ring_seeking"
+    ],
+    [
+      "ring_shattering"
+    ],
+    [
+      "ring_siphoning"
+    ],
+    [
+      "ring_soulbinding"
+    ],
+    [
+      "ring_storm"
+    ],
+    [
+      "ring_stormcloud"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

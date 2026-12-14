@@ -72,9 +72,11 @@ public class ReceptacleBlock extends Block implements EntityBlock {
             changed = true;
         }
 
-        // If wanting to take an item out of a filled receptacle
-        if (!stack.isEmpty() && !player.getInventory().add(stack)) {
-            player.drop(stack, false);
+        // If wanting to take an item out of a filled receptacle. The receptacle is emptied through setStack first, so
+        // the chunk gets saved without the item and the stack handed over (or dropped) is never shared with it
+        if (!stack.isEmpty()) {
+            blockEntity.setStack(ItemStack.EMPTY);
+            if (!player.getInventory().add(stack)) player.drop(stack, false);
             changed = true;
         }
 
@@ -91,7 +93,8 @@ public class ReceptacleBlock extends Block implements EntityBlock {
 
     @Override
     public void onRemove(@NotNull BlockState state, Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean movedByPiston) {
-        if (level.getBlockEntity(pos) instanceof ReceptacleBlockEntity entity) {
+        // Same block = only the state changed (the wall receptacle's facing), which keeps the block entity and its item
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ReceptacleBlockEntity entity) {
             ItemStack stack = entity.getStack();
             if (!stack.isEmpty()) Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
         }
