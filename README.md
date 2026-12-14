@@ -54,9 +54,7 @@ Start by mining Magic Crystals (though there are "easier" ways to find them if y
 
 **NinjaFrito:** For the beautiful new textures in this port.
 
-**Contributors:** A huge thanks to everyone providing bug reports, translations, and suggestions!
-
-**This fork:** The additional spells, artifacts, handbook, world generation and fixes were written with the help of Claude (Anthropic). Every commit made that way carries a `Co-Authored-By` line.
+**This fork:** The additional spells, artifacts, handbook, world generation and fixes were written with the help of Claude (Anthropic). The Spanish translations (game and handbook) in this fork were also generated with Claude from the English text. Every commit made that way carries a `Co-Authored-By` line.
 
 ## License
 
