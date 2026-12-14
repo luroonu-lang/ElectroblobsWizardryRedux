@@ -57,3 +57,7 @@ Start by mining Magic Crystals (though there are "easier" ways to find them if y
 **Contributors:** A huge thanks to everyone providing bug reports, translations, and suggestions!
 
 **This fork:** The additional spells, artifacts, handbook, world generation and fixes were written with the help of Claude (Anthropic). Every commit made that way carries a `Co-Authored-By` line.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Electroblob's original Wizardry, which this mod is a port of, is a separate work; check its own repository for its terms.
