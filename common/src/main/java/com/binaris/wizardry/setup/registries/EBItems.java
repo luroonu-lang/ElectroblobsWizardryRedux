@@ -80,7 +80,8 @@ public final class EBItems {
     public static final DeferredObject<Item> MEDIUM_MANA_FLASK = item("mana_flask_medium", () -> new ManaFlaskItem(ManaFlaskItem.Size.MEDIUM), true, true);
     public static final DeferredObject<Item> LARGE_MANA_FLASK = item("mana_flask_large", () -> new ManaFlaskItem(ManaFlaskItem.Size.LARGE), true, true);
     //Spectral Dust
-    public static final DeferredObject<Item> SPECTRAL_DUST = item("spectral_dust", () -> new SpectralDustItem(Elements.MAGIC), true, true);
+    // No element, so no use and no way to get it: hidden from the creative menu, as in 1.12.2
+    public static final DeferredObject<Item> SPECTRAL_DUST = item("spectral_dust", () -> new SpectralDustItem(Elements.MAGIC), true, false);
     public static final DeferredObject<Item> SPECTRAL_DUST_EARTH = item("spectral_dust_earth", () -> new SpectralDustItem(Elements.EARTH), true, true);
     public static final DeferredObject<Item> SPECTRAL_DUST_FIRE = item("spectral_dust_fire", () -> new SpectralDustItem(Elements.FIRE), true, true);
     public static final DeferredObject<Item> SPECTRAL_DUST_HEALING = item("spectral_dust_healing", () -> new SpectralDustItem(Elements.HEALING), true, true);
