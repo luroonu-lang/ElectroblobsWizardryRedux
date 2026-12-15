@@ -27,7 +27,7 @@ public class FireSkinMobEffect extends MagicMobEffect {
     @Override
     public void onUserHurt(LivingEntity user, DamageSource source, AtomicDouble amount, AtomicBoolean canceled, MobEffectContext context) {
         if (source.getEntity() == null) return;
-        source.getEntity().setSecondsOnFire(Spells.FIRE_BREATH.property(DefaultProperties.EFFECT_DURATION) * 20);
+        source.getEntity().setSecondsOnFire(Spells.FIRE_SKIN.property(DefaultProperties.EFFECT_DURATION));
     }
 
     @Override

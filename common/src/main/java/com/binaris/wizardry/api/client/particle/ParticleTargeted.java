@@ -179,6 +179,13 @@ public abstract class ParticleTargeted extends ParticleWizardry {
         stack.popPose();
     }
 
+    /// Forge skips particles whose bounding box is off screen. A targeted particle's bounding box only covers its
+    /// origin, so a vine or beam vanished as soon as its origin left the view, e.g. when the caster looked up. This
+    /// overrides Forge's `Particle#shouldCull()` (the method doesn't exist in vanilla, hence no `@Override`).
+    public boolean shouldCull() {
+        return false;
+    }
+
     protected boolean shouldApplyOriginOffset() {
         return true;
     }
