@@ -23,6 +23,10 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+/// Charges the ground around the caster with lightning, damaging and repelling nearby creatures. Only works on the
+/// ground.
+///
+/// Ported from the 1.12.2 version of Electroblob's Wizardry.
 public class LightningPulse extends Spell {
     private static final double ANTI_Z_FIGHTING_OFFSET = 0.005;
     private static final SpellProperty<Float> REPULSION_VELOCITY = SpellProperty.floatProperty("repulsion_velocity", 0.8f);
@@ -44,6 +48,8 @@ public class LightningPulse extends Spell {
                 double dx = target.getX() - ctx.caster().getX();
                 double dz = target.getZ() - ctx.caster().getZ();
                 double vectorLength = Math.sqrt(dx * dx + dz * dz);
+                // A creature right on top of the caster has no direction to be pushed in (and would get NaN motion)
+                if (vectorLength < 1.0E-4) continue;
                 dx /= vectorLength;
                 dz /= vectorLength;
 
@@ -77,7 +83,6 @@ public class LightningPulse extends Spell {
                 .add(DefaultProperties.DAMAGE, 8.0F)
                 .add(DefaultProperties.EFFECT_RADIUS, 3)
                 .add(REPULSION_VELOCITY)
-                .add(DefaultProperties.SENSIBLE, true)
                 .build();
     }
 }

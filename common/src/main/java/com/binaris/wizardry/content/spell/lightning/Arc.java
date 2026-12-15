@@ -61,8 +61,8 @@ public class Arc extends RaySpell {
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
                 .assignBaseProperties(SpellTiers.NOVICE, Elements.LIGHTNING, SpellTypes.ATTACK, SpellAction.POINT, 5, 0, 15)
-                .add(DefaultProperties.RANGE, 3F)
-                .add(DefaultProperties.DAMAGE, 8F)
+                .add(DefaultProperties.RANGE, 8F)
+                .add(DefaultProperties.DAMAGE, 3F)
                 .build();
     }
 }

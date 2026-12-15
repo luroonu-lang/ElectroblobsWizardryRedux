@@ -153,6 +153,14 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
+    "conjure_armor": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:conjure_armor"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
     "conjure_block": {
       "conditions": {
         "spell": {
@@ -873,6 +881,14 @@
       },
       "trigger": "ebwizardry:cast_spell"
     },
+    "lightning_pulse": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:lightning_pulse"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
     "lightning_ray": {
       "conditions": {
         "spell": {
@@ -989,6 +1005,14 @@
       "conditions": {
         "spell": {
           "spell": "ebwizardry:permafrost"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
+    },
+    "petrify": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:petrify"
         }
       },
       "trigger": "ebwizardry:cast_spell"
@@ -2041,6 +2065,15 @@
     ],
     [
       "ice_age"
+    ],
+    [
+      "conjure_armor"
+    ],
+    [
+      "petrify"
+    ],
+    [
+      "lightning_pulse"
     ]
   ],
   "sends_telemetry_event": true

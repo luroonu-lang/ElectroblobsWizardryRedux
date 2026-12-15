@@ -61,6 +61,7 @@ public final class Spells {
     public static final Spell SUMMON_SNOW_GOLEM;
     public static final Spell ICE_SHARD;
     public static final Spell ICE_STATUE;
+    public static final Spell PETRIFY;
     public static final Spell FROST_SIGIL;
     public static final Spell LIGHTNING_RAY;
     public static final Spell SPARK_BOMB;
@@ -804,7 +805,6 @@ public final class Spells {
                 SpellProperties.builder()
                         .assignBaseProperties(SpellTiers.ADVANCED, Elements.SORCERY, SpellTypes.DEFENCE, SpellAction.SUMMON, 45, 10, 50)
                         .add(DefaultProperties.ITEM_LIFETIME, 1800)
-                        .add(DefaultProperties.SENSIBLE, true)
                         .build()
         ));
 
@@ -976,6 +976,8 @@ public final class Spells {
         MIND_CONTROL = spell("mind_control", MindControl::new);
 
         ICE_STATUE = spell("ice_statue", IceStatue::new);
+
+        PETRIFY = spell("petrify", Petrify::new);
 
         WALL_OF_FROST = spell("wall_of_frost", WallOfFrost::new);
 

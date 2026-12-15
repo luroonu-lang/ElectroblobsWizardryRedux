@@ -174,6 +174,9 @@ public final class SpellSmokeTestHandler {
 
         private void cast(int castingTicks) {
             casts++;
+            // A mock player is never moved by a client, so the server never works out that it stands on the floor.
+            // Spells like leap and the floor constructs need it.
+            caster.setOnGround(true);
             try {
                 if (spell.cast(new PlayerCastContext(helper.getLevel(), caster, InteractionHand.MAIN_HAND, castingTicks, modifiers))) {
                     successfulCasts++;
@@ -313,7 +316,9 @@ public final class SpellSmokeTestHandler {
 
         void diff(String who, EntityState other, List<String> changes) {
             if (pos.distanceToSqr(other.pos) > 0.01) changes.add(who + ":moved");
-            if (motion.distanceToSqr(other.motion) > 0.0004) changes.add(who + ":motion");
+            // Creatures standing on the floor always have a small downward motion from gravity, which isn't a change
+            double horizontal = Math.pow(motion.x - other.motion.x, 2) + Math.pow(motion.z - other.motion.z, 2);
+            if (horizontal > 0.0004 || Math.abs(motion.y - other.motion.y) > 0.15) changes.add(who + ":motion");
             if (Math.abs(health - other.health) > 0.01) changes.add(who + ":health" + (other.health > health ? "+" : "-"));
             if (food != other.food) changes.add(who + ":food");
             if (onFire != other.onFire) changes.add(who + ":fire");

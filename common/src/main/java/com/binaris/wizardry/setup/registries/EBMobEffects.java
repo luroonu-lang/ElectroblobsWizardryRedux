@@ -45,6 +45,7 @@ public final class EBMobEffects {
     public static final DeferredObject<MobEffect> MIRAGE = mobEffect("mirage", MirageMobEffect::new);
     public static final DeferredObject<MobEffect> SLOW_TIME = mobEffect("slow_time", SlowTimeMobEffect::new);
     public static final DeferredObject<MobEffect> AERIAL_PRISON = mobEffect("aerial_prison", AerialPrisonMobEffect::new);
+    public static final DeferredObject<MobEffect> PETRIFIED = mobEffect("petrified", PetrifiedMobEffect::new);
 
     // ======= Registry =======
     public static void register(RegisterFunction<MobEffect> function) {

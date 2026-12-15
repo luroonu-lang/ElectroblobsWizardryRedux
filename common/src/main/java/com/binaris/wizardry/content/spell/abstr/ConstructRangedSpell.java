@@ -2,6 +2,7 @@ package com.binaris.wizardry.content.spell.abstr;
 
 import com.binaris.wizardry.api.content.entity.construct.MagicConstructEntity;
 import com.binaris.wizardry.api.content.spell.Spell;
+import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.internal.EntityCastContext;
 import com.binaris.wizardry.api.content.spell.internal.LocationCastContext;
 import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
@@ -16,6 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Function;
 
@@ -81,26 +84,37 @@ public class ConstructRangedSpell<T extends MagicConstructEntity> extends Constr
         return this;
     }
 
+    /// Moves a construct that rains things down at an angle (like arrow rain and hailstorm) `distance` blocks back
+    /// towards the caster, or away from the hit side if there is no caster, and `height` blocks up, so that its area
+    /// of effect is centred on the aimed position and above creatures' heads.
+    protected static Vec3 offsetRainConstruct(CastContext ctx, Vec3 pos, @Nullable Direction side, double distance, double height) {
+        double dx = ctx.caster() != null ? ctx.caster().getX() - pos.x : side != null ? side.getStepX() : 0;
+        double dz = ctx.caster() != null ? ctx.caster().getZ() - pos.z : side != null ? side.getStepZ() : 0;
+        double dist = Math.sqrt(dx * dx + dz * dz);
+        if (dist != 0) pos = pos.add(dx * distance / dist, 0, dz * distance / dist);
+        return pos.add(0, height, 0);
+    }
+
     @Override
     public boolean cast(PlayerCastContext ctx) {
         double range = ctx.modifiers().get(SpellModifiers.RANGE, property(DefaultProperties.RANGE));
         HitResult rayTrace = RayTracer.standardBlockRayTrace(ctx.world(), ctx.caster(), range, hitLiquids, ignoreUncollidables, false);
 
-        if (rayTrace instanceof BlockHitResult blockTrace) {
-            Direction direction = blockTrace.getDirection();
-            if (requiresFloor && !ctx.caster().onGround()) return false;
-
-            if (!ctx.world().isClientSide && (direction == Direction.UP || !requiresFloor)) {
-                if (!spawnConstruct(ctx, blockTrace.getLocation(), direction)) return false;
-            } else {
+        // The ray trace returns a (missed) block hit even when it doesn't hit anything, so check the hit type. Only the
+        // server spawns the construct, but the client must still count the cast as a success, like in 1.12.2.
+        if (rayTrace instanceof BlockHitResult blockTrace && rayTrace.getType() == HitResult.Type.BLOCK
+                && (blockTrace.getDirection() == Direction.UP || !requiresFloor)) {
+            if (!ctx.world().isClientSide && !spawnConstruct(ctx, blockTrace.getLocation(), blockTrace.getDirection())) {
                 return false;
             }
-        } else if (!requiresFloor && !ctx.world().isClientSide) {
-            Vec3 look = ctx.caster().getLookAngle();
-            Vec3 origin = ctx.caster().position().add(0, ctx.caster().getEyeHeight(), 0);
-            Vec3 target = origin.add(look.scale(range));
+        } else if (!requiresFloor) {
+            if (!ctx.world().isClientSide) {
+                Vec3 look = ctx.caster().getLookAngle();
+                Vec3 origin = ctx.caster().position().add(0, ctx.caster().getEyeHeight(), 0);
+                Vec3 target = origin.add(look.scale(range));
 
-            if (!spawnConstruct(ctx, target, null)) return false;
+                if (!spawnConstruct(ctx, target, null)) return false;
+            }
         } else {
             return false;
         }
@@ -112,28 +126,30 @@ public class ConstructRangedSpell<T extends MagicConstructEntity> extends Constr
     @Override
     public boolean cast(EntityCastContext ctx) {
         double range = ctx.modifiers().get(SpellModifiers.RANGE, property(DefaultProperties.RANGE));
-        if (ctx.target() == null) return false;
-        if (ctx.caster().distanceTo(ctx.target()) >= range || ctx.world().isClientSide) return false;
+        if (ctx.target() == null || ctx.caster().distanceTo(ctx.target()) > range) return false;
 
-        Vec3 origin = ctx.caster().getEyePosition(1);
-        HitResult hit = ctx.world().clip(new ClipContext(origin, ctx.target().position(),
-                ClipContext.Block.COLLIDER, hitLiquids ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, ctx.target()));
+        if (!ctx.world().isClientSide) {
+            Vec3 origin = ctx.caster().getEyePosition(1);
+            Vec3 targetPos = ctx.target().position();
+            // Checks the line of sight to the middle of the target: its feet are right on the floor, which the clip
+            // would count as being in the way
+            HitResult hit = ctx.world().clip(new ClipContext(origin, ctx.target().getBoundingBox().getCenter(),
+                    ClipContext.Block.COLLIDER, hitLiquids ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, ctx.caster()));
+            if (hit.getType() == HitResult.Type.BLOCK) return false; // Something is in the way
 
-        if (hit instanceof BlockHitResult blockHit && !blockHit.getBlockPos().equals(ctx.caster().blockPosition())) {
-            return false;
+            Direction side = null;
+            double y = targetPos.y;
+
+            // If the target is in the air but the construct must be placed on the floor, looks for the floor under it
+            if (!ctx.target().onGround() && requiresFloor) {
+                Integer floor = BlockUtil.getNearestFloor(ctx.world(), ctx.target().blockPosition(), 3);
+                if (floor == null) return false;
+                side = Direction.UP;
+                y = floor;
+            }
+
+            if (!spawnConstruct(ctx, new Vec3(targetPos.x, y, targetPos.z), side)) return false;
         }
-
-        Direction side = null;
-        int y = (int) ctx.target().getY();
-
-        if (!ctx.target().onGround() && requiresFloor) {
-            Integer floor = BlockUtil.getNearestFloor(ctx.world(), ctx.target().blockPosition(), 3);
-            if (floor == null) return false;
-            side = Direction.UP;
-            y = floor;
-        }
-
-        if (!spawnConstruct(ctx, new Vec3(ctx.target().getX(), y, ctx.target().getZ()), side)) return false;
 
         ctx.caster().swing(ctx.hand());
         playSound(ctx.world(), ctx.caster(), ctx.castingTicks(), -1);
@@ -147,17 +163,13 @@ public class ConstructRangedSpell<T extends MagicConstructEntity> extends Constr
         HitResult rayTrace = ctx.world().clip(new ClipContext(ctx.vec3(), endpoint,
                 ClipContext.Block.COLLIDER, hitLiquids ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, null));
 
-        if (rayTrace instanceof BlockHitResult blockHit) {
-            Direction direction = blockHit.getDirection();
-            if (direction == Direction.UP || !requiresFloor) {
-                if (!ctx.world().isClientSide) {
-                    if (!spawnConstruct(ctx, blockHit.getLocation(), direction)) return false;
-                }
-            } else {
+        if (rayTrace instanceof BlockHitResult blockHit && rayTrace.getType() == HitResult.Type.BLOCK
+                && (blockHit.getDirection() == Direction.UP || !requiresFloor)) {
+            if (!ctx.world().isClientSide && !spawnConstruct(ctx, blockHit.getLocation(), blockHit.getDirection())) {
                 return false;
             }
-        } else if (!requiresFloor && !ctx.world().isClientSide) {
-            if (!spawnConstruct(ctx, endpoint, null)) return false;
+        } else if (!requiresFloor) {
+            if (!ctx.world().isClientSide && !spawnConstruct(ctx, endpoint, null)) return false;
         } else {
             return false;
         }

@@ -2,7 +2,8 @@
   "type": "ebwizardry:attack",
   "base_properties": {
     "duration": 120,
-    "effect_radius": 2
+    "effect_radius": 2,
+    "range": 20.0
   },
   "chargeup": 20,
   "cooldown": 300,
