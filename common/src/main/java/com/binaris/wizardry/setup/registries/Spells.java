@@ -830,17 +830,7 @@ public final class Spells {
                                 .build()
                 );
 
-        SILVERFISH_SWARM = spell("silverfish_swarm", () -> new MinionSpell<>((l) -> new Silverfish(EntityType.SILVERFISH, l)))
-                .soundValues(1, 1.1f, 0.1f)
-                .assignProperties(
-                        SpellProperties.builder()
-                                .assignBaseProperties(SpellTiers.MASTER, Elements.EARTH, SpellTypes.MINION, SpellAction.SUMMON, 80, 20, 300)
-                                .add(DefaultProperties.MINION_COUNT, 20)
-                                .add(DefaultProperties.MINION_LIFETIME, 600)
-                                .add(DefaultProperties.SUMMON_RADIUS, 3)
-                                .add(DefaultProperties.SENSIBLE, true)
-                                .build()
-                );
+        SILVERFISH_SWARM = spell("silverfish_swarm", SilverfishSwarm::new);
 
         SHOCKWAVE = spell("shockwave", Shockwave::new);
 

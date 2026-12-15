@@ -1,0 +1,25 @@
+{
+  "type": "ebwizardry:minion",
+  "base_properties": {
+    "minion_count": 20,
+    "minion_lifetime": 600,
+    "summon_radius": 3
+  },
+  "chargeup": 20,
+  "cooldown": 300,
+  "cost": 80,
+  "element": "ebwizardry:earth",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:summon",
+  "tier": "ebwizardry:master"
+}

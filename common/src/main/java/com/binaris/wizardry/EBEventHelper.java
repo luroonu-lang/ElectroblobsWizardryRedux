@@ -17,6 +17,7 @@ import com.binaris.wizardry.content.entity.construct.ForcefieldConstruct;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
+import com.binaris.wizardry.content.spell.earth.SilverfishSwarm;
 import com.binaris.wizardry.content.spell.fire.Disintegration;
 import com.binaris.wizardry.content.spell.ice.FreezingWeapon;
 import com.binaris.wizardry.content.spell.lightning.Charge;
@@ -139,6 +140,7 @@ public final class EBEventHelper {
 
     private static void onLivingDeathEvent(WizardryEventBus bus) {
         bus.register(EBLivingDeathEvent.class, ArtifactItem::onKillEntity);
+        bus.register(EBLivingDeathEvent.class, SilverfishSwarm::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, Possession::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, Dispossess::onLivingDeath);
         bus.register(EBLivingDeathEvent.class, MagicMobEffect.EventCaller::callKillEntity);

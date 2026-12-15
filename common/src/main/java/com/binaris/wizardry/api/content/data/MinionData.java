@@ -9,7 +9,11 @@ import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.mixin.accessor.MobGoalsAccessor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.ClimbOnTopOfPowderSnowGoal;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Silverfish;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,6 +41,10 @@ public interface MinionData {
 
         ((MobGoalsAccessor) getProvider()).getTargetSelector().removeAllGoals((goal) -> true);
         if (shouldDeleteGoals()) ((MobGoalsAccessor) getProvider()).getGoalSelector().removeAllGoals((goal) -> true);
+        // As in 1.12, summoned silverfish only swim and fight: left to their own goals they would hide in stone, turning
+        // it into infested stone, or break the infested blocks around them and let out wild silverfish
+        else if (getProvider() instanceof Silverfish) ((MobGoalsAccessor) getProvider()).getGoalSelector().removeAllGoals(
+                (goal) -> !(goal instanceof FloatGoal || goal instanceof ClimbOnTopOfPowderSnowGoal || goal instanceof MeleeAttackGoal));
 
         ((MobGoalsAccessor) getProvider()).getTargetSelector().addGoal(1, new MinionOwnerHurtByTargetGoal(getProvider(), this));
         ((MobGoalsAccessor) getProvider()).getTargetSelector().addGoal(2, new MinionCopyTargetGoal(getProvider(), this));

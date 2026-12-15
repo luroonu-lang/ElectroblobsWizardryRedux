@@ -1496,6 +1496,14 @@
         }
       },
       "trigger": "ebwizardry:cast_spell"
+    },
+    "silverfish_swarm": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:silverfish_swarm"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
     }
   },
   "display": {
@@ -2074,6 +2082,9 @@
     ],
     [
       "lightning_pulse"
+    ],
+    [
+      "silverfish_swarm"
     ]
   ],
   "sends_telemetry_event": true
