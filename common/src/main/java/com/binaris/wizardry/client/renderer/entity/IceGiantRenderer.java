@@ -2,6 +2,7 @@ package com.binaris.wizardry.client.renderer.entity;
 
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.client.model.IceGiantModel;
+import com.binaris.wizardry.client.renderer.entity.layers.IceGiantGlowLayer;
 import com.binaris.wizardry.content.entity.living.IceGiant;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -18,6 +19,7 @@ public class IceGiantRenderer extends MobRenderer<IceGiant, IceGiantModel> {
 
     public IceGiantRenderer(EntityRendererProvider.Context context) {
         super(context, new IceGiantModel(context.bakeLayer(IceGiantModel.LAYER_LOCATION)), 0.5F);
+        this.addLayer(new IceGiantGlowLayer(this));
     }
 
     @Override

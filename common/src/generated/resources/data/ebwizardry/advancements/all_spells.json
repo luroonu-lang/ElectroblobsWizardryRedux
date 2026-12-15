@@ -1504,6 +1504,14 @@
         }
       },
       "trigger": "ebwizardry:cast_spell"
+    },
+    "summon_ice_giant": {
+      "conditions": {
+        "spell": {
+          "spell": "ebwizardry:summon_ice_giant"
+        }
+      },
+      "trigger": "ebwizardry:cast_spell"
     }
   },
   "display": {
@@ -2085,6 +2093,9 @@
     ],
     [
       "silverfish_swarm"
+    ],
+    [
+      "summon_ice_giant"
     ]
   ],
   "sends_telemetry_event": true
