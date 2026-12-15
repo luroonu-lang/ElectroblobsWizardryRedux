@@ -134,3 +134,39 @@ jobs:
           gh release create dev-build $files --prerelease --target "$GITHUB_SHA" \
             --title "Dev build ${GITHUB_SHA::7} (untested)" \
             --notes "Automatic build of commit $GITHUB_SHA from the claude/lightning-spells branch. It compiles and passes the game tests on both loaders, but it hasn't been tested in game: back up your worlds before using it."
+
+  # Publishes a release for every version tag (v<version>), with the jars and the notes in .github/release-notes/<tag>.md
+  publish-release:
+    name: Publish release
+    needs: [build, gametest]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: jars
+          path: jars
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          notes=".github/release-notes/$tag.md"
+          [ -f "$notes" ] || { echo "Missing $notes"; exit 1; }
+          grep -qx "version=${tag#v}" gradle.properties || { echo "gradle.properties version does not match $tag"; exit 1; }
+          files=$(find jars -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar')
+          echo "$files"
+          [ "$(echo "$files" | grep -c -e '-fabric.jar$' -e '-forge.jar$')" = 2 ] || { echo "Expected one Fabric and one Forge jar"; exit 1; }
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" $files --clobber
+            gh release edit "$tag" --notes-file "$notes"
+          else
+            gh release create "$tag" $files --verify-tag --latest \
+              --title "Electroblob's Wizardry Redux ${tag#v}" --notes-file "$notes"
+          fi
