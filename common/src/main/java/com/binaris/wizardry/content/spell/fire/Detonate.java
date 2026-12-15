@@ -13,8 +13,6 @@ import com.binaris.wizardry.setup.registries.EBDamageSources;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -24,25 +22,36 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+/// Makes the block the caster aims at explode, hurting every creature within the blast radius. The damage falls off by
+/// 4 points per block of distance from the centre of the block.
+///
+/// Like in 1.12.2, the ray passes through creatures, so aiming at a mob detonates the ground behind it.
 public class Detonate extends RaySpell {
+    public Detonate() {
+        this.soundValues(4, 0.7f, 0.14f);
+        this.ignoreLivingEntities(true);
+    }
+
     @Override
     protected boolean onBlockHit(CastContext ctx, BlockHitResult blockHit, Vec3 origin) {
+        Vec3 centre = Vec3.atCenterOf(blockHit.getBlockPos());
+
         if (ctx.world().isClientSide) {
-            ctx.world().addParticle(ParticleTypes.EXPLOSION_EMITTER, blockHit.getBlockPos().getX() + 0.5, blockHit.getBlockPos().getY() + 0.5, blockHit.getBlockPos().getZ() + 0.5, 0, 0, 0);
-            ctx.world().playSound(null, blockHit.getBlockPos(), SoundEvents.GENERIC_EXPLODE, SoundSource.HOSTILE);
+            ctx.world().addParticle(ParticleTypes.EXPLOSION_EMITTER, centre.x, centre.y, centre.z, 0, 0, 0);
             return true;
         }
 
         List<LivingEntity> targets = EntityUtil.getLivingWithinRadius(ctx.modifiers().get(SpellModifiers.BLAST, property(DefaultProperties.BLAST_RADIUS)),
-                blockHit.getBlockPos().getX(), blockHit.getBlockPos().getY(), blockHit.getBlockPos().getZ(), ctx.world());
+                centre.x, centre.y, centre.z, ctx.world());
 
         for (LivingEntity target : targets) {
+            // The distance itself, not its square: with the square, nothing more than 1.7 blocks away was hurt
+            float damage = Math.max(property(DefaultProperties.DAMAGE) - (float) Math.sqrt(target.distanceToSqr(centre)) * 4, 0);
+            if (damage <= 0) continue;
+
             DamageSource source = ctx.caster() != null ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.BLAST)
                     : target.damageSources().magic();
-
-            target.hurt(source, Math.max(property(DefaultProperties.DAMAGE) -
-                    (float) target.distanceToSqr(blockHit.getBlockPos().getX() + 0.5, blockHit.getBlockPos().getY() + 0.5,
-                            blockHit.getBlockPos().getZ() + 0.5) * 4, 0) * ctx.modifiers().getFactor(SpellModifiers.POTENCY));
+            target.hurt(source, damage * ctx.modifiers().getFactor(SpellModifiers.POTENCY));
         }
         return true;
     }

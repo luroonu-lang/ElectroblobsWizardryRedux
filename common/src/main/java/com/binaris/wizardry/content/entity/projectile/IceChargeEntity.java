@@ -127,7 +127,7 @@ public class IceChargeEntity extends BombEntity {
 
                 if (y == null) continue;
                 pos = new BlockPos(pos.getX(), y, pos.getZ());
-                double dist = this.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
+                double dist = Math.sqrt(this.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()));
 
                 if (random.nextInt((int) dist * 2 + 1) >= 1 || !(dist < 2)) continue;
                 BlockState belowState = level.getBlockState(pos.below());

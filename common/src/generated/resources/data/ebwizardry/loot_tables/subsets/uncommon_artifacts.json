@@ -95,6 +95,14 @@
         {
           "type": "minecraft:item",
           "name": "ebwizardry:charm_feeding"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:amulet_banishing"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:charm_sixth_sense"
         }
       ],
       "name": "uncommon_artifacts",

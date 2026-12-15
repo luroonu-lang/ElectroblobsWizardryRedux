@@ -21,7 +21,13 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
+/// Fills the air around the block the caster aims at with vanishing cobwebs.
+///
+/// Like in 1.12.2, the ray passes through creatures, so aiming at a mob webs up the ground behind it.
 public class Cobwebs extends RaySpell {
+    public Cobwebs() {
+        this.ignoreLivingEntities(true);
+    }
 
     @Override
     protected boolean onBlockHit(CastContext ctx, BlockHitResult blockHit, Vec3 origin) {

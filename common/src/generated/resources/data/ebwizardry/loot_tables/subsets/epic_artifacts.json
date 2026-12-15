@@ -47,6 +47,34 @@
         {
           "type": "minecraft:item",
           "name": "ebwizardry:charm_experience_tome"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:ring_hammer"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:ring_soulbinding"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:ring_interdiction"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:amulet_resurrection"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:charm_silk_touch"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:charm_stop_time"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ebwizardry:charm_black_hole"
         }
       ],
       "name": "epic_artifacts",

@@ -65,6 +65,13 @@ public final class EBSubsetsLootTables implements LootTableSubProvider {
                                 .add(LootItem.lootTableItem(EBItems.RING_METEOR.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_LAVA_WALKING.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_EXPERIENCE_TOME.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_HAMMER.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_SOULBINDING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_INTERDICTION.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_RESURRECTION.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_SILK_TOUCH.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_STOP_TIME.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_BLACK_HOLE.get()).setWeight(1))
                         ));
 
         biConsumer.accept(EBLootTables.SUBSET_RARE_ARTIFACTS,
@@ -92,6 +99,18 @@ public final class EBSubsetsLootTables implements LootTableSubProvider {
                                 .add(LootItem.lootTableItem(EBItems.CHARM_AUTO_SMELT.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_FLIGHT.get()).setWeight(1))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_MOUNT_TELEPORTING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_DISINTEGRATION.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_STORMCLOUD.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_MIND_CONTROL.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.RING_DEFENDER.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_FIRE_CLOAKING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_FROST_WARDING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_ANCHORING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_AUTO_SHIELD.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_HUNGER_CASTING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_ABSEILING.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_LIGHT.get()).setWeight(1))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_TRANSPORTATION.get()).setWeight(1))
 
                         ));
 
@@ -123,6 +142,8 @@ public final class EBSubsetsLootTables implements LootTableSubProvider {
                                 .add(LootItem.lootTableItem(EBItems.CHARM_MINION_VARIANTS.get()))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_GROWTH.get()))
                                 .add(LootItem.lootTableItem(EBItems.CHARM_FEEDING.get()))
+                                .add(LootItem.lootTableItem(EBItems.AMULET_BANISHING.get()))
+                                .add(LootItem.lootTableItem(EBItems.CHARM_SIXTH_SENSE.get()))
                         ));
 
         biConsumer.accept(EBLootTables.SUBSET_WAND_UPGRADES,
