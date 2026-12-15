@@ -9,9 +9,15 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Publish a release with this tag (v<version>) at the commit built, once the build and the game tests pass
+        required: false
+        default: ''
 
+# A manual run gets its own group, so it neither cancels nor is cancelled by the push run of the same branch
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -135,11 +141,14 @@ jobs:
             --title "Dev build ${GITHUB_SHA::7} (untested)" \
             --notes "Automatic build of commit $GITHUB_SHA from the claude/lightning-spells branch. It compiles and passes the game tests on both loaders, but it hasn't been tested in game: back up your worlds before using it."
 
-  # Publishes a release for every version tag (v<version>), with the jars and the notes in .github/release-notes/<tag>.md
+  # Publishes a release for every pushed version tag (v<version>), or for the release_tag of a manual run, which creates
+  # the tag at the commit built. It attaches the jars and uses the notes in .github/release-notes/<tag>.md
   publish-release:
     name: Publish release
     needs: [build, gametest]
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && startsWith(inputs.release_tag, 'v'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -155,8 +164,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
-          tag="$GITHUB_REF_NAME"
+          tag="$TAG"
+          [[ "$tag" =~ ^v[0-9][0-9A-Za-z.+-]*$ ]] || { echo "Not a version tag: $tag"; exit 1; }
           notes=".github/release-notes/$tag.md"
           [ -f "$notes" ] || { echo "Missing $notes"; exit 1; }
           grep -qx "version=${tag#v}" gradle.properties || { echo "gradle.properties version does not match $tag"; exit 1; }
@@ -167,6 +178,7 @@ jobs:
             gh release upload "$tag" $files --clobber
             gh release edit "$tag" --notes-file "$notes"
           else
-            gh release create "$tag" $files --verify-tag --latest \
+            # Creates the tag at the commit built when it does not exist yet
+            gh release create "$tag" $files --target "$GITHUB_SHA" --latest \
               --title "Electroblob's Wizardry Redux ${tag#v}" --notes-file "$notes"
           fi
