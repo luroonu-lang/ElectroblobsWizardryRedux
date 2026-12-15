@@ -1,6 +1,7 @@
 package com.binaris.wizardry.api.content.util;
 
 import com.binaris.wizardry.api.content.entity.living.ISpellCaster;
+import com.binaris.wizardry.api.content.item.ArtifactItem;
 import com.binaris.wizardry.api.content.item.ICastItem;
 import com.binaris.wizardry.api.content.item.IManaItem;
 import com.binaris.wizardry.api.content.spell.Element;
@@ -310,6 +311,11 @@ public final class EntityUtil {
         if (!caster.isUsingItem()) return false;
 
         ItemStack stack = caster.getItemInHand(caster.getUsedItemHand());
+        // Artifacts that cast a spell while held in use, like the enchanted twine
+        if (stack.getItem() instanceof ArtifactItem artifact && artifact.getEffect() != null) {
+            return artifact.getEffect().getHeldSpell() == spell;
+        }
+
         boolean isSpellCastingItem = stack.getItem() instanceof ICastItem;
         if (!isSpellCastingItem) return false;
         Spell currentSpell = ((ICastItem) stack.getItem()).getCurrentSpell(stack);

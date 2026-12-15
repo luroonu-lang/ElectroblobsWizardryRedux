@@ -998,7 +998,7 @@
   "item.ebwizardry.charm_growth": "Crystal Flower Charm",
   "item.ebwizardry.charm_growth.desc": "Growth aura has a 35%% chance to instantly grow crops to fully-grown",
   "item.ebwizardry.charm_abseiling": "Enchanted Twine",
-  "item.ebwizardry.charm_abseiling.desc": "Holding sneak whilst grappling slowly pays out the line",
+  "item.ebwizardry.charm_abseiling.desc": "Hold right-click with it to grapple like the spell. Holding sneak whilst grappling slowly pays out the line",
   "item.ebwizardry.charm_silk_touch": "Moonstone Orb",
   "item.ebwizardry.charm_silk_touch.desc": "Blocks broken with the mine spell always drop themselves",
   "item.ebwizardry.charm_sixth_sense": "Dire Wolf Pelt",

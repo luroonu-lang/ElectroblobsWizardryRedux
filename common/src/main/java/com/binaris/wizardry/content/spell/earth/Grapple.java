@@ -42,7 +42,8 @@ import org.jetbrains.annotations.Nullable;
 
 /// Shoots a magical vine that latches onto the block or entity the caster is aiming at. If it hits a block, the caster
 /// is reeled towards it; if it hits an entity, the entity is reeled towards the caster. Releasing the use button lets
-/// go. With the Enchanted Twine charm (`charm_abseiling`) equipped, sneaking slowly pays out the line instead.
+/// go. With the Enchanted Twine charm (`charm_abseiling`) equipped, sneaking slowly pays out the line instead. The twine
+/// can also cast this spell by itself, see `AbseilingCharmEffect`.
 ///
 /// The vine extends at [#EXTENSION_SPEED] blocks per tick, and once attached it can stretch up to [#STRETCH_LIMIT]
 /// times the spell's range before breaking.
@@ -144,7 +145,9 @@ public class Grapple extends Spell {
         // Retraction
         Vec3 velocity = direction.scale(reelSpeed(ctx));
         int retractTime = ticks - (int) (distance / extensionSpeed);
-        boolean payout = caster.isShiftKeyDown() && ArtifactChannel.isEquipped(caster, EBItems.CHARM_ABSEILING.get());
+        // The twine pays out the line when equipped, or when it's the item doing the grappling
+        boolean payout = caster.isShiftKeyDown() && (ArtifactChannel.isEquipped(caster, EBItems.CHARM_ABSEILING.get())
+                || caster.getUseItem().is(EBItems.CHARM_ABSEILING.get()));
 
         if (hit instanceof BlockHitResult && hit.getType() == HitResult.Type.BLOCK) {
             if (payout) velocity = new Vec3(velocity.x, distance < maxLength - 1 ? -PAYOUT_SPEED : distance - maxLength + 1, velocity.z);

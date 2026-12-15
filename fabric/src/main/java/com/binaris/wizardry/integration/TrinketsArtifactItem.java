@@ -32,6 +32,8 @@ public class TrinketsArtifactItem extends ArtifactItem implements Trinket {
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level world, Player user, @NotNull InteractionHand hand) {
         ItemStack stack = user.getItemInHand(hand);
+        // Artifacts that can be used directly (like the enchanted twine) are used instead; equip them in the inventory
+        if (getEffect() != null && getEffect().getUseDuration(stack) > 0) return super.use(world, user, hand);
         if (equipItem(user, stack)) {
             return InteractionResultHolder.sidedSuccess(stack, world.isClientSide());
         }

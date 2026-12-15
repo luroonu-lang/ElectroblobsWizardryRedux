@@ -10,6 +10,9 @@ import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -146,5 +149,35 @@ public class ArtifactItem extends Item {
 
     public @Nullable IArtifactEffect getEffect() {
         return effect;
+    }
+
+    // Some artifacts (like the enchanted twine) can also be held in use; these delegate to the effect.
+
+    @Override
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (effect != null && effect.getUseDuration(stack) > 0) return effect.use(level, player, hand);
+        return super.use(level, player, hand);
+    }
+
+    @Override
+    public int getUseDuration(@NotNull ItemStack stack) {
+        return effect == null ? 0 : effect.getUseDuration(stack);
+    }
+
+    @Override
+    public void onUseTick(@NotNull Level level, @NotNull LivingEntity user, @NotNull ItemStack stack, int remainingTicks) {
+        if (effect != null) effect.onUseTick(level, user, stack, remainingTicks);
+    }
+
+    @Override
+    public void releaseUsing(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity user, int remainingTicks) {
+        if (effect != null) effect.releaseUsing(stack, level, user, remainingTicks);
+    }
+
+    @Override
+    public @NotNull ItemStack finishUsingItem(@NotNull ItemStack stack, @NotNull Level level, @NotNull LivingEntity user) {
+        if (effect != null) effect.releaseUsing(stack, level, user, 0);
+        return stack;
     }
 }
