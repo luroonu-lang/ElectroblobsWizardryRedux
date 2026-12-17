@@ -26,7 +26,6 @@ import com.binaris.wizardry.content.spell.necromancy.CurseOfSoulbinding;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
-import com.binaris.wizardry.content.spell.sorcery.Clairvoyance;
 import com.binaris.wizardry.content.spell.sorcery.Dispossess;
 import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
 import com.binaris.wizardry.core.AllyDesignation;
@@ -182,7 +181,6 @@ public final class EBEventHelper {
         bus.register(EBPlayerUseBlockEvent.class, ArcaneLockSpell::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, TransienceMobEffect::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, Possession::onPlayerUseBlock);
-        bus.register(EBPlayerUseBlockEvent.class, Clairvoyance::onPlayerUseBlock);
         bus.register(EBPlayerUseBlockEvent.class, ForcefieldConstruct::onPlayerUseBlock);
     }
 

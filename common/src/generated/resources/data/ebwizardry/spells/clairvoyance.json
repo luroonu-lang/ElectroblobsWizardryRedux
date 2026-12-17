@@ -2,7 +2,7 @@
   "type": "ebwizardry:utility",
   "base_properties": {
     "duration": 1800,
-    "range": 256
+    "range": 256.0
   },
   "chargeup": 10,
   "cooldown": 100,
