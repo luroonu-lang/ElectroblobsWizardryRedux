@@ -88,7 +88,7 @@ public class FrostBarrier extends Spell {
             List<IceBarrierConstruct> barriers = new ArrayList<>();
 
             // One more barrier on each side per tier of potency above the base
-            int barrierCount = 1 + Math.max(1, (int) ((modifiers.get(SpellModifiers.POTENCY) - 1) / EBServerConfig.POTENCY_INCREASE_PER_TIER.get() + 0.5f));
+            int barrierCount = 1 + Math.max(1, (int) ((modifiers.getFactor(SpellModifiers.POTENCY) - 1) / EBServerConfig.POTENCY_INCREASE_PER_TIER.get() + 0.5f));
 
             for (int i = 0; i < barrierCount; i++) {
                 IceBarrierConstruct barrier = createBarrier(world, centre, direction.yRot((float) (BARRIER_SPACING / BARRIER_ARC_RADIUS) * i), caster, modifiers, barrierCount, i);
@@ -120,8 +120,8 @@ public class FrostBarrier extends Spell {
         IceBarrierConstruct barrier = new IceBarrierConstruct(EBEntities.ICE_BARRIER.get(), world);
         barrier.setPos(position.x, position.y - yOffset, position.z);
         barrier.setCaster(caster);
-        barrier.setLifetime((int) (property(DefaultProperties.DURATION) * modifiers.get(SpellModifiers.DURATION)));
-        barrier.damageMultiplier = modifiers.get(SpellModifiers.POTENCY);
+        barrier.setLifetime((int) (property(DefaultProperties.DURATION) * modifiers.getFactor(SpellModifiers.DURATION)));
+        barrier.damageMultiplier = modifiers.getFactor(SpellModifiers.POTENCY);
         barrier.setRot((float) Math.toDegrees(Mth.atan2(-direction.x, direction.z)), barrier.getXRot());
         barrier.setSizeMultiplier(scale);
         barrier.setDelay(1 + 3 * index);

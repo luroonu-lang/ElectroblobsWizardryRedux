@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /// Represents a set of conditions that can be tested against a [Spell].
 /// This record encapsulates a list of [SingleCondition] predicates that must all be satisfied
@@ -27,7 +28,7 @@ public record SpellCondition(List<SingleCondition> conditions) {
         ///
         /// @return the string key representation of this type.
         public String key() {
-            return name().toLowerCase().replace("_", "");
+            return name().toLowerCase(Locale.ROOT).replace("_", "");
         }
 
         /// Parses a string key back to a [Type] enum value.

@@ -17,6 +17,7 @@ import net.minecraft.util.GsonHelper;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -28,14 +29,17 @@ public class SpellDiscoveryTrigger implements CriterionTrigger<SpellDiscoveryTri
     public SpellDiscoveryTrigger() {
     }
 
+    @Override
     public @NotNull ResourceLocation getId() {
         return ID;
     }
 
+    @Override
     public void addPlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         this.listeners.computeIfAbsent(advancements, Listeners::new).add(listener);
     }
 
+    @Override
     public void removePlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         Listeners li = this.listeners.get(advancements);
         if (li == null) return;
@@ -44,10 +48,12 @@ public class SpellDiscoveryTrigger implements CriterionTrigger<SpellDiscoveryTri
         if (li.isEmpty()) this.listeners.remove(advancements);
     }
 
+    @Override
     public void removePlayerListeners(@NotNull PlayerAdvancements advancements) {
         this.listeners.remove(advancements);
     }
 
+    @Override
     public @NotNull SpellDiscoveryTrigger.TriggerInstance createInstance(@NotNull JsonObject json, @NotNull DeserializationContext context) {
         String s = GsonHelper.getAsString(json, "source");
 
@@ -87,7 +93,7 @@ public class SpellDiscoveryTrigger implements CriterionTrigger<SpellDiscoveryTri
         @Override
         public @NotNull JsonObject serializeToJson(@NotNull SerializationContext conditions) {
             JsonObject jsonobject = super.serializeToJson(conditions);
-            jsonobject.addProperty("source", this.source.getName().toLowerCase());
+            jsonobject.addProperty("source", this.source.getName().toLowerCase(Locale.ROOT));
             JsonElement spellJson = this.spell.serialize();
             if (spellJson != null) jsonobject.add("spell", spellJson);
             return jsonobject;

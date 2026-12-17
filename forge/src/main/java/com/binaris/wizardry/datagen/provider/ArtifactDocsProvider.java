@@ -101,7 +101,7 @@ public abstract class ArtifactDocsProvider implements DataProvider {
         Path tablePath = output.getOutputFolder().resolve("docs/artifacts.md");
         futures.add(saveStringToFile(cachedOutput, md.toString(), tablePath));
 
-        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture<?>[0]));
     }
 
     /**

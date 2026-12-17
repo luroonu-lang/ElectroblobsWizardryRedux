@@ -6,7 +6,6 @@ import com.binaris.wizardry.core.IArtifactEffect;
 import com.binaris.wizardry.setup.registries.Spells;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import static com.binaris.wizardry.core.ArtifactUtils.findMatchingWandAndCast;

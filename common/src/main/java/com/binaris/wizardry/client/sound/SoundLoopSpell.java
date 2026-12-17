@@ -58,13 +58,15 @@ public abstract class SoundLoopSpell extends SoundLoop {
     }
 
     public static abstract class SoundLoopSpellLocation extends SoundLoopSpell {
-        public SoundLoopSpellLocation(SoundEvent start, SoundEvent loop, SoundEvent end, Spell spell, double x, double y, double z, float sndVolume, float sndPitch) {
+        // The parameters must not be named x, y and z: inside the anonymous class those names resolve to the
+        // inherited AbstractSoundInstance fields, so the sound would stay at the world origin.
+        public SoundLoopSpellLocation(SoundEvent start, SoundEvent loop, SoundEvent end, Spell spell, double posX, double posY, double posZ, float sndVolume, float sndPitch) {
             super(start, loop, end, sndVolume, (sound, category, v, r) ->
                     new AbstractSoundInstance(sound, category, Minecraft.getInstance().level.random) {
                         {
-                            this.x = (float) x;
-                            this.y = (float) y;
-                            this.z = (float) z;
+                            this.x = posX;
+                            this.y = posY;
+                            this.z = posZ;
                             this.looping = r;
                             this.volume = v;
                             this.pitch = sndPitch;

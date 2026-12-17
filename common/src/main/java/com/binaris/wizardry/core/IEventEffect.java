@@ -4,7 +4,6 @@ import com.binaris.wizardry.api.content.event.SpellCastEvent;
 import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 import java.util.concurrent.atomic.AtomicBoolean;

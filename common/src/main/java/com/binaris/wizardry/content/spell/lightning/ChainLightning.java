@@ -56,7 +56,7 @@ public class ChainLightning extends RaySpell {
 
     /// Electrocutes the primary target and propagates the lightning to secondary and tertiary targets.
     protected void chain(CastContext ctx, Vec3 origin, LivingEntity target) {
-        float potency = ctx.modifiers().get(SpellModifiers.POTENCY);
+        float potency = ctx.modifiers().getFactor(SpellModifiers.POTENCY);
 
         electrocute(ctx, origin, target, property(PRIMARY_DAMAGE) * potency);
 

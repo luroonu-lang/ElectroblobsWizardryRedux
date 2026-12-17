@@ -1,10 +1,8 @@
 package com.binaris.wizardry.datagen.provider.loot;
 
-import com.binaris.wizardry.api.content.spell.SpellTier;
 import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.EBLootTables;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;

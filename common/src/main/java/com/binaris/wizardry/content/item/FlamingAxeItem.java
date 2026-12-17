@@ -1,9 +1,6 @@
 package com.binaris.wizardry.content.item;
 
-import com.binaris.wizardry.api.content.util.MagicDamageSource;
 import com.binaris.wizardry.content.spell.DefaultProperties;
-import com.binaris.wizardry.setup.registries.EBDamageSources;
-import com.binaris.wizardry.setup.registries.EBItems;
 import com.binaris.wizardry.setup.registries.Spells;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.AxeItem;

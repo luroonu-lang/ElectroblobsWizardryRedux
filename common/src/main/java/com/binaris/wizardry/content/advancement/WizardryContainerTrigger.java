@@ -25,14 +25,17 @@ public class WizardryContainerTrigger implements CriterionTrigger<WizardryContai
         this.ID = WizardryMainMod.location(name);
     }
 
+    @Override
     public @NotNull ResourceLocation getId() {
         return this.ID;
     }
 
+    @Override
     public void addPlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         this.listeners.computeIfAbsent(advancements, Listeners::new).add(listener);
     }
 
+    @Override
     public void removePlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         Listeners li = this.listeners.get(advancements);
         if (li == null) return;
@@ -41,10 +44,12 @@ public class WizardryContainerTrigger implements CriterionTrigger<WizardryContai
         if (li.isEmpty()) this.listeners.remove(advancements);
     }
 
+    @Override
     public void removePlayerListeners(@NotNull PlayerAdvancements advancements) {
         this.listeners.remove(advancements);
     }
 
+    @Override
     public @NotNull WizardryContainerTrigger.TriggerInstance createInstance(@NotNull JsonObject json, @NotNull DeserializationContext context) {
         return new TriggerInstance(this.ID, ItemPredicate.fromJson(json.get("item")), json, context);
     }

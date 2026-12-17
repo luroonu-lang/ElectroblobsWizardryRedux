@@ -78,9 +78,9 @@ public class Thunderstorm extends Spell {
         if (!world.canSeeSky(caster.blockPosition())) return false;
         if (world.isClientSide) return true;
 
-        float potency = ctx.modifiers().get(SpellModifiers.POTENCY);
+        float potency = ctx.modifiers().getFactor(SpellModifiers.POTENCY);
         double maxRadius = property(DefaultProperties.EFFECT_RADIUS);
-        float blast = ctx.modifiers().get(SpellModifiers.BLAST);
+        float blast = ctx.modifiers().getFactor(SpellModifiers.BLAST);
 
         for (int i = 0; i < property(LIGHTNING_BOLTS); i++) {
             double radius = maxRadius * CENTRE_RADIUS_FRACTION

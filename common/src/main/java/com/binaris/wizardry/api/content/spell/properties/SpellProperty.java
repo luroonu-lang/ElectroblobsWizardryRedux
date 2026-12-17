@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /// A class representing a property of a spell, such as its cost or cooldown. Each property has a type (e.g. Integer,
@@ -299,6 +300,12 @@ public class SpellProperty<T> {
             return property.identifier.equals(this.identifier) && property.codec.equals(this.codec);
         }
         return false;
+    }
+
+    /// Hashes the same fields [#equals(Object)] compares, so equal properties land in the same hash bucket.
+    @Override
+    public int hashCode() {
+        return Objects.hash(identifier, codec);
     }
 
     /// Returns the default value of this property.

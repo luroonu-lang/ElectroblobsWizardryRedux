@@ -19,7 +19,6 @@ import net.minecraft.world.level.Level;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
-import java.util.function.Predicate;
 
 public final class EntityTransformations {
     static final Map<String, EntityTransformation> TRANSFORMATIONS = new LinkedHashMap<>();
@@ -97,10 +96,6 @@ public final class EntityTransformations {
 
     private static <T extends LivingEntity> void change(String id, Class<T> type, BiConsumer<T, CastContext> action) {
         register(id, EntityTransformation.of(type, action));
-    }
-
-    private static <T extends LivingEntity> void changeIf(String id, Class<T> type, Predicate<T> condition, BiConsumer<T, CastContext> action) {
-        register(id, EntityTransformation.conditional(type, condition, action));
     }
 
     private static <T> T pick(CastContext ctx, T[] values) {

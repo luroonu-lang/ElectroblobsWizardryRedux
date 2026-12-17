@@ -1,9 +1,7 @@
 package com.binaris.wizardry.content.effect;
 
 import com.binaris.wizardry.api.content.effect.MagicMobEffect;
-import com.binaris.wizardry.api.content.util.MagicDamageSource;
 import com.binaris.wizardry.content.entity.construct.DecayConstruct;
-import com.binaris.wizardry.setup.registries.EBDamageSources;
 import com.binaris.wizardry.setup.registries.EBEntities;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;

@@ -200,6 +200,7 @@ public class Remnant extends Monster {
             this.setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
+        @Override
         public boolean canUse() {
             LivingEntity livingentity = Remnant.this.getTarget();
             if (livingentity != null && livingentity.isAlive() && !Remnant.this.getMoveControl().hasWanted() && Remnant.this.random.nextInt(reducedTickDelay(7)) == 0) {
@@ -209,10 +210,12 @@ public class Remnant extends Monster {
             }
         }
 
+        @Override
         public boolean canContinueToUse() {
             return Remnant.this.getMoveControl().hasWanted() && Remnant.this.isAttacking() && Remnant.this.getTarget() != null && Remnant.this.getTarget().isAlive();
         }
 
+        @Override
         public void start() {
             LivingEntity livingentity = Remnant.this.getTarget();
             if (livingentity != null) {
@@ -224,14 +227,17 @@ public class Remnant extends Monster {
             Remnant.this.playSound(SoundEvents.VEX_CHARGE, 1.0F, 1.0F);
         }
 
+        @Override
         public void stop() {
             Remnant.this.setAttacking(false);
         }
 
+        @Override
         public boolean requiresUpdateEveryTick() {
             return true;
         }
 
+        @Override
         public void tick() {
             LivingEntity livingentity = Remnant.this.getTarget();
             if (livingentity != null) {
@@ -256,6 +262,7 @@ public class Remnant extends Monster {
             super(remnant);
         }
 
+        @Override
         public void tick() {
             if (this.operation == MoveControl.Operation.MOVE_TO) {
                 Vec3 vec3 = new Vec3(this.wantedX - Remnant.this.getX(), this.wantedY - Remnant.this.getY(), this.wantedZ - Remnant.this.getZ());
@@ -286,14 +293,17 @@ public class Remnant extends Monster {
             this.setFlags(EnumSet.of(Goal.Flag.MOVE));
         }
 
+        @Override
         public boolean canUse() {
             return !Remnant.this.getMoveControl().hasWanted() && Remnant.this.random.nextInt(reducedTickDelay(7)) == 0;
         }
 
+        @Override
         public boolean canContinueToUse() {
             return false;
         }
 
+        @Override
         public void tick() {
             BlockPos blockpos = Remnant.this.getBoundOrigin();
             if (blockpos == null) {

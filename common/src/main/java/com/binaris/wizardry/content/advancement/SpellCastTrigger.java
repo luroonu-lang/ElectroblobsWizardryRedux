@@ -34,14 +34,17 @@ public class SpellCastTrigger implements CriterionTrigger<SpellCastTrigger.Trigg
         this.ID = WizardryMainMod.location("cast_spell");
     }
 
+    @Override
     public @NotNull ResourceLocation getId() {
         return this.ID;
     }
 
+    @Override
     public void addPlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         this.listeners.computeIfAbsent(advancements, Listeners::new).add(listener);
     }
 
+    @Override
     public void removePlayerListener(@NotNull PlayerAdvancements advancements, @NotNull Listener<TriggerInstance> listener) {
         Listeners li = this.listeners.get(advancements);
         if (li == null) return;
@@ -50,10 +53,12 @@ public class SpellCastTrigger implements CriterionTrigger<SpellCastTrigger.Trigg
         if (li.isEmpty()) this.listeners.remove(advancements);
     }
 
+    @Override
     public void removePlayerListeners(@NotNull PlayerAdvancements advancements) {
         this.listeners.remove(advancements);
     }
 
+    @Override
     public @NotNull SpellCastTrigger.TriggerInstance createInstance(@NotNull JsonObject json, @NotNull DeserializationContext context) {
         return new TriggerInstance(this.ID, SpellPredicate.deserialize(json.get("spell")), ItemPredicate.fromJson(json.get("item")), json, context);
     }

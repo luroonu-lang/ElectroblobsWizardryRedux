@@ -692,6 +692,7 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
         return entries;
     }
 
+    @Override
     public @NotNull ArcaneWorkbenchMenu getMenu() {
         return menu;
     }

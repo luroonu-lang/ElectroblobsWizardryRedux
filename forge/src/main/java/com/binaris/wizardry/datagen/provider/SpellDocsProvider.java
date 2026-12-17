@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
@@ -92,7 +93,7 @@ public abstract class SpellDocsProvider implements DataProvider {
         Path spellsTablePath = output.getOutputFolder().resolve("docs/spells.md");
         futures.add(saveStringToFile(cachedOutput, spellsTableMarkdown, spellsTablePath));
 
-        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture<?>[0]));
     }
 
     /**
@@ -214,7 +215,7 @@ public abstract class SpellDocsProvider implements DataProvider {
      */
     private String formatElement(Element element) {
         String displayName = translate(element.getDescriptionId());
-        return "<span class=\"element-" + element.getName().toLowerCase() + "\">" +
+        return "<span class=\"element-" + element.getName().toLowerCase(Locale.ROOT) + "\">" +
                 displayName + "</span>";
     }
 
@@ -240,7 +241,7 @@ public abstract class SpellDocsProvider implements DataProvider {
      */
     private String formatTier(SpellTier tier) {
         String displayName = translate(tier.getDescriptionId());
-        return "<span class=\"tier-" + tier.getLocation().getPath().toLowerCase() + "\">" + displayName + "</span>";
+        return "<span class=\"tier-" + tier.getLocation().getPath().toLowerCase(Locale.ROOT) + "\">" + displayName + "</span>";
     }
 
     /**

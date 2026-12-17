@@ -33,6 +33,7 @@ public class MinionCopyTargetGoal extends TargetGoal {
         return false;
     }
 
+    @Override
     public boolean canUse() {
         if (!this.data.isSummoned()) return false;
         if (owner instanceof Player) return false;

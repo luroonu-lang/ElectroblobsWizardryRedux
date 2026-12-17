@@ -127,10 +127,6 @@ public class IceBarrierConstruct extends ScaledConstructEntity {
         nbt.putInt("delay", delay);
     }
 
-    private double getPerpendicularDistance(Vec3 point) {
-        return Math.abs(getSignedPerpendicularDistance(point));
-    }
-
     private double getSignedPerpendicularDistance(Vec3 point) {
         Vec3 look = this.getLookAngle();
         Vec3 delta = new Vec3(point.x - this.getX(), 0, point.z - this.getZ());

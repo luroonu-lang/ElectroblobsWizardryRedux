@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /// Glorified map for storing and saving spell modifier values such as potency, cost, chargeup and many others. This is
 /// a mutable object that is intended to be modified rather than replaced, for example, inside the `SpellCastEvent.Pre`
@@ -119,6 +120,14 @@ public final class SpellModifiers {
     public float get(String key) {
         ModifiersInstance instance = modifiersMap.get(key);
         return instance == null ? 1 : instance.get(1.0F);
+    }
+
+    /// Lists every modifier as `key=factor`, sorted by key, e.g. `{cost=0.9, potency=1.15}`.
+    @Override
+    public String toString() {
+        return modifiersMap.keySet().stream().sorted()
+                .map(key -> key + "=" + getFactor(key))
+                .collect(Collectors.joining(", ", "{", "}"));
     }
 
     public static SpellModifiers fromTag(CompoundTag tag) {

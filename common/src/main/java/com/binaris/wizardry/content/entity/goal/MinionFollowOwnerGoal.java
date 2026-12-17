@@ -47,6 +47,7 @@ public class MinionFollowOwnerGoal extends Goal {
         }
     }
 
+    @Override
     public boolean canUse() {
         LivingEntity livingentity = this.data.getOwner();
         if (livingentity == null) {
@@ -55,7 +56,7 @@ public class MinionFollowOwnerGoal extends Goal {
             return false;
         } else if (this.unableToMove()) {
             return false;
-        } else if (this.minion.distanceToSqr(livingentity) < (double) (this.START_DISTANCE * this.START_DISTANCE)) {
+        } else if (this.minion.distanceToSqr(livingentity) < (double) (START_DISTANCE * START_DISTANCE)) {
             return false;
         } else {
             this.owner = livingentity;
@@ -63,13 +64,14 @@ public class MinionFollowOwnerGoal extends Goal {
         }
     }
 
+    @Override
     public boolean canContinueToUse() {
         if (this.navigation.isDone()) {
             return false;
         } else if (this.unableToMove()) {
             return false;
         } else {
-            return !(this.minion.distanceToSqr(this.owner) <= (double) (this.STOP_DISTANCE * this.STOP_DISTANCE));
+            return !(this.minion.distanceToSqr(this.owner) <= (double) (STOP_DISTANCE * STOP_DISTANCE));
         }
     }
 
@@ -77,18 +79,21 @@ public class MinionFollowOwnerGoal extends Goal {
         return this.minion.isPassenger() || this.minion.isLeashed();
     }
 
+    @Override
     public void start() {
         this.timeToRecalcPath = 0;
         this.oldWaterCost = this.minion.getPathfindingMalus(BlockPathTypes.WATER);
         this.minion.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
     }
 
+    @Override
     public void stop() {
         this.owner = null;
         this.navigation.stop();
         this.minion.setPathfindingMalus(BlockPathTypes.WATER, this.oldWaterCost);
     }
 
+    @Override
     public void tick() {
         this.minion.getLookControl().setLookAt(this.owner, 10.0F, (float) this.minion.getMaxHeadXRot());
         if (--this.timeToRecalcPath <= 0) {
@@ -96,7 +101,7 @@ public class MinionFollowOwnerGoal extends Goal {
             if (this.minion.distanceToSqr(this.owner) >= (double) 144.0F) {
                 this.teleportToOwner();
             } else {
-                this.navigation.moveTo(this.owner, this.SPEED_MODIFIER);
+                this.navigation.moveTo(this.owner, SPEED_MODIFIER);
             }
         }
 

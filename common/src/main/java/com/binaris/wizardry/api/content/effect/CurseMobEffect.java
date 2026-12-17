@@ -1,6 +1,5 @@
 package com.binaris.wizardry.api.content.effect;
 
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.level.Level;
 

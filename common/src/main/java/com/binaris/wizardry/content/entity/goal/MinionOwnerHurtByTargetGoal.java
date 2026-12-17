@@ -20,6 +20,7 @@ public class MinionOwnerHurtByTargetGoal extends TargetGoal {
         this.setFlags(EnumSet.of(Goal.Flag.TARGET));
     }
 
+    @Override
     public boolean canUse() {
         if (!this.data.isSummoned()) return false;
 
@@ -33,6 +34,7 @@ public class MinionOwnerHurtByTargetGoal extends TargetGoal {
         return i != this.timestamp && this.canAttack(this.ownerLastHurtBy, TargetingConditions.DEFAULT);
     }
 
+    @Override
     public void start() {
         this.mob.setTarget(this.ownerLastHurtBy);
         LivingEntity livingentity = this.data.getOwner();

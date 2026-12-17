@@ -67,7 +67,7 @@ public class Divination extends Spell {
         Player caster = ctx.caster();
         Level world = ctx.world();
         double range = ctx.modifiers().get(SpellModifiers.RANGE, property(DefaultProperties.RANGE));
-        float potency = ctx.modifiers().get(SpellModifiers.POTENCY);
+        float potency = ctx.modifiers().getFactor(SpellModifiers.POTENCY);
 
         List<BlockPos> sphere = BlockUtil.getBlockSphere(caster.blockPosition(), range);
         sphere.removeIf(b -> !world.getBlockState(b).is(EBTags.DIVINATION_ORES));

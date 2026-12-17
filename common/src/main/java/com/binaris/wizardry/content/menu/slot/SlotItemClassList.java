@@ -12,7 +12,7 @@ public class SlotItemClassList extends Slot {
     private final Class<? extends Item>[] itemClasses;
     private final int stackLimit;
 
-    @SuppressWarnings("unchecked")
+    @SafeVarargs
     public SlotItemClassList(Container container, int slot, int x, int y, int stackLimit, Class<? extends Item>... allowedItemClasses) {
         super(container, slot, x, y);
         this.itemClasses = allowedItemClasses;

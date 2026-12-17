@@ -2,33 +2,16 @@ package com.binaris.wizardry.core.mixin;
 
 import com.binaris.wizardry.api.content.event.EBItemPickupEvent;
 import com.binaris.wizardry.api.content.event.EBPlayerItemPickupEvent;
-import com.binaris.wizardry.content.item.RandomSpellBookItem;
-import com.binaris.wizardry.core.ArtifactUtils;
-import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.core.event.WizardryEventBus;
-import com.binaris.wizardry.core.integrations.ArtifactChannel;
-import com.binaris.wizardry.setup.registries.EBItems;
-import com.binaris.wizardry.setup.registries.Spells;
-import net.minecraft.stats.Stats;
-import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SmeltingRecipe;
-import org.spongepowered.asm.mixin.Debug;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.util.Optional;
-
-import static com.binaris.wizardry.core.ArtifactUtils.findMatchingWandAndCast;
 
 @Mixin(ItemEntity.class)
 public abstract class ItemEntityMixin {

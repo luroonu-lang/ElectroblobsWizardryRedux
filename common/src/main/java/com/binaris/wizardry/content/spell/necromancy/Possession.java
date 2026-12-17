@@ -260,7 +260,7 @@ public class Possession extends RaySpell {
 
         if (ctx.world().isClientSide) return true;
 
-        int duration = (int) (property(DefaultProperties.EFFECT_DURATION) * ctx.modifiers().get(SpellModifiers.DURATION));
+        int duration = (int) (property(DefaultProperties.EFFECT_DURATION) * ctx.modifiers().getFactor(SpellModifiers.DURATION));
         return possess(player, target, duration);
     }
 

@@ -74,13 +74,13 @@ public class Mine extends RaySpell {
 
         // The maximum tool tier as determined by the potency multiplier (+ 0.5f avoids float rounding issues), shifted
         // down one since novice wands normally give some potency. Tier 3 (master earth wands) can break anything.
-        int harvestLevel = (int) ((ctx.modifiers().get(SpellModifiers.POTENCY) - 1) / EBServerConfig.POTENCY_INCREASE_PER_TIER.get() + 0.5f);
+        int harvestLevel = (int) ((ctx.modifiers().getFactor(SpellModifiers.POTENCY) - 1) / EBServerConfig.POTENCY_INCREASE_PER_TIER.get() + 0.5f);
         if (harvestLevel > 0) harvestLevel--;
 
         if (!canHarvest(world.getBlockState(pos), harvestLevel)) return false;
 
         // 0 blast upgrades: single block; 1: 3x3 cross; 2: 3x3; 3: 5x5 cross...
-        int blastUpgradeCount = (int) ((ctx.modifiers().get(SpellModifiers.BLAST) - 1) / EBServerConfig.BLAST_RADIUS_INCREASE_PER_LEVEL.get() + 0.5f);
+        int blastUpgradeCount = (int) ((ctx.modifiers().getFactor(SpellModifiers.BLAST) - 1) / EBServerConfig.BLAST_RADIUS_INCREASE_PER_LEVEL.get() + 0.5f);
         float radius = 0.5f + 0.73f * blastUpgradeCount;
 
         boolean silkTouch = caster instanceof Player player && ArtifactChannel.isEquipped(player, EBItems.CHARM_SILK_TOUCH.get());

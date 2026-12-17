@@ -519,19 +519,11 @@ public class MagicLecternScreen extends Screen {
     }
 
     private enum TurnPageType {
-        NEXT_PAGE(0, 196),
-        PREVIOUS_PAGE(0, 208),
-        NEXT_SECTION(0, 220),
-        PREVIOUS_SECTION(0, 232),
-        CONTENTS(0, 244);
-
-        private final int u;
-        private final int v;
-
-        TurnPageType(int u, int v) {
-            this.u = u;
-            this.v = v;
-        }
+        NEXT_PAGE,
+        PREVIOUS_PAGE,
+        NEXT_SECTION,
+        PREVIOUS_SECTION,
+        CONTENTS
     }
 
     private class TurnPageButton extends Button {

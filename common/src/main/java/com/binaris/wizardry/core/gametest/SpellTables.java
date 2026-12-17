@@ -87,7 +87,7 @@ public class SpellTables {
     public static Column columnByProperty(String name, SpellProperty<? extends Number> property, String modifier) {
         return new Column(name, (ctx, spell) -> {
             fireCastEvent(SpellCastEvent.Sources.WAND, ctx, spell);
-            return String.valueOf(spell.property(property).floatValue() * ctx.modifiers().get(modifier));
+            return String.valueOf(spell.property(property).floatValue() * ctx.modifiers().getFactor(modifier));
         });
     }
 

@@ -7,7 +7,6 @@ import com.binaris.wizardry.core.IArtifactEffect;
 import com.google.common.util.concurrent.AtomicDouble;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 

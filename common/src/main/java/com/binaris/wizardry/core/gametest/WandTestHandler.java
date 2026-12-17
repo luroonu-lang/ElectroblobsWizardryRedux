@@ -133,13 +133,13 @@ public final class WandTestHandler {
         Player player = GST.mockPlayer(helper, new Vec3(1, 2.0, 1));
         float expected = 1.0f + (SpellTiers.NOVICE.getLevel() + 1) * EBServerConfig.POTENCY_INCREASE_PER_TIER.get();
 
-        float plain = CastItemUtils.calculateModifiers(EBItems.NOVICE_WAND.get().getDefaultInstance(), player, Spells.MAGIC_MISSILE).get(SpellModifiers.POTENCY);
+        float plain = CastItemUtils.calculateModifiers(EBItems.NOVICE_WAND.get().getDefaultInstance(), player, Spells.MAGIC_MISSILE).getFactor(SpellModifiers.POTENCY);
         GST.assertEquals(helper, "Plain novice wand casting Magic Missile should get the element potency bonus.", expected, plain);
 
-        float fire = CastItemUtils.calculateModifiers(EBItems.NOVICE_FIRE_WAND.get().getDefaultInstance(), player, Spells.FIREBOLT).get(SpellModifiers.POTENCY);
+        float fire = CastItemUtils.calculateModifiers(EBItems.NOVICE_FIRE_WAND.get().getDefaultInstance(), player, Spells.FIREBOLT).getFactor(SpellModifiers.POTENCY);
         GST.assertEquals(helper, "Fire novice wand casting Firebolt should get the element potency bonus.", expected, fire);
 
-        float other = CastItemUtils.calculateModifiers(EBItems.NOVICE_FIRE_WAND.get().getDefaultInstance(), player, Spells.MAGIC_MISSILE).get(SpellModifiers.POTENCY);
+        float other = CastItemUtils.calculateModifiers(EBItems.NOVICE_FIRE_WAND.get().getDefaultInstance(), player, Spells.MAGIC_MISSILE).getFactor(SpellModifiers.POTENCY);
         GST.assertEquals(helper, "Fire novice wand casting Magic Missile should not get a potency bonus.", 1.0f, other);
     }
 

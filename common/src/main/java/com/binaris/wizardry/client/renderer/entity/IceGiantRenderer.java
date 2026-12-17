@@ -38,7 +38,6 @@ public class IceGiantRenderer extends MobRenderer<IceGiant, IceGiantModel> {
                                   float rotationYaw, float partialTicks) {
         super.setupRotations(entity, poseStack, ageInTicks, rotationYaw, partialTicks);
         if (!((double) entity.walkAnimation.speed() < 0.01)) {
-            float f = 13.0F;
             float f1 = entity.walkAnimation.position(partialTicks) + 6.0F;
             float f2 = (Math.abs(f1 % 13.0F - 6.5F) - 3.25F) / 3.25F;
             poseStack.mulPose(Axis.ZP.rotationDegrees(6.5F * f2));
