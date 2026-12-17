@@ -227,6 +227,9 @@ public final class Spells {
     // Original spells, not from 1.12
     public static final Spell AERIAL_PRISON;
     public static final Spell DISPOSSESS;
+    public static final Spell WIND_CHARGE;
+    public static final Spell WIND_BARRIER;
+    public static final Spell WINGS;
     public static final Spell FIRESTORM;
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
@@ -894,6 +897,18 @@ public final class Spells {
         AERIAL_PRISON = spell("aerial_prison", AerialPrison::new);
 
         DISPOSSESS = spell("dispossess", Dispossess::new);
+
+        WIND_CHARGE = spell("wind_charge", WindCharge::new);
+
+        WIND_BARRIER = spell("wind_barrier", WindBarrier::new);
+
+        WINGS = spell("wings", () -> new BuffSpell(0.9f, 0.95f, 1.0f, EBMobEffects.WIND_WINGS).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.MASTER, Elements.EARTH, SpellTypes.BUFF, SpellAction.POINT_UP, 80, 0, 1000)
+                        .add(BuffSpell.getEffectDurationProperty(EBMobEffects.WIND_WINGS.get()), 1500)
+                        .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.WIND_WINGS.get()), 0)
+                        .build()
+        ));
 
         FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
                 SpellProperties.builder()

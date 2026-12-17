@@ -142,6 +142,28 @@ public final class EBTestCentral {
         }
     }
 
+    public static class WindSpells {
+        /** An enemy arrow bounces back off the front of a wind barrier. */
+        public static void barrierDeflectsArrow(GameTestHelper helper) {
+            WindSpellsTestHandler.barrierDeflectsArrow(helper);
+        }
+
+        /** The caster's own arrow goes through their wind barrier. */
+        public static void barrierLetsCasterArrowThrough(GameTestHelper helper) {
+            WindSpellsTestHandler.barrierLetsCasterArrowThrough(helper);
+        }
+
+        /** Wind charge cast looking down throws the caster upwards and breaks their fall. */
+        public static void windChargeLaunchesCaster(GameTestHelper helper) {
+            WindSpellsTestHandler.windChargeLaunchesCaster(helper);
+        }
+
+        /** Wind wings let a player glide without an elytra, and only while the effect lasts. */
+        public static void wingsAllowGliding(GameTestHelper helper) {
+            WindSpellsTestHandler.wingsAllowGliding(helper);
+        }
+    }
+
     public static class TempEnchants {
         /**
          * Puts an imbuement enchant to an item and check if the enchant is present

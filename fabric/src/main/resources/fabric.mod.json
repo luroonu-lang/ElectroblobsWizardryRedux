@@ -29,7 +29,8 @@
       "com.binaris.wizardry.gametest.WandTest",
       "com.binaris.wizardry.gametest.ConjureItemTest",
       "com.binaris.wizardry.gametest.ImbuementEnchantsTest",
-      "com.binaris.wizardry.gametest.SpellSmokeTest"
+      "com.binaris.wizardry.gametest.SpellSmokeTest",
+      "com.binaris.wizardry.gametest.WindSpellsTest"
     ]
   },
   "mixins": [

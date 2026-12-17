@@ -122,6 +122,7 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSimple(EBSounds.ENTITY_ICE_SHARD_HIT, "damage/hit1", "damage/hit2", "damage/hit3");
         addSimple(EBSounds.ENTITY_ICE_SHARD_SMASH, "random/glass1", "random/glass2", "random/glass3");
         addSimple(EBSounds.ENTITY_ICE_SPIKE_EXTEND, "ebwizardry:slice");
+        addSimple(EBSounds.ENTITY_WIND_BARRIER_DEFLECT, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
         addSimple(EBSounds.ENTITY_ICE_WRAITH_AMBIENT, "ebwizardry:wind");
         addSimple(EBSounds.ENTITY_ICEBALL_HIT, "block/powder_snow/break1", "block/powder_snow/break2", "block/powder_snow/break3", "block/powder_snow/break4", "block/powder_snow/break5", "block/powder_snow/break6", "block/powder_snow/break7");
         addSimple(EBSounds.ENTITY_LIGHTNING_ARROW_HIT, "ebwizardry:arc1", "ebwizardry:arc2", "ebwizardry:arc3");
@@ -321,6 +322,9 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSpellSound(EBSounds.SPELL_OAKFLESH, "ebwizardry:buff");
         addSpellSound(EBSounds.SPELL_PARALYSIS, "ebwizardry:shockwave");
         addSpellSound(EBSounds.SPELL_AERIAL_PRISON, "ebwizardry:shockwave");
+        addSpellSound(EBSounds.SPELL_WIND_CHARGE, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
+        addSpellSound(EBSounds.SPELL_WIND_BARRIER, "ebwizardry:wind");
+        addSpellSound(EBSounds.SPELL_WINGS, "mob/enderdragon/wings1", "mob/enderdragon/wings2", "mob/enderdragon/wings3", "mob/enderdragon/wings4", "mob/enderdragon/wings5", "mob/enderdragon/wings6");
         addSpellSound(EBSounds.SPELL_DISPOSSESS, "mob/evocation_illager/prepare_wololo");
         addSpellSound(EBSounds.SPELL_PERMAFROST_END, "ebwizardry:frost_end");
         addSpellSound(EBSounds.SPELL_PERMAFROST_LOOP, "ebwizardry:frost_loop");
@@ -451,5 +455,7 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSimple(EBSounds.MISC_FREEZE, "ebwizardry:freeze");
         addSimple(EBSounds.MISC_PAGE_TURN, "ebwizardry:page1", "ebwizardry:page2", "ebwizardry:page3");
         addSimple(EBSounds.MISC_SPELL_FAIL, "random/fizz");
+        addSimple(EBSounds.MISC_WIND_WINGS_BOOST, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
+        addSimple(EBSounds.MISC_WIND_WINGS_FADE, "ebwizardry:wind");
     }
 }

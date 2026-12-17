@@ -690,6 +690,13 @@
     ],
     "subtitle": "subtitles.ebwizardry.entity.tornado.ambient"
   },
+  "entity.wind_barrier.deflect": {
+    "sounds": [
+      "ebwizardry:whoosh1",
+      "ebwizardry:whoosh2"
+    ],
+    "subtitle": "subtitles.ebwizardry.entity.wind_barrier.deflect"
+  },
   "entity.withering_totem.ambient": {
     "sounds": [
       "ebwizardry:dark_aura_loop"
@@ -1187,6 +1194,19 @@
       "random/fizz"
     ],
     "subtitle": "subtitles.ebwizardry.misc.spell_fail"
+  },
+  "misc.wind_wings.boost": {
+    "sounds": [
+      "ebwizardry:whoosh1",
+      "ebwizardry:whoosh2"
+    ],
+    "subtitle": "subtitles.ebwizardry.misc.wind_wings.boost"
+  },
+  "misc.wind_wings.fade": {
+    "sounds": [
+      "ebwizardry:wind"
+    ],
+    "subtitle": "subtitles.ebwizardry.misc.wind_wings.fade"
   },
   "spell.aerial_prison": {
     "sounds": [
@@ -2599,6 +2619,30 @@
   "spell.whirlwind": {
     "sounds": [
       "ebwizardry:ice"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.wind_barrier": {
+    "sounds": [
+      "ebwizardry:wind"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.wind_charge": {
+    "sounds": [
+      "ebwizardry:whoosh1",
+      "ebwizardry:whoosh2"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.wings": {
+    "sounds": [
+      "mob/enderdragon/wings1",
+      "mob/enderdragon/wings2",
+      "mob/enderdragon/wings3",
+      "mob/enderdragon/wings4",
+      "mob/enderdragon/wings5",
+      "mob/enderdragon/wings6"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },

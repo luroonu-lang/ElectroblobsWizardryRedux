@@ -4,6 +4,7 @@ import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.core.EBLogger;
 import com.binaris.wizardry.api.content.item.ICastItem;
 import com.binaris.wizardry.content.item.artifact.ResurrectionAmulet;
+import com.binaris.wizardry.content.effect.WindWingsMobEffect;
 import com.binaris.wizardry.content.menu.ArcaneWorkbenchMenu;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.networking.abst.Message;
@@ -77,12 +78,16 @@ public class ControlInputPacketC2S implements Message {
             case RESURRECT_BUTTON:
                 ResurrectionAmulet.resurrect(player);
                 break;
+            case WIND_WINGS_BOOST:
+                WindWingsMobEffect.boost(player);
+                break;
         }
     }
 
     public enum ControlType {
         APPLY_BUTTON, NEXT_SPELL_KEY,
         PREVIOUS_SPELL_KEY, RESURRECT_BUTTON,
-        CLEAR_BUTTON, POSSESSION_PROJECTILE
+        CLEAR_BUTTON, POSSESSION_PROJECTILE,
+        WIND_WINGS_BOOST
     }
 }

@@ -7,6 +7,7 @@ import com.binaris.wizardry.api.content.effect.MagicMobEffect;
 import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.effect.FrostStepEffect;
+import com.binaris.wizardry.content.effect.WindWingsMobEffect;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.core.networking.MagicEffectSync;
@@ -42,6 +43,9 @@ public abstract class LivingEntityMixin {
 
     @Unique
     boolean eventCanceled = false;
+
+    @Unique
+    private boolean EBWIZARDRY$wasFallFlying = false;
 
     @Inject(at = @At("HEAD"), method = "tick")
     public void EBWIZARDRY$tick(CallbackInfo ci) {
@@ -160,5 +164,20 @@ public abstract class LivingEntityMixin {
     private boolean EBWIZARDRY$flightIgnoresGravity(LivingEntity entity) {
         if (EntityUtil.isCasting(entity, Spells.FLIGHT)) return true;
         return entity.isNoGravity();
+    }
+
+    @Inject(method = "updateFallFlying", at = @At("HEAD"))
+    private void EBWIZARDRY$rememberFallFlying(CallbackInfo ci) {
+        EBWIZARDRY$wasFallFlying = livingEntity.isFallFlying();
+    }
+
+    /// Vanilla stops the glide of anything without an elytra in the chest slot; this keeps a glide on wind wings going
+    /// under the same conditions it keeps an elytra glide going, see [WindWingsMobEffect].
+    @Inject(method = "updateFallFlying", at = @At("TAIL"))
+    private void EBWIZARDRY$keepWindWingsGlide(CallbackInfo ci) {
+        if (EBWIZARDRY$wasFallFlying && !livingEntity.level().isClientSide && livingEntity instanceof Player player
+                && WindWingsMobEffect.canKeepGliding(player)) {
+            player.startFallFlying();
+        }
     }
 }

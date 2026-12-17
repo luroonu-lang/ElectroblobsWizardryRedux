@@ -1,0 +1,24 @@
+{
+  "type": "ebwizardry:defence",
+  "base_properties": {
+    "distance": 2.0,
+    "duration": 120
+  },
+  "chargeup": 0,
+  "cooldown": 260,
+  "cost": 30,
+  "element": "ebwizardry:earth",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:thrust",
+  "tier": "ebwizardry:apprentice"
+}

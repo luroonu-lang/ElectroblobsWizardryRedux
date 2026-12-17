@@ -56,6 +56,7 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> ENTITY_ICE_BARRIER_DEFLECT = sound("entity.ice_barrier.deflect");
     public static final DeferredObject<SoundEvent> ENTITY_ICE_BARRIER_EXTEND = sound("entity.ice_barrier.extend");
     public static final DeferredObject<SoundEvent> ENTITY_ICE_SPIKE_EXTEND = sound("entity.ice_spike.extend");
+    public static final DeferredObject<SoundEvent> ENTITY_WIND_BARRIER_DEFLECT = sound("entity.wind_barrier.deflect");
     public static final DeferredObject<SoundEvent> ENTITY_LIGHTNING_SIGIL_TRIGGER = sound("entity.lightning_sigil.trigger");
     public static final DeferredObject<SoundEvent> ENTITY_METEOR_FALLING = sound("entity.meteor.falling");
     public static final DeferredObject<SoundEvent> ENTITY_RADIANT_TOTEM_AMBIENT = sound("entity.radiant_totem.ambient");
@@ -284,6 +285,9 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> SPELL_PARALYSIS = sound("spell.paralysis");
     public static final DeferredObject<SoundEvent> SPELL_AERIAL_PRISON = sound("spell.aerial_prison");
     public static final DeferredObject<SoundEvent> SPELL_DISPOSSESS = sound("spell.dispossess");
+    public static final DeferredObject<SoundEvent> SPELL_WIND_CHARGE = sound("spell.wind_charge");
+    public static final DeferredObject<SoundEvent> SPELL_WIND_BARRIER = sound("spell.wind_barrier");
+    public static final DeferredObject<SoundEvent> SPELL_WINGS = sound("spell.wings");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_START = sound("spell.permafrost.start");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_LOOP = sound("spell.permafrost.loop");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_END = sound("spell.permafrost.end");
@@ -412,6 +416,8 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> MISC_PAGE_TURN = sound("misc.page_turn");
     public static final DeferredObject<SoundEvent> MISC_FREEZE = sound("misc.freeze");
     public static final DeferredObject<SoundEvent> MISC_SPELL_FAIL = sound("misc.spell_fail");
+    public static final DeferredObject<SoundEvent> MISC_WIND_WINGS_BOOST = sound("misc.wind_wings.boost");
+    public static final DeferredObject<SoundEvent> MISC_WIND_WINGS_FADE = sound("misc.wind_wings.fade");
 
     private EBSounds() {
     }

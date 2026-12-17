@@ -2,6 +2,7 @@ package com.binaris.wizardry.core.mixin;
 
 import com.binaris.wizardry.api.content.event.EBItemTossEvent;
 import com.binaris.wizardry.content.effect.MuffleMobEffect;
+import com.binaris.wizardry.content.effect.WindWingsMobEffect;
 import com.binaris.wizardry.content.item.LightningHammerItem;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.event.WizardryEventBus;
@@ -53,5 +54,15 @@ public abstract class PlayerMixin {
     @Inject(method = "attack", at = @At("HEAD"))
     private void wizardry$lightningHammerAttack(Entity target, CallbackInfo ci) {
         LightningHammerItem.onPlayerAttack((Player) (Object) this, target);
+    }
+
+    /// Lets wind wings stand in for an elytra when the player starts gliding, see [WindWingsMobEffect].
+    @Inject(method = "tryToStartFallFlying", at = @At("HEAD"), cancellable = true)
+    private void EBWIZARDRY$startWindWingsGlide(CallbackInfoReturnable<Boolean> cir) {
+        Player player = (Player) (Object) this;
+        if (WindWingsMobEffect.canStartGliding(player)) {
+            player.startFallFlying();
+            cir.setReturnValue(true);
+        }
     }
 }
