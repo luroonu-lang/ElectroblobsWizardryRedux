@@ -47,11 +47,12 @@ public class WizardDataHolder implements INBTSerializable<CompoundTag>, WizardDa
     }
 
     public void sync() {
-        if (!this.provider.level().isClientSide()) {
+        // Only real players on the server have a connection to send it to (not the game test mock player)
+        if (this.provider instanceof ServerPlayer serverPlayer) {
             CompoundTag tag = this.serializeNBT();
 
             PlayerCapabilitySyncPacketS2C packet = new PlayerCapabilitySyncPacketS2C(PlayerCapabilitySyncPacketS2C.CapabilityType.WIZARD_DATA, tag);
-            Services.NETWORK_HELPER.sendTo((ServerPlayer) this.provider, packet);
+            Services.NETWORK_HELPER.sendTo(serverPlayer, packet);
         }
     }
 

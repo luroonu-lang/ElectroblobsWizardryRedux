@@ -142,6 +142,13 @@ public final class EBTestCentral {
         }
     }
 
+    public static class Possession {
+        /** A player possessing a slime jumps higher and isn't hurt by falling, unlike one possessing a zombie. */
+        public static void slimeJumpsHigherAndIgnoresFalls(GameTestHelper helper) {
+            PossessionTestHandler.slimeJumpsHigherAndIgnoresFalls(helper);
+        }
+    }
+
     public static class WindSpells {
         /** An enemy arrow bounces back off the front of a wind barrier. */
         public static void barrierDeflectsArrow(GameTestHelper helper) {

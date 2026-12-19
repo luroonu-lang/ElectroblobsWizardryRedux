@@ -8,6 +8,7 @@ import com.binaris.wizardry.api.content.util.EntityUtil;
 import com.binaris.wizardry.client.ScreenOverlays;
 import com.binaris.wizardry.content.effect.FrostStepEffect;
 import com.binaris.wizardry.content.effect.WindWingsMobEffect;
+import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import com.binaris.wizardry.core.integrations.ArtifactChannel;
 import com.binaris.wizardry.core.networking.MagicEffectSync;
@@ -50,6 +51,14 @@ public abstract class LivingEntityMixin {
     @Inject(at = @At("HEAD"), method = "tick")
     public void EBWIZARDRY$tick(CallbackInfo ci) {
         WizardryEventBus.fireEvent(new EBLivingTick(livingEntity, livingEntity.level()));
+    }
+
+    /// Players possessing a creature that jumps high (a slime or a rabbit, for example) jump higher too.
+    @Inject(method = "getJumpPower", at = @At("RETURN"), cancellable = true)
+    private void EBWIZARDRY$possessedJumpPower(CallbackInfoReturnable<Float> cir) {
+        if (!(livingEntity instanceof Player player)) return;
+        float multiplier = Possession.getJumpMultiplier(player);
+        if (multiplier != 1) cir.setReturnValue(cir.getReturnValue() * multiplier);
     }
 
     @Inject(method = "canBeAffected", at = @At("HEAD"), cancellable = true)

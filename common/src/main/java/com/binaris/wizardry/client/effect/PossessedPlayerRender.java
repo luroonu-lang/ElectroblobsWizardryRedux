@@ -34,6 +34,13 @@ public final class PossessedPlayerRender {
         possessee.yHeadRotO = player.yHeadRotO;
         possessee.hurtTime = player.hurtTime;
         possessee.setOnGround(player.onGround());
+        // So the body swings its arms (or whatever it attacks with) when the player attacks; zombies and illagers also
+        // raise their arms while aggressive
+        possessee.swinging = player.swinging;
+        possessee.swingTime = player.swingTime;
+        possessee.attackAnim = player.attackAnim;
+        possessee.oAttackAnim = player.oAttackAnim;
+        possessee.setAggressive(player.swinging);
 
         EntityRenderer<? super Mob> renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(possessee);
         renderer.render(possessee, yaw, partialTicks, poseStack, buffers, light);

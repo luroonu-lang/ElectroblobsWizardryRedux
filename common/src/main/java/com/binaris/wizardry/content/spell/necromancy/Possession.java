@@ -12,6 +12,7 @@ import com.binaris.wizardry.api.content.event.EBLivingHurtEvent;
 import com.binaris.wizardry.api.content.event.EBPlayerBreakBlockEvent;
 import com.binaris.wizardry.api.content.event.EBPlayerInteractEntityEvent;
 import com.binaris.wizardry.api.content.event.EBPlayerUseBlockEvent;
+import com.binaris.wizardry.api.content.spell.Spell;
 import com.binaris.wizardry.api.content.spell.SpellAction;
 import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.CastContext;
@@ -65,17 +66,36 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ambient.Bat;
+import net.minecraft.world.entity.animal.Bee;
+import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.FlyingAnimal;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.Ocelot;
+import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.animal.Turtle;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.animal.axolotl.Axolotl;
+import net.minecraft.world.entity.animal.frog.Frog;
+import net.minecraft.world.entity.animal.goat.Goat;
 import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.Drowned;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.monster.Ghast;
+import net.minecraft.world.entity.monster.Guardian;
+import net.minecraft.world.entity.monster.Husk;
+import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Stray;
 import net.minecraft.world.entity.monster.Witch;
+import net.minecraft.world.entity.monster.WitherSkeleton;
 import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
@@ -106,11 +126,14 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /// The caster takes over the body of the target creature for a while: they take its size, speed and abilities (spiders
-/// climb walls, chickens float down, flying creatures fly, fire-immune ones don't burn...), mobs that wouldn't attack the
-/// creature leave them alone, and right-clicking makes ranged creatures shoot. Damage goes to the possessed body and
-/// half of it to the caster too. Sneaking, or the timer running out, ends the possession and releases the creature.
+/// climb walls, chickens float down, flying creatures fly, fire-immune ones don't burn, slimes and rabbits jump higher,
+/// aquatic creatures swim fast, cats don't take fall damage, wither skeletons wither what they hit...), mobs that
+/// wouldn't attack the creature leave them alone, and right-clicking makes ranged creatures shoot (endermen teleport and
+/// evokers summon fangs). Damage goes to the possessed body and half of it to the caster too. Sneaking, or the timer
+/// running out, ends the possession and releases the creature.
 ///
 /// Differences from the 1.12.2 version:
 /// - The caster's inventory is kept and locked (items can't be used, blocks can't be broken or used) instead of being
@@ -127,6 +150,11 @@ public class Possession extends RaySpell {
     public static final SpellProperty<Float> CRITICAL_HEALTH = SpellProperty.floatProperty("critical_health", 1F);
 
     private static final int PROJECTILE_COOLDOWN = 30;
+    /// The cooldown after a right-click spell (an enderman's teleport, an evoker's fangs...), longer than for projectiles.
+    private static final int SPELL_COOLDOWN = 60;
+    /// The push given every tick to an aquatic creature swimming forwards, and the speed it stops adding at.
+    private static final double SWIM_BOOST = 0.03;
+    private static final double MAX_SWIM_SPEED = 0.7;
     private static final double TARGET_RESET_RADIUS = 16;
     /// The movement speed of most mobs, which corresponds to the player's normal walking speed.
     private static final double TYPICAL_MOB_SPEED = 0.25;
@@ -149,6 +177,9 @@ public class Possession extends RaySpell {
 
     private static final Map<Class<? extends Mob>, BiConsumer<Mob, Player>> ABILITIES = new LinkedHashMap<>();
     private static final Map<Class<? extends Mob>, Function<Player, ? extends Projectile>> PROJECTILES = new LinkedHashMap<>();
+    private static final Map<Class<? extends Mob>, Supplier<Spell>> SPELLS = new LinkedHashMap<>();
+    private static final Map<Class<? extends Mob>, BiConsumer<Player, LivingEntity>> MELEE_EFFECTS = new LinkedHashMap<>();
+    private static final Map<Class<? extends Mob>, Float> JUMP_MULTIPLIERS = new LinkedHashMap<>();
 
     static {
         addAbility(Spider.class, (spider, player) -> {
@@ -156,11 +187,38 @@ public class Possession extends RaySpell {
         });
         addAbility(Chicken.class, (chicken, player) -> {
             if (!player.onGround() && player.getDeltaMovement().y < 0) player.setDeltaMovement(player.getDeltaMovement().multiply(1, 0.6, 1));
+            if (player.level().isClientSide) flapWings(chicken, player.onGround());
+        });
+        // A bat possessed while hanging from the ceiling would be drawn upside down all the time
+        addAbility(Bat.class, (bat, player) -> {
+            if (bat.isResting()) bat.setResting(false);
         });
         addAbility(Mob.class, (mob, player) -> {
             if (mob.fireImmune()) player.clearFire();
             if (mob.canBreatheUnderwater()) player.setAirSupply(player.getMaxAirSupply());
+            // The player's own client moves them, so this only does anything there (zza is the forward input)
+            if (isAquatic(mob) && player.isInWater() && player.zza > 0 && player.getDeltaMovement().length() < MAX_SWIM_SPEED) {
+                player.setDeltaMovement(player.getDeltaMovement().add(player.getLookAngle().scale(SWIM_BOOST)));
+            }
         });
+
+        addMeleeEffect(WitherSkeleton.class, (player, target) -> target.addEffect(new MobEffectInstance(MobEffects.WITHER, 200), player));
+        addMeleeEffect(Husk.class, (player, target) -> target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 140), player));
+        addMeleeEffect(CaveSpider.class, (player, target) -> target.addEffect(new MobEffectInstance(MobEffects.POISON, 140), player));
+        addMeleeEffect(Bee.class, (player, target) -> target.addEffect(new MobEffectInstance(MobEffects.POISON, 200), player));
+        addMeleeEffect(IronGolem.class, (player, target) -> {
+            target.setDeltaMovement(target.getDeltaMovement().add(0, 0.4, 0)); // Iron golems throw what they hit into the air
+            target.hurtMarked = true;
+        });
+
+        addJumpMultiplier(Slime.class, 1.5f); // Magma cubes too
+        addJumpMultiplier(Rabbit.class, 1.4f);
+        addJumpMultiplier(Frog.class, 1.5f);
+        addJumpMultiplier(Goat.class, 1.5f);
+
+        addSpell(EnderMan.class, () -> Spells.BLINK);
+        addSpell(Evoker.class, () -> Spells.FANGS);
+        addSpell(LightningWraith.class, () -> Spells.ARC);
 
         // More specific classes first, the first match is used
         addProjectile(Stray.class, player -> {
@@ -169,6 +227,7 @@ public class Possession extends RaySpell {
             return arrow;
         });
         addProjectile(Skeleton.class, Possession::createArrow);
+        addProjectile(Pillager.class, Possession::createArrow);
         addProjectile(SnowGolem.class, player -> {
             Snowball snowball = new Snowball(player.level(), player);
             snowball.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, 1.6f, 1);
@@ -235,6 +294,33 @@ public class Possession extends RaySpell {
     /// The factory must return an aimed projectile; it is spawned afterwards.
     public static void addProjectile(Class<? extends Mob> type, Function<Player, ? extends Projectile> factory) {
         PROJECTILES.put(type, factory);
+    }
+
+    /// Other mods (or addons) can add the spell cast by right-clicking while possessing a creature of the given type. It's
+    /// checked before the projectiles.
+    public static void addSpell(Class<? extends Mob> type, Supplier<Spell> spell) {
+        SPELLS.put(type, spell);
+    }
+
+    /// Other mods (or addons) can add something that happens to whatever a player possessing a creature of the given type
+    /// hits in melee, on top of the creature's attack damage.
+    public static void addMeleeEffect(Class<? extends Mob> type, BiConsumer<Player, LivingEntity> effect) {
+        MELEE_EFFECTS.put(type, effect);
+    }
+
+    /// Other mods (or addons) can make players jump higher (or lower) while possessing a creature of the given type.
+    public static void addJumpMultiplier(Class<? extends Mob> type, float multiplier) {
+        JUMP_MULTIPLIERS.put(type, multiplier);
+    }
+
+    /// The registered value for the creature's type: an exact match first, then the first registered superclass.
+    private static <V> @Nullable V findFor(Map<Class<? extends Mob>, V> map, Mob mob) {
+        V value = map.get(mob.getClass());
+        if (value != null) return value;
+        for (Map.Entry<Class<? extends Mob>, V> entry : map.entrySet()) {
+            if (entry.getKey().isInstance(mob)) return entry.getValue();
+        }
+        return null;
     }
 
     private static Arrow createArrow(Player player) {
@@ -485,8 +571,10 @@ public class Possession extends RaySpell {
         performAbilities(possessee, player);
 
         if (player.level().isClientSide) {
-            float distance = (float) Mth.length(player.getX() - player.xo, 0, player.getZ() - player.zo);
-            possessee.walkAnimation.update(Math.min(distance * 4, 1), 0.4f);
+            // This runs at the start of the player's tick, when xo already equals x, so the distance walked can't be
+            // measured here (the body never moved its legs). The game has already worked out the player's own walk
+            // animation, for this and other players alike, so the body copies that.
+            possessee.walkAnimation.update(player.walkAnimation.speed(), 1);
             ParticleBuilder.create(EBParticles.DARK_MAGIC, player).color(0.1f, 0, 0.3f).spawn(player.level());
             return timer; // The server does the counting
         }
@@ -506,6 +594,35 @@ public class Possession extends RaySpell {
 
     private static boolean canFly(Mob mob) {
         return mob instanceof FlyingMob || mob instanceof FlyingAnimal || mob instanceof Bat;
+    }
+
+    private static boolean isAquatic(Mob mob) {
+        return mob instanceof WaterAnimal || mob instanceof Axolotl || mob instanceof Turtle || mob instanceof Drowned
+                || mob instanceof Guardian;
+    }
+
+    /// Creatures that don't get hurt by falling (or, like slimes, bounce), so neither does a player possessing them.
+    private static boolean ignoresFallDamage(Mob mob) {
+        return canFly(mob) || mob instanceof Chicken || mob instanceof Slime || mob instanceof Cat || mob instanceof Ocelot
+                || mob instanceof Blaze;
+    }
+
+    /// Called by `LivingEntityMixin`: how much higher than normal a possessing player jumps.
+    public static float getJumpMultiplier(Player player) {
+        Mob possessee = getLivePossessee(player);
+        if (possessee == null) return 1;
+        Float multiplier = findFor(JUMP_MULTIPLIERS, possessee);
+        return multiplier == null ? 1 : multiplier;
+    }
+
+    /// The same as [Chicken#aiStep()] does to flap the wings, which the body never runs since it doesn't tick on its own.
+    private static void flapWings(Chicken chicken, boolean onGround) {
+        chicken.oFlap = chicken.flap;
+        chicken.oFlapSpeed = chicken.flapSpeed;
+        chicken.flapSpeed = Mth.clamp(chicken.flapSpeed + (onGround ? -1 : 4) * 0.3f, 0, 1);
+        if (!onGround && chicken.flapping < 1) chicken.flapping = 1;
+        chicken.flapping *= 0.9f;
+        chicken.flap += chicken.flapping * 2;
     }
 
     /// Whether the given mob would still want to attack a player disguised as the given creature.
@@ -619,21 +736,14 @@ public class Possession extends RaySpell {
             return;
         }
 
-        if (possessee instanceof LightningWraith) {
-            Spells.ARC.cast(new PlayerCastContext(player.level(), player, InteractionHand.MAIN_HAND, 0, new SpellModifiers()));
+        Supplier<Spell> spell = findFor(SPELLS, possessee);
+        if (spell != null) {
+            data.setVariable(SHOOT_COOLDOWN_KEY, SPELL_COOLDOWN);
+            spell.get().cast(new PlayerCastContext(player.level(), player, InteractionHand.MAIN_HAND, 0, new SpellModifiers()));
             return;
         }
 
-        // An exact match first, then the first registered superclass
-        Function<Player, ? extends Projectile> factory = PROJECTILES.get(possessee.getClass());
-        if (factory == null) {
-            for (Map.Entry<Class<? extends Mob>, Function<Player, ? extends Projectile>> entry : PROJECTILES.entrySet()) {
-                if (entry.getKey().isInstance(possessee)) {
-                    factory = entry.getValue();
-                    break;
-                }
-            }
-        }
+        Function<Player, ? extends Projectile> factory = findFor(PROJECTILES, possessee);
         if (factory != null) player.level().addFreshEntity(factory.apply(player));
     }
 
@@ -654,12 +764,19 @@ public class Possession extends RaySpell {
                     return;
                 }
                 event.setAmount((float) attackDamage.getValue());
+                BiConsumer<Player, LivingEntity> meleeEffect = findFor(MELEE_EFFECTS, possessee);
+                if (meleeEffect != null) meleeEffect.accept(attacker, event.getDamagedEntity());
             }
         }
 
         if (!(event.getDamagedEntity() instanceof Player player) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         Mob possessee = getPossessee(player);
         if (possessee == null) return;
+
+        if (source.is(DamageTypeTags.IS_FALL) && ignoresFallDamage(possessee)) {
+            event.setCanceled(true);
+            return;
+        }
 
         if (possessee.fireImmune() && source.is(DamageTypeTags.IS_FIRE)) {
             event.setCanceled(true);
