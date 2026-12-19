@@ -25,8 +25,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
 /// Not from 1.12: an original master spell. The creature it's aimed at is thrown a few blocks up and held paralysed
-/// in mid-air (see [com.binaris.wizardry.content.effect.AerialPrisonMobEffect]); when it ends, it falls. Cast by a
-/// player without aiming at a creature, it does the same to the caster, who can then cast from up there.
+/// in mid-air (see [com.binaris.wizardry.content.effect.AerialPrisonMobEffect]); when it ends, it falls. It never
+/// affects the caster: cast without aiming at a creature, it fails and costs nothing.
 ///
 /// Like greater telekinesis, players can't cast it at other players if the server doesn't let players move each
 /// other, and players wearing the amulet of anchoring are immune.
@@ -73,26 +73,12 @@ public class AerialPrison extends RaySpell {
 
     @Override
     protected boolean onBlockHit(CastContext ctx, BlockHitResult blockHit, Vec3 origin) {
-        return imprisonCaster(ctx);
+        return false;
     }
 
     @Override
     protected boolean onMiss(CastContext ctx, Vec3 origin, Vec3 direction) {
-        return imprisonCaster(ctx);
-    }
-
-    /// Not aimed at a creature: a player caster imprisons themselves. NPCs never do, they just missed.
-    private boolean imprisonCaster(CastContext ctx) {
-        if (!(ctx.caster() instanceof Player player)) return false;
-
-        if (ctx.world().isClientSide) {
-            // The player's own client moves them, so the push is given here
-            lift(player, property(LIFT_HEIGHT));
-            spawnBurst(ctx.world(), player);
-        } else {
-            player.addEffect(new MobEffectInstance(EBMobEffects.AERIAL_PRISON.get(), duration(ctx)), player);
-        }
-        return true;
+        return false;
     }
 
     private void imprison(CastContext ctx, LivingEntity target) {

@@ -5,8 +5,8 @@
     "duration": 120
   },
   "chargeup": 0,
-  "cooldown": 260,
-  "cost": 30,
+  "cooldown": 240,
+  "cost": 25,
   "element": "ebwizardry:earth",
   "enabled": {
     "book": true,

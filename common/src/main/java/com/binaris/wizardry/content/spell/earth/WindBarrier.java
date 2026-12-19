@@ -46,7 +46,7 @@ public class WindBarrier extends ConstructSpell<WindBarrierConstruct> {
     @Override
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
-                .assignBaseProperties(SpellTiers.APPRENTICE, Elements.EARTH, SpellTypes.DEFENCE, SpellAction.THRUST, 30, 0, 260)
+                .assignBaseProperties(SpellTiers.APPRENTICE, Elements.EARTH, SpellTypes.DEFENCE, SpellAction.THRUST, 25, 0, 240)
                 .add(DefaultProperties.DURATION, 120)
                 .add(DISTANCE)
                 .build();

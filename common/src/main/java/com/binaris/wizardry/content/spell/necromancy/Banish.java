@@ -33,7 +33,8 @@ public class Banish extends RaySpell {
         if (entityHit.getEntity() instanceof LivingEntity target) {
             double minRadius = this.property(MINIMUM_TELEPORT);
             double maxRadius = this.property(MAX_TELEPORT);
-            double radius = (minRadius + ctx.world().random.nextDouble() * maxRadius - minRadius) * ctx.modifiers().getFactor(SpellModifiers.BLAST);
+            // Somewhere between the minimum and the maximum distance (1.12.2 dropped the parentheses, so it could be 0)
+            double radius = (minRadius + ctx.world().random.nextDouble() * (maxRadius - minRadius)) * ctx.modifiers().getFactor(SpellModifiers.BLAST);
 
             teleport(target, ctx.world(), radius);
         }
@@ -88,7 +89,7 @@ public class Banish extends RaySpell {
     @Override
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
-                .assignBaseProperties(SpellTiers.ADVANCED, Elements.NECROMANCY, SpellTypes.ATTACK, SpellAction.POINT, 75, 0, 40)
+                .assignBaseProperties(SpellTiers.ADVANCED, Elements.NECROMANCY, SpellTypes.ATTACK, SpellAction.POINT, 25, 0, 40)
                 .add(DefaultProperties.RANGE, 10F)
                 .add(MINIMUM_TELEPORT)
                 .add(MAX_TELEPORT)

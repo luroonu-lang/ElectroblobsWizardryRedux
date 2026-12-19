@@ -480,7 +480,7 @@
   "spell.ebwizardry.poison.desc": "Fires poison in the direction you are pointing.",
   "spell.ebwizardry.poison_bomb.desc": "Lanches a poison bomb in the direction you are pointing which explodes on impact, poisoning nearby creatures.",
   "spell.ebwizardry.possession.desc": "Become thy enemy.",
-  "spell.ebwizardry.aerial_prison.desc": "Throws the target a few blocks into the air and holds it there, paralysed, for six seconds. Cast without aiming at a creature, it lifts the caster instead.",
+  "spell.ebwizardry.aerial_prison.desc": "Throws the target a few blocks into the air and holds it there, paralysed, for six seconds.",
   "spell.ebwizardry.dispossess.desc": "Takes away every item the target player is carrying, armour included, and gives it back five seconds later. Nobody else can pick the items up in the meantime.",
   "spell.ebwizardry.wind_charge.desc": "Blasts a gust of air out in front of the caster. The recoil throws them the other way and breaks their fall: look down to shoot yourself into the air. Creatures right in front of the caster are knocked back.",
   "spell.ebwizardry.wind_barrier.desc": "Raises a wall of compressed air in front of the caster for six seconds. Arrows, fireballs and enemy spells bounce back off it and enemies cannot walk through it, but the caster's own projectiles pass straight through.",

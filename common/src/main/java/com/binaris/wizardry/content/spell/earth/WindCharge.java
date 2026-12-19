@@ -95,7 +95,7 @@ public class WindCharge extends Spell {
     @Override
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
-                .assignBaseProperties(SpellTiers.NOVICE, Elements.EARTH, SpellTypes.UTILITY, SpellAction.POINT, 12, 0, 35)
+                .assignBaseProperties(SpellTiers.NOVICE, Elements.EARTH, SpellTypes.UTILITY, SpellAction.POINT, 10, 0, 30)
                 .add(RECOIL_SPEED)
                 .add(MIN_LIFT)
                 .add(DefaultProperties.RANGE, 4.0F)

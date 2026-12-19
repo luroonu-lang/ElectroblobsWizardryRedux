@@ -374,7 +374,7 @@ public final class Spells {
 
         ICE_CHARGE = spell("ice_charge", () -> new ProjectileSpell<>(IceChargeEntity::new).assignProperties(
                 SpellProperties.builder()
-                        .assignBaseProperties(SpellTiers.APPRENTICE, Elements.ICE, SpellTypes.PROJECTILE, SpellAction.POINT, 10, 0, 10)
+                        .assignBaseProperties(SpellTiers.APPRENTICE, Elements.ICE, SpellTypes.PROJECTILE, SpellAction.POINT, 15, 0, 25)
                         .add(DefaultProperties.RANGE, 20f)
                         .add(DefaultProperties.DAMAGE, 4f)
                         .add(DefaultProperties.EFFECT_DURATION, 100)
@@ -583,7 +583,7 @@ public final class Spells {
 
         OAK_FLESH = spell("oakflesh", () -> new BuffSpell(0.6f, 0.5f, 0.4f, EBMobEffects.OAKFLESH).soundValues(0.7f, 1.2f, 0.4f)
                 .assignProperties(SpellProperties.builder()
-                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 20, 0, 50)
+                        .assignBaseProperties(SpellTiers.APPRENTICE, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT_UP, 20, 0, 50)
                         .add(BuffSpell.getEffectDurationProperty(EBMobEffects.OAKFLESH.get()), 600)
                         .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.OAKFLESH.get()), 0)
                         .build()));
@@ -841,7 +841,7 @@ public final class Spells {
                 .soundValues(1, 1.1f, 0.1f)
                 .assignProperties(
                         SpellProperties.builder()
-                                .assignBaseProperties(SpellTiers.MASTER, Elements.SORCERY, SpellTypes.MINION, SpellAction.SUMMON, 50, 10, 200)
+                                .assignBaseProperties(SpellTiers.ADVANCED, Elements.SORCERY, SpellTypes.MINION, SpellAction.SUMMON, 50, 10, 200)
                                 .add(DefaultProperties.MINION_COUNT, 5)
                                 .add(DefaultProperties.MINION_LIFETIME, 600)
                                 .add(DefaultProperties.SUMMON_RADIUS, 3)

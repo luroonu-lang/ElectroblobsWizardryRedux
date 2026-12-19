@@ -7,7 +7,7 @@
   },
   "chargeup": 0,
   "cooldown": 40,
-  "cost": 75,
+  "cost": 25,
   "element": "ebwizardry:necromancy",
   "enabled": {
     "book": true,

@@ -7,8 +7,8 @@
     "recoil_speed": 1.0
   },
   "chargeup": 0,
-  "cooldown": 35,
-  "cost": 12,
+  "cooldown": 30,
+  "cost": 10,
   "element": "ebwizardry:earth",
   "enabled": {
     "book": true,

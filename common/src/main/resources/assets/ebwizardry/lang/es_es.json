@@ -480,7 +480,7 @@
   "spell.ebwizardry.poison.desc": "Dispara veneno en la dirección a la que apuntas.",
   "spell.ebwizardry.poison_bomb.desc": "Lanza una bomba de veneno en la dirección a la que apuntas que explota al impactar, envenenando a las criaturas cercanas.",
   "spell.ebwizardry.possession.desc": "Conviértete en tu enemigo.",
-  "spell.ebwizardry.aerial_prison.desc": "Lanza al objetivo unos bloques por los aires y lo mantiene allí, paralizado, durante seis segundos. Si se lanza sin apuntar a una criatura, eleva al lanzador.",
+  "spell.ebwizardry.aerial_prison.desc": "Lanza al objetivo unos bloques por los aires y lo mantiene allí, paralizado, durante seis segundos.",
   "spell.ebwizardry.dispossess.desc": "Quita al jugador objetivo todos los objetos que lleva, armadura incluida, y se los devuelve cinco segundos después. Mientras tanto, nadie más puede recoger esos objetos.",
   "spell.ebwizardry.wind_charge.desc": "Lanza una ráfaga de aire hacia delante. El retroceso empuja al lanzador en dirección contraria y frena su caída: mira hacia abajo para salir disparado hacia arriba. Las criaturas que estén justo delante salen despedidas.",
   "spell.ebwizardry.wind_barrier.desc": "Levanta un muro de aire comprimido delante del lanzador durante seis segundos. Las flechas, las bolas de fuego y los hechizos enemigos rebotan en él y los enemigos no pueden atravesarlo, pero los proyectiles del propio lanzador lo cruzan sin problema.",

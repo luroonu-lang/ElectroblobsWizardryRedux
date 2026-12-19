@@ -43,7 +43,7 @@ public class HealAlly extends RaySpell {
     @Override
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
-                .assignBaseProperties(SpellTiers.APPRENTICE, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT, 10, 0, 20)
+                .assignBaseProperties(SpellTiers.APPRENTICE, Elements.HEALING, SpellTypes.DEFENCE, SpellAction.POINT, 15, 0, 40)
                 .add(DefaultProperties.RANGE, 10F)
                 .add(DefaultProperties.HEALTH, 5F)
                 .build();
