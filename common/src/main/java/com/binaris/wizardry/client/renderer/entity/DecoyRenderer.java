@@ -20,9 +20,10 @@ import org.jetbrains.annotations.NotNull;
 
 /// Draws a decoy as a copy of its caster: player casters are drawn with their own skin (and the decoy's copy of their
 /// equipment) using the decoy's own animation; any other caster is drawn with its own renderer at the decoy's position.
-public class DecoyRenderer extends LivingEntityRenderer<Decoy, PlayerModel<Decoy>> {
-    private final PlayerModel<Decoy> wideModel;
-    private final PlayerModel<Decoy> slimModel;
+/// Generic so that decoy subclasses, such as the ice mirror, can use it too.
+public class DecoyRenderer<T extends Decoy> extends LivingEntityRenderer<T, PlayerModel<T>> {
+    private final PlayerModel<T> wideModel;
+    private final PlayerModel<T> slimModel;
 
     public DecoyRenderer(EntityRendererProvider.Context context) {
         super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
@@ -34,7 +35,7 @@ public class DecoyRenderer extends LivingEntityRenderer<Decoy, PlayerModel<Decoy
     }
 
     @Override
-    public void render(@NotNull Decoy decoy, float entityYaw, float partialTicks, @NotNull PoseStack poseStack,
+    public void render(@NotNull T decoy, float entityYaw, float partialTicks, @NotNull PoseStack poseStack,
                        @NotNull MultiBufferSource buffer, int packedLight) {
         LivingEntity caster = decoy.getCaster();
 
@@ -75,13 +76,13 @@ public class DecoyRenderer extends LivingEntityRenderer<Decoy, PlayerModel<Decoy
     }
 
     @Override
-    public @NotNull ResourceLocation getTextureLocation(@NotNull Decoy decoy) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull T decoy) {
         if (decoy.getCaster() instanceof AbstractClientPlayer player) return player.getSkinTextureLocation();
         return DefaultPlayerSkin.getDefaultSkin(decoy.getUUID());
     }
 
     @Override
-    protected void scale(@NotNull Decoy decoy, @NotNull PoseStack poseStack, float partialTicks) {
+    protected void scale(@NotNull T decoy, @NotNull PoseStack poseStack, float partialTicks) {
         // Same scale as the player renderer
         poseStack.scale(0.9375F, 0.9375F, 0.9375F);
     }

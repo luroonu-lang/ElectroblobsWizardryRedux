@@ -1,0 +1,26 @@
+{
+  "type": "ebwizardry:attack",
+  "base_properties": {
+    "damage": 3.0,
+    "dash_speed": 1.0,
+    "duration": 8,
+    "effect_duration": 4
+  },
+  "chargeup": 0,
+  "cooldown": 60,
+  "cost": 15,
+  "element": "ebwizardry:fire",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point",
+  "tier": "ebwizardry:apprentice"
+}

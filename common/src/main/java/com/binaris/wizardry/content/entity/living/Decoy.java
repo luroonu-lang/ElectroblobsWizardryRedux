@@ -40,7 +40,11 @@ public class Decoy extends PathfinderMob {
     }
 
     public Decoy(Level level, LivingEntity caster, int lifetime) {
-        this(EBEntities.DECOY.get(), level);
+        this(EBEntities.DECOY.get(), level, caster, lifetime);
+    }
+
+    protected Decoy(EntityType<? extends PathfinderMob> type, Level level, LivingEntity caster, int lifetime) {
+        this(type, level);
         this.casterUUID = caster.getUUID();
         this.entityData.set(CASTER_ID, caster.getId());
         this.lifetime = lifetime;
@@ -96,10 +100,13 @@ public class Decoy extends PathfinderMob {
             caster = living;
         }
 
-        if (caster == null || !caster.isAlive() || this.tickCount > lifetime) {
-            level().broadcastEntityEvent(this, DESPAWN_EVENT);
-            this.discard();
-        }
+        if (caster == null || !caster.isAlive() || this.tickCount > lifetime) vanish();
+    }
+
+    /// Removes the decoy, with a puff of particles on the client.
+    protected void vanish() {
+        level().broadcastEntityEvent(this, DESPAWN_EVENT);
+        this.discard();
     }
 
     @Override

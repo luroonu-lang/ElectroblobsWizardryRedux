@@ -149,6 +149,33 @@ public final class EBTestCentral {
         }
     }
 
+    public static class NewSpells {
+        /** Updraft fails on the ground and lifts the caster in mid-air. */
+        public static void updraftNeedsAir(GameTestHelper helper) {
+            NewSpellsTestHandler.updraftNeedsAir(helper);
+        }
+
+        /** Transposition swaps the caster with the creature they look at. */
+        public static void transpositionSwapsPlaces(GameTestHelper helper) {
+            NewSpellsTestHandler.transpositionSwapsPlaces(helper);
+        }
+
+        /** A ball of lightning zaps an enemy near it, but not its caster. */
+        public static void ballLightningZapsNearbyEnemy(GameTestHelper helper) {
+            NewSpellsTestHandler.ballLightningZapsNearbyEnemy(helper);
+        }
+
+        /** An ice mirror hit by an enemy shatters, hurting and freezing the enemies around it. */
+        public static void iceMirrorShattersWhenHit(GameTestHelper helper) {
+            NewSpellsTestHandler.iceMirrorShattersWhenHit(helper);
+        }
+
+        /** Killing hostile creatures under soul siphon refills the wand, up to the cast's limit. */
+        public static void soulSiphonRefillsWand(GameTestHelper helper) {
+            NewSpellsTestHandler.soulSiphonRefillsWand(helper);
+        }
+    }
+
     public static class WindSpells {
         /** An enemy arrow bounces back off the front of a wind barrier. */
         public static void barrierDeflectsArrow(GameTestHelper helper) {

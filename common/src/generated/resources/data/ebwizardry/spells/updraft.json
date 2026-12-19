@@ -1,0 +1,23 @@
+{
+  "type": "ebwizardry:utility",
+  "base_properties": {
+    "lift_speed": 0.6
+  },
+  "chargeup": 0,
+  "cooldown": 20,
+  "cost": 5,
+  "element": "ebwizardry:earth",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point_up",
+  "tier": "ebwizardry:novice"
+}

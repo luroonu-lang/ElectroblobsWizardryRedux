@@ -123,6 +123,9 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSimple(EBSounds.ENTITY_ICE_SHARD_SMASH, "random/glass1", "random/glass2", "random/glass3");
         addSimple(EBSounds.ENTITY_ICE_SPIKE_EXTEND, "ebwizardry:slice");
         addSimple(EBSounds.ENTITY_WIND_BARRIER_DEFLECT, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
+        addSimple(EBSounds.ENTITY_DOWNDRAFT_IMPACT, "ebwizardry:shockwave");
+        addSimple(EBSounds.ENTITY_BALL_LIGHTNING_ZAP, "ebwizardry:arc1", "ebwizardry:arc2", "ebwizardry:arc3");
+        addSimple(EBSounds.ENTITY_ICE_MIRROR_SHATTER, "random/glass1", "random/glass2", "random/glass3");
         addSimple(EBSounds.ENTITY_ICE_WRAITH_AMBIENT, "ebwizardry:wind");
         addSimple(EBSounds.ENTITY_ICEBALL_HIT, "block/powder_snow/break1", "block/powder_snow/break2", "block/powder_snow/break3", "block/powder_snow/break4", "block/powder_snow/break5", "block/powder_snow/break6", "block/powder_snow/break7");
         addSimple(EBSounds.ENTITY_LIGHTNING_ARROW_HIT, "ebwizardry:arc1", "ebwizardry:arc2", "ebwizardry:arc3");
@@ -324,6 +327,15 @@ public class EBSoundProvider extends SoundDefinitionsProvider {
         addSpellSound(EBSounds.SPELL_AERIAL_PRISON, "ebwizardry:shockwave");
         addSpellSound(EBSounds.SPELL_WIND_CHARGE, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
         addSpellSound(EBSounds.SPELL_WIND_BARRIER, "ebwizardry:wind");
+        addSpellSound(EBSounds.SPELL_UPDRAFT, "ebwizardry:whoosh1", "ebwizardry:whoosh2");
+        addSpellSound(EBSounds.SPELL_DOWNDRAFT, "ebwizardry:zoom1", "ebwizardry:zoom2", "ebwizardry:zoom3");
+        addSpellSound(EBSounds.SPELL_FIRE_DASH, "ebwizardry:firebolt");
+        addSpellSound(EBSounds.SPELL_REWIND, "ebwizardry:spellbind");
+        addSpellSound(EBSounds.SPELL_TRANSPOSITION, "note/hat");
+        addSpellSound(EBSounds.SPELL_BALL_LIGHTNING, "ebwizardry:lightning_ray_start");
+        addSpellSound(EBSounds.SPELL_SANCTUARY, "ebwizardry:conjure_large");
+        addSpellSound(EBSounds.SPELL_SOUL_SIPHON, "ebwizardry:dark_aura_start");
+        addSpellSound(EBSounds.SPELL_ICE_MIRROR, "ebwizardry:freeze");
         addSpellSound(EBSounds.SPELL_WINGS, "mob/enderdragon/wings1", "mob/enderdragon/wings2", "mob/enderdragon/wings3", "mob/enderdragon/wings4", "mob/enderdragon/wings5", "mob/enderdragon/wings6");
         addSpellSound(EBSounds.SPELL_DISPOSSESS, "mob/evocation_illager/prepare_wololo");
         addSpellSound(EBSounds.SPELL_PERMAFROST_END, "ebwizardry:frost_end");

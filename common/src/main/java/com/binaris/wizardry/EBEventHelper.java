@@ -28,6 +28,7 @@ import com.binaris.wizardry.content.spell.necromancy.ShadowWard;
 import com.binaris.wizardry.content.spell.sorcery.ArcaneLockSpell;
 import com.binaris.wizardry.content.spell.sorcery.Dispossess;
 import com.binaris.wizardry.content.spell.sorcery.ImbueWeapon;
+import com.binaris.wizardry.content.spell.sorcery.Rewind;
 import com.binaris.wizardry.core.AllyDesignation;
 import com.binaris.wizardry.core.ArtifactUtils;
 import com.binaris.wizardry.core.DataEvents;
@@ -101,6 +102,7 @@ public final class EBEventHelper {
         bus.register(EBLivingTick.class, DataEvents::onPlayerTick);
         bus.register(EBLivingTick.class, ContainmentEffect::onLivingUpdateEvent);
         bus.register(EBLivingTick.class, DisintegrationMobEffect::onLivingTick);
+        bus.register(EBLivingTick.class, Rewind::onLivingTick);
     }
 
     private static void onSpellDiscovery(WizardryEventBus bus) {

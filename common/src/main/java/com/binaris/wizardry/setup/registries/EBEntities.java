@@ -47,6 +47,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<ThunderboltEntity>> THUNDERBOLT = entity(ThunderboltEntity::new, "thunderbolt", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<IceChargeEntity>> ICE_CHARGE = entity(IceChargeEntity::new, "ice_charge", MobCategory.MISC, 0.25f, 0.25f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<DarknessOrbEntity>> DARKNESS_ORB = entity(DarknessOrbEntity::new, "darkness_orb", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
+    public static final DeferredObject<EntityType<BallLightningEntity>> BALL_LIGHTNING = entity(BallLightningEntity::new, "ball_lightning", MobCategory.MISC, 0.5f, 0.5f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<LightningDiscEntity>> LIGHTNING_DISC = entity(LightningDiscEntity::new, "lightning_disc", MobCategory.MISC, 2.0f, 0.5f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<LargeMagicFireballEntity>> LARGE_MAGIC_FIREBALL = entity(LargeMagicFireballEntity::new, "large_magic_fireball", MobCategory.MISC, 1.0f, 1.0f, MagicType.PROJECTILE);
     public static final DeferredObject<EntityType<MeteorEntity>> METEOR = entity(MeteorEntity::new, "meteor", MobCategory.MISC, 0.98f, 0.98f, MagicType.CONSTRUCT);
@@ -77,6 +78,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<HammerConstruct>> LIGHTNING_HAMMER = entity(HammerConstruct::new, "lightning_hammer", MobCategory.MISC, 1.0f, 1.9f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<LevitatingBlockEntity>> LEVITATING_BLOCK = entity("levitating_block", EntityType.Builder.<LevitatingBlockEntity>of(LevitatingBlockEntity::new, MobCategory.MISC).sized(0.98f, 0.98f).clientTrackingRange(10).updateInterval(1));
     public static final DeferredObject<EntityType<WindBarrierConstruct>> WIND_BARRIER = entity(WindBarrierConstruct::new, "wind_barrier", MobCategory.MISC, WindBarrierConstruct.WIDTH, WindBarrierConstruct.HEIGHT, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<SanctuaryConstruct>> SANCTUARY = entity(SanctuaryConstruct::new, "sanctuary", MobCategory.MISC, 8.0f, 3.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<ShieldEntity>> SHIELD = entity(ShieldEntity::new, "shield", MobCategory.MISC, 1.2f, 1.4f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<IceGiant>> ICE_GIANT = entity(IceGiant::new, "ice_giant", MobCategory.CREATURE, 1.4f, 2.9f, MagicType.LIVING);
     public static final DeferredObject<EntityType<LightningWraith>> LIGHTNING_WRAITH = entity(LightningWraith::new, "lightning_wraith", MobCategory.MONSTER, 0.6F, 1.8F, MagicType.LIVING);
@@ -92,6 +94,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<SpectralGolem>> SPECTRAL_GOLEM = entity(SpectralGolem::new, "spectral_golem", MobCategory.MISC, 1.4f, 2.7f, MagicType.LIVING);
     public static final DeferredObject<EntityType<Phoenix>> PHOENIX = entityFireImmune(Phoenix::new, "phoenix", MobCategory.MISC, 0.6f, 2.0f, MagicType.LIVING);
     public static final DeferredObject<EntityType<Decoy>> DECOY = entity(Decoy::new, "decoy", MobCategory.MISC, 0.6f, 1.8f, MagicType.LIVING);
+    public static final DeferredObject<EntityType<IceMirror>> ICE_MIRROR = entity(IceMirror::new, "ice_mirror", MobCategory.MISC, 0.6f, 1.8f, MagicType.LIVING);
 
     private EBEntities() {
     }
@@ -118,6 +121,7 @@ public final class EBEntities {
         consumer.accept(SPECTRAL_GOLEM.get(), IronGolem.createAttributes().build());
         consumer.accept(PHOENIX.get(), Phoenix.createAttributes().build());
         consumer.accept(DECOY.get(), Decoy.createAttributes().build());
+        consumer.accept(ICE_MIRROR.get(), Decoy.createAttributes().build());
     }
 
     public static void registerSpawns() {

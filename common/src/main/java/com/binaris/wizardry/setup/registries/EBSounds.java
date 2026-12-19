@@ -57,6 +57,9 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> ENTITY_ICE_BARRIER_EXTEND = sound("entity.ice_barrier.extend");
     public static final DeferredObject<SoundEvent> ENTITY_ICE_SPIKE_EXTEND = sound("entity.ice_spike.extend");
     public static final DeferredObject<SoundEvent> ENTITY_WIND_BARRIER_DEFLECT = sound("entity.wind_barrier.deflect");
+    public static final DeferredObject<SoundEvent> ENTITY_DOWNDRAFT_IMPACT = sound("entity.downdraft.impact");
+    public static final DeferredObject<SoundEvent> ENTITY_BALL_LIGHTNING_ZAP = sound("entity.ball_lightning.zap");
+    public static final DeferredObject<SoundEvent> ENTITY_ICE_MIRROR_SHATTER = sound("entity.ice_mirror.shatter");
     public static final DeferredObject<SoundEvent> ENTITY_LIGHTNING_SIGIL_TRIGGER = sound("entity.lightning_sigil.trigger");
     public static final DeferredObject<SoundEvent> ENTITY_METEOR_FALLING = sound("entity.meteor.falling");
     public static final DeferredObject<SoundEvent> ENTITY_RADIANT_TOTEM_AMBIENT = sound("entity.radiant_totem.ambient");
@@ -288,6 +291,15 @@ public final class EBSounds {
     public static final DeferredObject<SoundEvent> SPELL_WIND_CHARGE = sound("spell.wind_charge");
     public static final DeferredObject<SoundEvent> SPELL_WIND_BARRIER = sound("spell.wind_barrier");
     public static final DeferredObject<SoundEvent> SPELL_WINGS = sound("spell.wings");
+    public static final DeferredObject<SoundEvent> SPELL_UPDRAFT = sound("spell.updraft");
+    public static final DeferredObject<SoundEvent> SPELL_DOWNDRAFT = sound("spell.downdraft");
+    public static final DeferredObject<SoundEvent> SPELL_FIRE_DASH = sound("spell.fire_dash");
+    public static final DeferredObject<SoundEvent> SPELL_REWIND = sound("spell.rewind");
+    public static final DeferredObject<SoundEvent> SPELL_TRANSPOSITION = sound("spell.transposition");
+    public static final DeferredObject<SoundEvent> SPELL_BALL_LIGHTNING = sound("spell.ball_lightning");
+    public static final DeferredObject<SoundEvent> SPELL_SANCTUARY = sound("spell.sanctuary");
+    public static final DeferredObject<SoundEvent> SPELL_SOUL_SIPHON = sound("spell.soul_siphon");
+    public static final DeferredObject<SoundEvent> SPELL_ICE_MIRROR = sound("spell.ice_mirror");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_START = sound("spell.permafrost.start");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_LOOP = sound("spell.permafrost.loop");
     public static final DeferredObject<SoundEvent> SPELL_PERMAFROST_END = sound("spell.permafrost.end");

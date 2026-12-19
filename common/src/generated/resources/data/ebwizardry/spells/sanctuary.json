@@ -1,0 +1,25 @@
+{
+  "type": "ebwizardry:construct",
+  "base_properties": {
+    "duration": 300,
+    "effect_duration": 3,
+    "effect_radius": 4
+  },
+  "chargeup": 10,
+  "cooldown": 200,
+  "cost": 40,
+  "element": "ebwizardry:healing",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:point_down",
+  "tier": "ebwizardry:advanced"
+}

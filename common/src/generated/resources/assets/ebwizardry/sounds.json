@@ -36,6 +36,14 @@
     ],
     "subtitle": "subtitles.ebwizardry.block.receptacle.ignite"
   },
+  "entity.ball_lightning.zap": {
+    "sounds": [
+      "ebwizardry:arc1",
+      "ebwizardry:arc2",
+      "ebwizardry:arc3"
+    ],
+    "subtitle": "subtitles.ebwizardry.entity.ball_lightning.zap"
+  },
   "entity.black_hole.ambient": {
     "sounds": [
       "portal/portal"
@@ -122,6 +130,12 @@
       "liquid/lava"
     ],
     "subtitle": "subtitles.ebwizardry.entity.decay.ambient"
+  },
+  "entity.downdraft.impact": {
+    "sounds": [
+      "ebwizardry:shockwave"
+    ],
+    "subtitle": "subtitles.ebwizardry.entity.downdraft.impact"
   },
   "entity.entrapment.ambient": {
     "sounds": [
@@ -339,6 +353,14 @@
       "random/glass3"
     ],
     "subtitle": "subtitles.ebwizardry.entity.ice_lance.smash"
+  },
+  "entity.ice_mirror.shatter": {
+    "sounds": [
+      "random/glass1",
+      "random/glass2",
+      "random/glass3"
+    ],
+    "subtitle": "subtitles.ebwizardry.entity.ice_mirror.shatter"
   },
   "entity.ice_shard.hit": {
     "sounds": [
@@ -1248,6 +1270,12 @@
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
+  "spell.ball_lightning": {
+    "sounds": [
+      "ebwizardry:lightning_ray_start"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
   "spell.banish": {
     "sounds": [
       "mob/endermen/portal",
@@ -1465,6 +1493,14 @@
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
+  "spell.downdraft": {
+    "sounds": [
+      "ebwizardry:zoom1",
+      "ebwizardry:zoom2",
+      "ebwizardry:zoom3"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
   "spell.dragon_fireball": {
     "sounds": [
       "mob/ghast/fireball4"
@@ -1527,6 +1563,12 @@
   "spell.fire_breath.start": {
     "sounds": [
       "ebwizardry:flames_start"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.fire_dash": {
+    "sounds": [
+      "ebwizardry:firebolt"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
@@ -1848,6 +1890,12 @@
   "spell.ice_lance": {
     "sounds": [
       "ebwizardry:ice"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.ice_mirror": {
+    "sounds": [
+      "ebwizardry:freeze"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
@@ -2250,9 +2298,21 @@
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
+  "spell.rewind": {
+    "sounds": [
+      "ebwizardry:spellbind"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
   "spell.ring_of_fire": {
     "sounds": [
       "ebwizardry:combust"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.sanctuary": {
+    "sounds": [
+      "ebwizardry:conjure_large"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
@@ -2355,6 +2415,12 @@
   "spell.snowball": {
     "sounds": [
       "random/bow"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.soul_siphon": {
+    "sounds": [
+      "ebwizardry:dark_aura_start"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },
@@ -2571,6 +2637,19 @@
   "spell.transportation.travel": {
     "sounds": [
       "portal/travel"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.transposition": {
+    "sounds": [
+      "note/hat"
+    ],
+    "subtitle": "subtitles.ebwizardry.spell_casting"
+  },
+  "spell.updraft": {
+    "sounds": [
+      "ebwizardry:whoosh1",
+      "ebwizardry:whoosh2"
     ],
     "subtitle": "subtitles.ebwizardry.spell_casting"
   },

@@ -1,0 +1,28 @@
+{
+  "type": "ebwizardry:utility",
+  "base_properties": {
+    "damage": 4.0,
+    "decoy_lifetime": 100,
+    "effect_duration": 100,
+    "effect_radius": 3,
+    "effect_strength": 1,
+    "mob_trick_chance": 0.75
+  },
+  "chargeup": 10,
+  "cooldown": 200,
+  "cost": 45,
+  "element": "ebwizardry:ice",
+  "enabled": {
+    "book": true,
+    "commands": true,
+    "dispensers": true,
+    "looting": true,
+    "npcs": true,
+    "scroll": true,
+    "trades": true,
+    "treasure": true,
+    "wands": true
+  },
+  "spell_action": "ebwizardry:summon",
+  "tier": "ebwizardry:advanced"
+}

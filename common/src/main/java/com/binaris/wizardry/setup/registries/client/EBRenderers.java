@@ -124,11 +124,14 @@ public final class EBRenderers {
         registerEntityRender(EBEntities.ICE_BARRIER, IceBarrierRenderer::new);
         registerEntityRender(EBEntities.SHIELD, BlankRenderer::new);
         registerEntityRender(EBEntities.WIND_BARRIER, BlankRenderer::new);
+        registerEntityRender(EBEntities.SANCTUARY, BlankRenderer::new);
+        registerEntityRender(EBEntities.BALL_LIGHTNING, BlankRenderer::new);
         registerEntityRender(EBEntities.SPIRIT_WOLF, SpiritWolfRenderer::new);
         registerEntityRender(EBEntities.SPIRIT_HORSE, SpiritHorseRenderer::new);
         registerEntityRender(EBEntities.SPECTRAL_GOLEM, SpectralGolemRenderer::new);
         registerEntityRender(EBEntities.PHOENIX, PhoenixRenderer::new);
         registerEntityRender(EBEntities.DECOY, DecoyRenderer::new);
+        registerEntityRender(EBEntities.ICE_MIRROR, DecoyRenderer::new);
         registerEntityRender(EBEntities.BLACK_HOLE, BlackHoleRenderer::new);
         registerEntityRender(EBEntities.FORCEFIELD, ForcefieldRenderer::new);
         registerEntityRender(EBEntities.STORMCLOUD, BlankRenderer::new);

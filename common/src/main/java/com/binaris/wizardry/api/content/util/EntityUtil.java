@@ -505,6 +505,15 @@ public final class EntityUtil {
         return null;
     }
 
+    /// Whether `entity` would fit in `box` as far as blocks are concerned. Unlike [Level#noCollision(Entity, AABB)],
+    /// other creatures don't count, so it can tell whether an entity could be teleported onto another one.
+    public static boolean fitsBetweenBlocks(Level level, Entity entity, AABB box) {
+        for (var shape : level.getBlockCollisions(entity, box)) {
+            if (!shape.isEmpty()) return false;
+        }
+        return level.getWorldBorder().isWithinBounds(box);
+    }
+
     /// Whether magic cast by `mover` may push or pull `target`. Players can't be moved by other players if the server
     /// doesn't allow it, and never while wearing the amulet of anchoring.
     public static boolean canEntityBeMoved(@Nullable Entity mover, Entity target) {

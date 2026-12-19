@@ -57,7 +57,7 @@ public class Decoy extends Spell {
         Vec3 look = caster.getLookAngle();
 
         if (!level.isClientSide) {
-            var decoy = new com.binaris.wizardry.content.entity.living.Decoy(level, caster, property(DECOY_LIFETIME));
+            var decoy = createDecoy(ctx);
             decoy.moveTo(caster.getX(), caster.getY(), caster.getZ(), caster.getYRot(), caster.getXRot());
             decoy.yHeadRot = caster.yHeadRot;
             decoy.yBodyRot = caster.yBodyRot;
@@ -73,6 +73,11 @@ public class Decoy extends Spell {
         }
 
         caster.push(look.z * splitSpeed, 0, -look.x * splitSpeed);
+    }
+
+    /// Creates the decoy entity (not yet added to the level); subclasses can return their own kind of decoy.
+    protected com.binaris.wizardry.content.entity.living.Decoy createDecoy(CastContext ctx) {
+        return new com.binaris.wizardry.content.entity.living.Decoy(ctx.world(), ctx.caster(), property(DECOY_LIFETIME));
     }
 
     @Override

@@ -230,6 +230,15 @@ public final class Spells {
     public static final Spell WIND_CHARGE;
     public static final Spell WIND_BARRIER;
     public static final Spell WINGS;
+    public static final Spell UPDRAFT;
+    public static final Spell DOWNDRAFT;
+    public static final Spell FIRE_DASH;
+    public static final Spell REWIND;
+    public static final Spell TRANSPOSITION;
+    public static final Spell BALL_LIGHTNING;
+    public static final Spell SANCTUARY;
+    public static final Spell SOUL_SIPHON;
+    public static final Spell ICE_MIRROR;
     public static final Spell FIRESTORM;
     public static final Spell FLAMECATCHER;
     public static final Spell ZOMBIE_APOCALYPSE;
@@ -909,6 +918,39 @@ public final class Spells {
                         .add(BuffSpell.getEffectStrengthProperty(EBMobEffects.WIND_WINGS.get()), 0)
                         .build()
         ));
+
+        UPDRAFT = spell("updraft", Updraft::new);
+
+        DOWNDRAFT = spell("downdraft", Downdraft::new);
+
+        FIRE_DASH = spell("fire_dash", FireDash::new);
+
+        REWIND = spell("rewind", Rewind::new);
+
+        TRANSPOSITION = spell("transposition", Transposition::new);
+
+        BALL_LIGHTNING = spell("ball_lightning", () -> new ProjectileSpell<>(BallLightningEntity::new).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.LIGHTNING, SpellTypes.PROJECTILE, SpellAction.POINT, 30, 0, 80)
+                        .add(DefaultProperties.RANGE, 15f)
+                        .add(DefaultProperties.DAMAGE, 2f)
+                        .add(DefaultProperties.EFFECT_RADIUS, 4)
+                        .add(DefaultProperties.MAX_TARGETS, 3)
+                        .build()
+        ));
+
+        SANCTUARY = spell("sanctuary", () -> new ConstructSpell<>(SanctuaryConstruct::new, false).floor(true).assignProperties(
+                SpellProperties.builder()
+                        .assignBaseProperties(SpellTiers.ADVANCED, Elements.HEALING, SpellTypes.CONSTRUCT, SpellAction.POINT_DOWN, 40, 10, 200)
+                        .add(DefaultProperties.DURATION, 300)
+                        .add(DefaultProperties.EFFECT_RADIUS, 4)
+                        .add(DefaultProperties.EFFECT_DURATION, 3)
+                        .build()
+        ));
+
+        SOUL_SIPHON = spell("soul_siphon", SoulSiphon::new);
+
+        ICE_MIRROR = spell("ice_mirror", IceMirror::new);
 
         FORCEFIELD = spell("forcefield", () -> new ConstructSpell<>(ForcefieldConstruct::new, false).assignProperties(
                 SpellProperties.builder()
