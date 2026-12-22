@@ -13,13 +13,13 @@ public class HailstormConstruct extends ScaledConstructEntity {
 
     public HailstormConstruct(EntityType<?> entityType, Level level) {
         super(entityType, level);
-        this.setBaseSize(4, 5);
+        this.setBaseSize(Spells.HAILSTORM.property(DefaultProperties.EFFECT_RADIUS) * 2, 5);
     }
 
     public HailstormConstruct(Level level) {
         super(EBEntities.HAILSTORM.get(), level);
         this.setLifetime(Spells.HAILSTORM.property(DefaultProperties.DURATION));
-        this.setBaseSize(4, 5);
+        this.setBaseSize(Spells.HAILSTORM.property(DefaultProperties.EFFECT_RADIUS) * 2, 5);
     }
 
     @Override

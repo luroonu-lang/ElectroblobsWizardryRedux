@@ -138,12 +138,10 @@ public abstract class MagicProjectileEntity extends ThrowableProjectile {
     protected void onHitBlock(@NotNull BlockHitResult result) {
         super.onHitBlock(result);
         this.playHitSound(result);
-        if (!this.level().isClientSide) {
-            this.level().broadcastEntityEvent(this, HIT_ENTITY_EVENT_ID);
-        }
 
         // Most spell projectiles die on impact with terrain; override if yours should stick/bounce/pierce instead.
         if (!this.level().isClientSide) {
+            this.level().broadcastEntityEvent(this, HIT_BLOCK_EVENT_ID);
             this.discard();
         }
     }

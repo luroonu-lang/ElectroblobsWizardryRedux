@@ -16,17 +16,19 @@ import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class ArcaneLockSpell extends RaySpell {
     @Override
@@ -34,14 +36,7 @@ public class ArcaneLockSpell extends RaySpell {
         if (!(ctx.caster() instanceof Player player)) return false;
 
         if (!ctx.world().isClientSide) {
-            BlockPos pos = blockHit.getBlockPos();
-
-            if (toggleLock(ctx, pos, player)) {
-                // Handle double chests
-                BlockPos otherHalf = getConnectedChest(ctx.world(), pos);
-                if (otherHalf != null) toggleLock(ctx, otherHalf, player);
-                return true;
-            }
+            return toggleLock(ctx.world(), blockHit.getBlockPos(), player);
         }
 
         return false;
@@ -57,96 +52,78 @@ public class ArcaneLockSpell extends RaySpell {
         return false;
     }
 
-    /**
-     * Checks if a player is allowed to use a block with arcane lock.
-     * Called from the block use event listener.
-     *
-     * @param event The player use block event
-     */
+    /// Stops players from opening containers that somebody else has locked.
     public static void onPlayerUseBlock(EBPlayerUseBlockEvent event) {
-        if (event.getLevel().isClientSide()) return;
-
-        BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
-        if (!(blockEntity instanceof BaseContainerBlockEntity containerBlock)) return;
-
-        ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(containerBlock);
-        if (data == null) return;
-
-        if (!data.isArcaneLocked()) return;
-
-        boolean isOwnerOrAlly = data.getArcaneLockOwnerUUID().equals(event.getPlayer().getUUID()) || AllyDesignation.isPlayerAlly(event.getPlayer(), data.getArcaneLockOwnerUUID());
-        boolean hasPermission = event.getPlayer().hasPermissions(EBServerConfig.OP_PERMISSION_BYPASS_ARCANE_LOCK.get());
-        boolean canCreativeBypass = event.getPlayer().isCreative() && EBServerConfig.CREATIVE_MODE_BYPASS_ARCANE_LOCK.get();
-
-        if (!isOwnerOrAlly && !hasPermission && !canCreativeBypass) {
-            event.getPlayer().displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.not_owning").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            event.setCanceled(true);
-        }
+        if (isLockedFor(event.getPlayer(), event.getLevel(), event.getPos())) event.setCanceled(true);
     }
 
-    /**
-     * Checks if a player is allowed to break a block with arcane lock.
-     * Called from the block break event listener.
-     *
-     * @param event The player break block event
-     */
+    /// Stops players from breaking containers that somebody else has locked.
     public static void onPlayerBreakBlock(EBPlayerBreakBlockEvent event) {
-        if (event.getLevel().isClientSide()) return;
-
-        BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
-        if (!(blockEntity instanceof BaseContainerBlockEntity containerBlock)) return;
-
-        ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(containerBlock);
-        if (data == null) return;
-
-        if (!data.isArcaneLocked()) return;
-
-        boolean isOwnerOrAlly = data.getArcaneLockOwnerUUID().equals(event.getPlayer().getUUID()) || AllyDesignation.isPlayerAlly(event.getPlayer(), data.getArcaneLockOwnerUUID());
-        boolean hasPermission = event.getPlayer().hasPermissions(EBServerConfig.OP_PERMISSION_BYPASS_ARCANE_LOCK.get());
-        boolean canCreativeBypass = event.getPlayer().isCreative() && EBServerConfig.CREATIVE_MODE_BYPASS_ARCANE_LOCK.get();
-
-        if (!isOwnerOrAlly && !hasPermission && !canCreativeBypass) {
-            event.getPlayer().displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.not_owning").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            event.setCanceled(true);
-        }
+        if (isLockedFor(event.getPlayer(), event.getLevel(), event.getPos())) event.setCanceled(true);
     }
 
-    private boolean toggleLock(CastContext ctx, BlockPos pos, Player player) {
-        BlockEntity blockEntity = ctx.world().getBlockEntity(pos);
-        if (!(blockEntity instanceof BaseContainerBlockEntity containerBlock)) return false;
+    /// Checks whether the container at the given position, or the other half of a double chest, is locked and the player
+    /// can't bypass the lock, and tells the player if so. Only the server decides.
+    private static boolean isLockedFor(Player player, Level level, BlockPos pos) {
+        if (level.isClientSide) return false;
+        BlockPos otherHalf = getConnectedChest(level, pos);
+        if (canOpen(player, level, pos) && (otherHalf == null || canOpen(player, level, otherHalf))) return false;
 
-        ArcaneLockData data = Services.OBJECT_DATA.getArcaneLockData(containerBlock);
+        player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.not_owning").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        return true;
+    }
+
+    private static boolean canOpen(Player player, Level level, BlockPos pos) {
+        ArcaneLockData data = getLockData(level, pos);
+        if (data == null || !data.isArcaneLocked() || player.getUUID().equals(data.getArcaneLockOwnerUUID())) return true;
+        if (player.hasPermissions(EBServerConfig.OP_PERMISSION_BYPASS_ARCANE_LOCK.get())) return true;
+        if (player.isCreative() && EBServerConfig.CREATIVE_MODE_BYPASS_ARCANE_LOCK.get()) return true;
+
+        // It's the owner who decides who their allies are. Their ally list is only available while they're online.
+        Player owner = level.getPlayerByUUID(data.getArcaneLockOwnerUUID());
+        return owner != null && AllyDesignation.isPlayerAlly(owner, player);
+    }
+
+    private static boolean toggleLock(Level level, BlockPos pos, Player player) {
+        ArcaneLockData data = getLockData(level, pos);
         if (data == null) return false;
 
-        if (data.isArcaneLocked()) {
-            if (data.getArcaneLockOwnerUUID().equals(player.getUUID())) {
-                // Unlocking
-                data.setArcaneLockOwner(null);
-                player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.unlocking").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-                return true;
-            } else {
-                player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.not_owning").withStyle(this.getElement().getColor()), true);
-                return false;
-            }
-        } else {
-            // Locking
-            data.setArcaneLockOwner(player.getUUID().toString());
-            blockEntity.setChanged();
-            ctx.world().sendBlockUpdated(pos, ctx.world().getBlockState(pos), ctx.world().getBlockState(pos), 3);
-            player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.locking").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-            return true;
+        BlockPos otherHalf = getConnectedChest(level, pos);
+        ArcaneLockData otherData = otherHalf == null ? null : getLockData(level, otherHalf);
+
+        if (isOwnedByOther(data, player) || (otherData != null && isOwnedByOther(otherData, player))) {
+            player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock.not_owning").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            return false;
         }
+
+        boolean lock = !data.isArcaneLocked();
+        setLocked(level, pos, data, lock ? player : null);
+        if (otherData != null) setLocked(level, otherHalf, otherData, lock ? player : null);
+
+        player.displayClientMessage(Component.translatable("spell.ebwizardry.arcane_lock." + (lock ? "locking" : "unlocking"))
+                .withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        return true;
     }
 
-    private static BlockPos getConnectedChest(Level level, BlockPos pos) {
-        if (!(level.getBlockState(pos).getBlock() instanceof ChestBlock chest)) return null;
+    private static boolean isOwnedByOther(ArcaneLockData data, Player player) {
+        return data.isArcaneLocked() && !player.getUUID().equals(data.getArcaneLockOwnerUUID());
+    }
 
-        for (Direction direction : Direction.Plane.HORIZONTAL) {
-            BlockPos pos1 = pos.offset(direction.getNormal());
-            if (level.getBlockState(pos1).getBlock() == chest) return pos1;
-        }
+    private static void setLocked(Level level, BlockPos pos, ArcaneLockData data, @Nullable Player owner) {
+        data.setArcaneLockOwner(owner == null ? null : owner.getStringUUID());
+        BlockState state = level.getBlockState(pos);
+        level.blockEntityChanged(pos);
+        level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+    }
 
-        return null;
+    private static @Nullable ArcaneLockData getLockData(Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof BaseContainerBlockEntity container ? Services.OBJECT_DATA.getArcaneLockData(container) : null;
+    }
+
+    private static @Nullable BlockPos getConnectedChest(Level level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof ChestBlock) || state.getValue(ChestBlock.TYPE) == ChestType.SINGLE) return null;
+        return pos.relative(ChestBlock.getConnectedDirection(state));
     }
 
     @Override

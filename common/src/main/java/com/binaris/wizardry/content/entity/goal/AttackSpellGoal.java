@@ -128,8 +128,6 @@ public class AttackSpellGoal<T extends Mob & ISpellCaster> extends Goal {
                 this.cooldown = attacker.getContinuousSpell().getCooldown() + this.baseCooldown;
                 setContinuousSpellAndNotify(Spells.NONE, new SpellModifiers());
                 attacker.setSpellCounter(0);
-                return;
-
             } else if (currentTick == 1) {
                 WizardryEventBus.fireEvent(new SpellCastEvent.Post(SpellCastEvent.Sources.NPC, attacker.getContinuousSpell(), ctx));
             }

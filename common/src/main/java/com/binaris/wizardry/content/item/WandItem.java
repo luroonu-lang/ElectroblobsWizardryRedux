@@ -332,7 +332,7 @@ public class WandItem extends Item implements ICastItem, IManaItem, IWorkbenchIt
             CastItemDataHelper.setProgression(wand, newProgression);
 
             if (player != null) {
-                Services.OBJECT_DATA.getWizardData(player).setTierReached(tier);
+                Services.OBJECT_DATA.getWizardData(player).setTierReached(nextTier);
             }
 
             ItemStack newWand = new ItemStack(RegistryUtils.getWand(nextTier, element));

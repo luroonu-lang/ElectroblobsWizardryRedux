@@ -89,9 +89,10 @@ public final class AllyDesignation {
         if (attacker instanceof OwnableEntity ownable && !isValidTarget(ownable.getOwner(), target)) return false;
         if (EBServerConfig.PASSIVE_MOBS_ARE_ALLIES.get() && target.getType().getCategory().isFriendly()) return false;
 
-        if (target instanceof OwnableEntity ownable) {
+        // Untamed creatures are ownable too, but there is nobody to be friendly with. The owner is null while offline.
+        if (target instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null) {
             Entity owner = ownable.getOwner();
-            if (owner == attacker || (attacker instanceof LivingEntity living && living.getLastAttacker() != owner)) {
+            if (owner == null || owner == attacker || (attacker instanceof LivingEntity living && living.getLastAttacker() != owner)) {
                 return false;
             }
         }

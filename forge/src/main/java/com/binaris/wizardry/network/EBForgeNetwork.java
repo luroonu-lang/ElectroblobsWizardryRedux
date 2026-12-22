@@ -3,7 +3,6 @@ package com.binaris.wizardry.network;
 import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.client.ClientPacketHandler;
 import com.binaris.wizardry.core.networking.abst.Message;
-import com.binaris.wizardry.core.networking.c2s.BlockUsePacketC2S;
 import com.binaris.wizardry.core.networking.c2s.ControlInputPacketC2S;
 import com.binaris.wizardry.core.networking.c2s.LecternSpellPacketC2S;
 import com.binaris.wizardry.core.networking.c2s.RequestPlayerDataSyncC2S;
@@ -22,15 +21,13 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Function;
 
 public class EBForgeNetwork {
-    private static final String version = "1.0";
+    private static final String version = "1.1";
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
             WizardryMainMod.location("main_channel"), () -> version, version::equals, version::equals);
 
     private static int index = 0;
 
     public static void registerMessages() {
-        register(TestParticlePacketS2C.class, TestParticlePacketS2C::new, NetworkDirection.PLAY_TO_CLIENT);
-        register(BlockUsePacketC2S.class, BlockUsePacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
         register(ControlInputPacketC2S.class, ControlInputPacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
         register(SpellAccessPacketC2S.class, SpellAccessPacketC2S::new, NetworkDirection.PLAY_TO_SERVER);
         register(SpellGlyphPacketS2C.class, SpellGlyphPacketS2C::new, NetworkDirection.PLAY_TO_CLIENT);

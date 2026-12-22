@@ -22,11 +22,8 @@ public class RobeArmorModel<T extends LivingEntity> extends HumanoidModel<T> {
     public final ModelPart armorHead;
     public final ModelPart robe;
 
-    private boolean showHeadWithBody;
-
-    public RobeArmorModel(ModelPart root, boolean showHeadWithBody) {
+    public RobeArmorModel(ModelPart root) {
         super(root);
-        this.showHeadWithBody = showHeadWithBody;
         this.armorBody = root.getChild("body");
         this.robe = this.armorBody.getChild("robe");
         this.left_shoe = root.getChild("left_shoe");

@@ -46,7 +46,6 @@ public class LightningSigilConstruct extends ScaledConstructEntity {
 
             Vec3 originalVec = target.getDeltaMovement();
 
-            // Inline damage check to avoid extra local variable
             if (!MagicDamageSource.causeMagicDamage(this, target,
                     Spells.LIGHTNING_SIGIL.property(DefaultProperties.DAMAGE) * damageMultiplier,
                     EBDamageSources.SHOCK)) continue;
@@ -54,7 +53,7 @@ public class LightningSigilConstruct extends ScaledConstructEntity {
             playSound(EBSounds.ENTITY_LIGHTNING_SIGIL_TRIGGER.get(), 1.0f, 1.0f);
             target.setDeltaMovement(originalVec);
 
-            double seekerRange = Spells.LIGHTNING_SIGIL.property(DefaultProperties.RANGE);
+            double seekerRange = Spells.LIGHTNING_SIGIL.property(SECOND_RANGE);
             List<LivingEntity> secondaryTargets = EntityUtil.getLivingWithinRadius(seekerRange, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(), level());
             int maxTargets = Spells.LIGHTNING_SIGIL.property(DefaultProperties.MAX_TARGETS);
             int hitCount = 0;
@@ -63,22 +62,19 @@ public class LightningSigilConstruct extends ScaledConstructEntity {
                 if (secondary == target || !isValidTarget(secondary)) continue;
                 hitCount++;
 
-                if (level().isClientSide) {
-                    ParticleBuilder.create(EBParticles.LIGHTNING).entity(target)
-                            .pos(0, target.getBbHeight() / 2, 0).target(secondary)
-                            .spawn(level());
-                    ParticleBuilder.spawnShockParticles(level(),
-                            secondary.getX(), secondary.getY() + secondary.getBbHeight() / 2, secondary.getZ());
-                } else {
-                    secondary.playSound(EBSounds.ENTITY_LIGHTNING_SIGIL_TRIGGER.get(),
-                            1.0F, level().random.nextFloat() * 0.4F + 1.5F);
-
-                    secondary.hurt(MagicDamageSource.causeIndirectMagicDamage(this, getCaster(), EBDamageSources.SHOCK),
-                            Spells.LIGHTNING_SIGIL.property(DefaultProperties.DAMAGE) * damageMultiplier);
-                }
+                // Sent from here because creatures are only ever hurt on the server, so clients can't tell when it triggers
+                ParticleBuilder.create(EBParticles.LIGHTNING).entity(target)
+                        .pos(0, target.getBbHeight() / 2, 0).target(secondary)
+                        .allowServer(true).spawn(level());
+                secondary.playSound(EBSounds.ENTITY_LIGHTNING_SIGIL_TRIGGER.get(),
+                        1.0F, level().random.nextFloat() * 0.4F + 1.5F);
+                secondary.hurt(MagicDamageSource.causeIndirectMagicDamage(this, getCaster(), EBDamageSources.SHOCK),
+                        Spells.LIGHTNING_SIGIL.property(DefaultProperties.DAMAGE) * damageMultiplier);
             }
 
-            if (!level().isClientSide) this.discard();
+            // The trap is destroyed once triggered
+            this.discard();
+            return;
         }
 
         if (level().isClientSide && random.nextInt(15) == 0) {

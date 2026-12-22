@@ -34,8 +34,7 @@ public class SpellTier {
     /// same relative weights for each. For example, if the array contains APPRENTICE and MASTER, then the weighting will
     /// become: Apprentice 83.3%, Master 16.7%.
     public static SpellTier getWeightedRandomTier(RandomSource random, SpellTier... tiers) {
-        // TODO
-        //if(tiers.length == 0) tiers = values();
+        if (tiers.length == 0) tiers = Services.REGISTRY_UTIL.getTiers().toArray(new SpellTier[0]);
 
         int totalWeight = 0;
 

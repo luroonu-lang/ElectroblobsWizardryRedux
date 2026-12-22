@@ -52,7 +52,6 @@ public class MinionSpell<T extends Mob> extends Spell {
     /// Tag whether the minion should search for nearby targets or not
     private boolean searchNearbyTargets = true;
 
-
     public MinionSpell(Function<Level, T> minionFactory) {
         this.minionFactory = minionFactory;
     }
@@ -142,10 +141,13 @@ public class MinionSpell<T extends Mob> extends Spell {
             for (int i = 0; i < property(DefaultProperties.MINION_COUNT); i++) {
                 T minion = minionFactory.apply(ctx.world());
                 minion.setPos(ctx.pos().getX() + 0.5, ctx.pos().getY(), ctx.pos().getZ() + 0.5);
-                setLifetime(minion, (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.MINION_LIFETIME).floatValue())));
-                this.addMinionExtras(minion, ctx, i);
 
                 MinionData data = Services.OBJECT_DATA.getMinionData(minion);
+                data.setSummoned(true); // Otherwise it would never vanish
+                setLifetime(minion, (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.MINION_LIFETIME).floatValue())));
+                minion.setCanPickUpLoot(false);
+                this.addMinionExtras(minion, ctx, i);
+
                 if (WizardryEventBus.fireEvent(new MinionSummonEvent.Pre(minion, data, this, ctx.caster(), ctx))) continue;
 
                 ctx.world().addFreshEntity(minion);
@@ -190,10 +192,8 @@ public class MinionSpell<T extends Mob> extends Spell {
                 }
             }
 
-
             T minion = createMinion(ctx.world(), ctx.caster(), ctx.modifiers());
             minion.setCustomName(Component.translatable("entity.ebwizardry.minion_name", ctx.caster().getDisplayName(), minion.getDisplayName()));
-
 
             MinionData data = Services.OBJECT_DATA.getMinionData(minion);
             minion.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);

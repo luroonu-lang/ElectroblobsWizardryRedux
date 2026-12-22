@@ -22,7 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -92,11 +91,13 @@ public class IceChargeEntity extends BombEntity {
     }
 
     protected void extraEffects() {
+        if (level().isClientSide) return;
+
         double radius = 3 * blastMultiplier;
         List<LivingEntity> targets = EntityUtil.getLivingEntitiesInRange(level(), this.getX(), this.getY(), this.getZ(), radius);
 
         for (LivingEntity target : targets) {
-            if (this.isValidTarget(target) && !level().isClientSide) {
+            if (this.isValidTarget(target)) {
                 target.addEffect(new MobEffectInstance(EBMobEffects.FROST.get(),
                         Spells.ICE_CHARGE.property(DefaultProperties.EFFECT_DURATION),
                         Spells.ICE_CHARGE.property(DefaultProperties.EFFECT_STRENGTH)));
@@ -112,11 +113,13 @@ public class IceChargeEntity extends BombEntity {
             iceShard.setPos(this.getX() + dx, this.getY() + dy, this.getZ() + dz);
             iceShard.setDeltaMovement(dx * 1.5, dy * 1.5, dz * 1.5);
             iceShard.setOwner(this.getOwner());
+            iceShard.damageMultiplier = this.damageMultiplier;
             level().addFreshEntity(iceShard);
         }
     }
 
     private void freezeNearbyBlocks() {
+        if (!(this.getOwner() instanceof LivingEntity owner)) return;
         Level level = this.level();
         BlockPos basePos = BlockPos.containing(position());
 
@@ -127,11 +130,15 @@ public class IceChargeEntity extends BombEntity {
 
                 if (y == null) continue;
                 pos = new BlockPos(pos.getX(), y, pos.getZ());
+                if (!BlockUtil.canPlaceBlock(owner, level, pos)) continue;
                 double dist = Math.sqrt(this.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()));
 
                 if (random.nextInt((int) dist * 2 + 1) >= 1 || !(dist < 2)) continue;
-                BlockState belowState = level.getBlockState(pos.below());
-                level.setBlock(pos, belowState.getBlock() == Blocks.WATER ? Blocks.ICE.defaultBlockState() : Blocks.SNOW.defaultBlockState(), 3);
+                if (level.getBlockState(pos.below()).is(Blocks.WATER)) {
+                    level.setBlock(pos.below(), Blocks.ICE.defaultBlockState(), 3);
+                } else if (level.isEmptyBlock(pos)) {
+                    level.setBlock(pos, Blocks.SNOW.defaultBlockState(), 3);
+                }
             }
         }
     }

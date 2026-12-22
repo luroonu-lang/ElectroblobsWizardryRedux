@@ -22,7 +22,6 @@ public class DecayConstruct extends ScaledConstructEntity {
 
     public DecayConstruct(Level world) {
         this(EBEntities.DECAY.get(), world);
-        this.setBaseSize(2, 0.2F);
     }
 
     public DecayConstruct(EntityType<?> entityType, Level world) {

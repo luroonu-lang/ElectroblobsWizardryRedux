@@ -68,9 +68,7 @@ public class IceBarrierConstruct extends ScaledConstructEntity {
 
             if (lifetime - this.tickCount < 20) {
                 extensionSpeed = -0.01 * (this.tickCount - (lifetime - 20)) * sizeMultiplier;
-            } else if (tickCount > 3 + delay) {
-                extensionSpeed = 0;
-            } else if (tickCount > delay) {
+            } else if (tickCount > delay && tickCount <= delay + 3) {
                 extensionSpeed = 0.5 * sizeMultiplier;
             }
 

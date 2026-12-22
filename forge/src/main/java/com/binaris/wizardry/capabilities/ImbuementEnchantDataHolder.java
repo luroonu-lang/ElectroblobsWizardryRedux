@@ -33,9 +33,7 @@ public class ImbuementEnchantDataHolder implements INBTSerializable<CompoundTag>
     public void addImbuement(Enchantment enchant, long expireTime) {
         ResourceLocation enchantKey = ForgeRegistries.ENCHANTMENTS.getKey(enchant);
         if (enchantKey == null) return;
-        String enchantId = enchantKey.toString();
-
-        if (!tag.contains(enchantId)) tag.putLong(enchantId, expireTime);
+        tag.putLong(enchantKey.toString(), expireTime);
     }
 
     @Override
@@ -43,13 +41,8 @@ public class ImbuementEnchantDataHolder implements INBTSerializable<CompoundTag>
         Map<ResourceLocation, Long> result = new HashMap<>();
 
         tag.getAllKeys().forEach(key -> {
-            try {
-                ResourceLocation enchantId = ResourceLocation.tryParse(key);
-                long expireTime = tag.getLong(key);
-                result.put(enchantId, expireTime);
-            } catch (Exception e) {
-                // Ignore invalid keys
-            }
+            ResourceLocation enchantId = ResourceLocation.tryParse(key);
+            if (enchantId != null) result.put(enchantId, tag.getLong(key));
         });
 
         return result;
@@ -59,10 +52,7 @@ public class ImbuementEnchantDataHolder implements INBTSerializable<CompoundTag>
     public void removeImbuement(Enchantment enchant) {
         ResourceLocation enchantKey = ForgeRegistries.ENCHANTMENTS.getKey(enchant);
         if (enchantKey == null) return;
-        String enchantId = enchantKey.toString();
-
-        if (tag.contains(enchantId))
-            tag.remove(enchantId);
+        tag.remove(enchantKey.toString());
     }
 
     @Override

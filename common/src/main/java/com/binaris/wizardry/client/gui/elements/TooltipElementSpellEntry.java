@@ -96,9 +96,6 @@ public class TooltipElementSpellEntry extends TooltipElementText {
     @Override
     protected void drawForeground(GuiGraphics guiGraphics, int x, int y, ItemStack stack, int mouseX, int mouseY) {
         x += 11;
-        int color = getColour(stack);
-        if (color == 0) getText(stack).getStyle().getColor();
-        guiGraphics.drawString(getFontRenderer(stack), getText(stack), x, y, color);
-
+        guiGraphics.drawString(getFontRenderer(stack), getText(stack), x, y, getColour(stack));
     }
 }

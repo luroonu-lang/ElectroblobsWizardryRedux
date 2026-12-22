@@ -22,7 +22,6 @@ import org.jetbrains.annotations.NotNull;
 public class FontOfMana extends AreaEffectSpell {
 
     public FontOfMana() {
-        super();
         this.targetAllies(true);
         this.alwaysSucceed(true);
         this.particleDensity(1.25f);
@@ -35,11 +34,7 @@ public class FontOfMana extends AreaEffectSpell {
         int duration = (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION)));
         int strength = (int) (property(DefaultProperties.EFFECT_STRENGTH) + (ctx.modifiers().getFactor(SpellModifiers.POTENCY) - 1.0f) * 2f);
 
-        // Apply the new Font of Mana mob effect
-        if (EBMobEffects.FONT_OF_MANA.get() != null) {
-            if (!ctx.world().isClientSide)
-                target.addEffect(new MobEffectInstance(EBMobEffects.FONT_OF_MANA.get(), duration, strength));
-        }
+        if (!ctx.world().isClientSide) target.addEffect(new MobEffectInstance(EBMobEffects.FONT_OF_MANA.get(), duration, strength));
         return true;
     }
 

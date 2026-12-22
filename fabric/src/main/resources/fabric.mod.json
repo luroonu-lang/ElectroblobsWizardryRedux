@@ -32,7 +32,8 @@
       "com.binaris.wizardry.gametest.SpellSmokeTest",
       "com.binaris.wizardry.gametest.WindSpellsTest",
       "com.binaris.wizardry.gametest.PossessionTest",
-      "com.binaris.wizardry.gametest.NewSpellsTest"
+      "com.binaris.wizardry.gametest.NewSpellsTest",
+      "com.binaris.wizardry.gametest.GameplayRulesTest"
     ]
   },
   "mixins": [

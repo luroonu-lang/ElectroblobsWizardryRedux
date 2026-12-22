@@ -34,7 +34,7 @@ public class CurseOfEnfeeblement extends RaySpell {
             if (ctx.world().isClientSide) return true;
             target.addEffect(new MobEffectInstance(EBMobEffects.CURSE_OF_ENFEEBLEMENT.get(),
                     Integer.MAX_VALUE, this.property(DefaultProperties.EFFECT_STRENGTH)
-                    * BuffSpell.getStandardBonusAmplifier(ctx.modifiers().getFactor(SpellModifiers.POTENCY))));
+                    + BuffSpell.getStandardBonusAmplifier(ctx.modifiers().getFactor(SpellModifiers.POTENCY))));
 
             DamageSource source = ctx.caster() != null ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.WITHER)
                     : target.damageSources().wither();

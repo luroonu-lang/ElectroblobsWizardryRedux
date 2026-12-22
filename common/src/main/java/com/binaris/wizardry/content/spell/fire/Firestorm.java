@@ -67,8 +67,8 @@ public class Firestorm extends AreaEffectSpell {
 
         for (int i = -(int) radius; i <= (int) radius; i++) {
             for (int j = -(int) radius; j <= (int) radius; j++) {
-                BlockPos pos = new BlockPos((int) origin.x(), (int) origin.y(), (int) origin.z()).offset(i, 0, j);
-                Integer y = BlockUtil.getNearestSurface(ctx.world(), new BlockPos(pos), Direction.UP, (int) radius, true, BlockUtil.SurfaceCriteria.NOT_AIR_TO_AIR);
+                BlockPos pos = BlockPos.containing(origin).offset(i, 0, j);
+                Integer y = BlockUtil.getNearestSurface(ctx.world(), pos, Direction.UP, (int) radius, true, BlockUtil.SurfaceCriteria.NOT_AIR_TO_AIR);
 
                 if (y != null) {
                     pos = new BlockPos(pos.getX(), y, pos.getZ());

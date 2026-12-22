@@ -9,7 +9,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 
 /// Encapsulate all the work and info needed to cast spells in the mod, this contains 3 subclasses
@@ -77,15 +76,10 @@ public abstract class SoundLoopSpell extends SoundLoop {
 
     /// Sound loop from a spell cast by a dispenser
     public static class SoundLoopSpellDispenser extends SoundLoopSpellLocation {
-        private final DispenserBlockEntity source;
-
         public SoundLoopSpellDispenser(SoundEvent start, SoundEvent loop, SoundEvent end, Spell spell, Level world, double x, double y, double z, float sndVolume, float sndPitch) {
             super(start, loop, end, spell, x, y, z, sndVolume, sndPitch);
 
-            BlockEntity tileentity = world.getBlockEntity(BlockPos.containing(x, y, z));
-
-            if (tileentity instanceof DispenserBlockEntity) this.source = (DispenserBlockEntity) tileentity;
-            else
+            if (!(world.getBlockEntity(BlockPos.containing(x, y, z)) instanceof DispenserBlockEntity))
                 throw new NullPointerException(String.format("Playing continuous spell sound: no dispenser found at %s, %s, %s", x, y, z));
         }
 

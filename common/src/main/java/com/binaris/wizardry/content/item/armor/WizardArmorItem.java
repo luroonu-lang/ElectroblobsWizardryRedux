@@ -125,7 +125,7 @@ public class WizardArmorItem extends ArmorItem implements IManaItem, ICustomDama
     }
 
     public static void onSpellPreCast(SpellCastEvent.Pre event) {
-        if (event.getCaster() == null || !(event.getCaster() instanceof Player player)) return;
+        if (!(event.getCaster() instanceof Player player)) return;
         SpellModifiers armourModifiers = new SpellModifiers();
         collectArmorModifiers(player, event.getSpell(), armourModifiers);
         event.getModifiers().combine(armourModifiers);

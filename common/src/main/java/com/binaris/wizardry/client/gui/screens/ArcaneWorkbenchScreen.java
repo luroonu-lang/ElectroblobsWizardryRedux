@@ -148,7 +148,7 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
 
         this.tooltipElements.add(new TooltipElementProgressionBar(imageHeight, LINE_SPACING_WIDE));
         this.tooltipElements.add(new TooltipElementSpellList(LINE_SPACING_WIDE, generateSpellEntries()));
-        this.tooltipElements.add(new TooltipElementUpgradeList(this, LINE_SPACING_WIDE));
+        this.tooltipElements.add(new TooltipElementUpgradeList(LINE_SPACING_WIDE));
 
         int panelLeft = this.leftPos - BOOKSHELF_UI_WIDTH;
 

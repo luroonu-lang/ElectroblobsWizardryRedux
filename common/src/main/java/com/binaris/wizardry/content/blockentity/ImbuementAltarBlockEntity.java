@@ -203,7 +203,7 @@ public class ImbuementAltarBlockEntity extends BlockEntity {
         nbt.put("item", itemTag);
         nbt.putInt("imbuementTimer", imbuementTimer);
         if (element != null) nbt.putString("element", Services.REGISTRY_UTIL.getElement(element).toString());
-        if (lastUser != null) nbt.putUUID("lastUser", lastUser.getUUID());
+        if (lastUserUUID != null) nbt.putUUID("lastUser", lastUserUUID);
     }
 
     @Override
@@ -243,7 +243,7 @@ public class ImbuementAltarBlockEntity extends BlockEntity {
 
     public void setLastUser(Player player) {
         this.lastUser = player;
-        if (player != null) this.lastUserUUID = player.getUUID();
+        this.lastUserUUID = player == null ? null : player.getUUID();
     }
 
     public UUID getLastUserUUID() {

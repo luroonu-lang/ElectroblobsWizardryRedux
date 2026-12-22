@@ -151,10 +151,7 @@ public class ReceptacleBlock extends Block implements EntityBlock {
     public @Nullable BlockPos findAltar(@NotNull Level level, @NotNull BlockPos pos) {
         for (int i = 0; i < 4; i++) {
             BlockPos position = pos.relative(BlockUtil.getHorizontals()[i]);
-            BlockEntity te = level.getBlockEntity(position);
-            if (te instanceof ImbuementAltarBlockEntity altar) {
-                return position;
-            }
+            if (level.getBlockEntity(position) instanceof ImbuementAltarBlockEntity) return position;
         }
         return null;
     }

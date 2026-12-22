@@ -62,7 +62,7 @@ public class BlankScrollItem extends Item implements IWorkbenchItem {
     }
 
     private boolean hasEnoughMana(int crystalCount, int manaPerCrystal, int requiredMana) {
-        return crystalCount * manaPerCrystal > requiredMana;
+        return crystalCount * manaPerCrystal >= requiredMana;
     }
 
     private void consumeCrystalsAndCreateScroll(Slot crystals, Slot centre, Spell spell, int cost, int manaPerCrystal) {

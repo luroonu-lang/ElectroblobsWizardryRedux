@@ -54,7 +54,7 @@ public class SmokeBombEntity extends BombEntity {
 
     @Override
     public float getDamage(@NotNull EntityHitResult hitResult) {
-        return Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_STRENGTH);
+        return 0;
     }
 
     @Override
@@ -69,13 +69,12 @@ public class SmokeBombEntity extends BombEntity {
     }
 
     protected void splashEffect() {
-        List<LivingEntity> livingEntities = EntityUtil.getLivingEntitiesInRange(this.level(), this.getX(), this.getY(), this.getZ(), Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_RADIUS));
+        List<LivingEntity> livingEntities = EntityUtil.getLivingEntitiesInRange(this.level(), this.getX(), this.getY(), this.getZ(), Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_RADIUS) * blastMultiplier);
 
         for (LivingEntity entity : livingEntities) {
             if (this.isValidTarget(entity)) {
                 entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,
-                        Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_DURATION),
-                        Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_STRENGTH)));
+                        Spells.SMOKE_BOMB.property(DefaultProperties.EFFECT_DURATION)));
             }
         }
     }

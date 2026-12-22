@@ -64,13 +64,12 @@ public class WizardDataHolder implements INBTSerializable<CompoundTag>, WizardDa
 
     @Override
     public boolean hasReachedTier(SpellTier tier) {
-        return tier.getLevel() >= maxTierReached.getLevel();
+        return tier.getLevel() <= maxTierReached.getLevel();
     }
 
     @Override
     public boolean toggleAlly(Player friend) {
-        if (this.isPlayerAlly(friend)) {
-            this.allies.remove(friend.getUUID());
+        if (this.allies.remove(friend.getUUID())) {
             this.allyNames.remove(friend.getDisplayName().getString());
             sync();
             return false;
@@ -80,20 +79,19 @@ public class WizardDataHolder implements INBTSerializable<CompoundTag>, WizardDa
         this.allyNames.add(friend.getDisplayName().getString());
         sync();
         return true;
-
     }
 
     @Override
     public boolean isPlayerAlly(Player ally) {
-        return this.allies.contains(ally.getUUID()) || (provider != null && provider.getTeam() != null &&
-                provider.getTeam().getPlayers().contains(ally.getDisplayName().getString()));
+        return this.allies.contains(ally.getUUID()) || provider.isAlliedTo(ally);
     }
 
     @Override
     public boolean isPlayerAlly(UUID playerUUID) {
+        if (playerUUID == null) return false;
         if (this.allies.contains(playerUUID)) return true;
-        if (provider == null || provider.getTeam() == null) return false;
-        return provider.getTeam().getPlayers().stream().anyMatch(allyNames::contains);
+        Player player = provider.level().getPlayerByUUID(playerUUID); // Teams can only be checked for online players
+        return player != null && isPlayerAlly(player);
     }
 
     @Override

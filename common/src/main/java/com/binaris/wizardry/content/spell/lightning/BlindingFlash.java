@@ -24,11 +24,8 @@ public class BlindingFlash extends AreaEffectSpell {
 
     @Override
     protected boolean affectEntity(CastContext ctx, Vec3 origin, LivingEntity target, int targetCount) {
-        if (target instanceof LivingEntity) {
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,
-                    (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))), 0));
-        }
-
+        target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,
+                (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))), 0));
         return true;
     }
 

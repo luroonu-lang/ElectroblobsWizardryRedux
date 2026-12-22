@@ -24,11 +24,10 @@ public abstract class BombEntity extends MagicItemProjectileEntity {
         super(entityType, livingEntity, level);
     }
 
-
     @Override
     public void load(@NotNull CompoundTag tag) {
         super.load(tag);
-        blastMultiplier = tag.getFloat("blastMultiplier");
+        if (tag.contains("blastMultiplier")) blastMultiplier = tag.getFloat("blastMultiplier");
     }
 
     @Override

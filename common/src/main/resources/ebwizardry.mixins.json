@@ -21,7 +21,6 @@
     "PersistentEntitySectionManagerMixin",
     "PlayerMixin",
     "PlayerAdvancementsMixin",
-    "ReloadCommandMixin",
     "ServerGamePacketListenerMixin",
     "ServerEntityMixin",
     "ServerLevelMixin",

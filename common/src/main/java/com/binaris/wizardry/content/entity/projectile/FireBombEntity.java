@@ -53,7 +53,7 @@ public class FireBombEntity extends BombEntity {
 
     @Override
     public float getDamage(@NotNull EntityHitResult hitResult) {
-        return Spells.FIREBOMB.property(DefaultProperties.DAMAGE);
+        return Spells.FIREBOMB.property(DefaultProperties.DIRECT_DAMAGE);
     }
 
     @Override
@@ -62,11 +62,11 @@ public class FireBombEntity extends BombEntity {
     }
 
     public void splashEffect() {
-        List<LivingEntity> livingEntities = EntityUtil.getLivingEntitiesInRange(level(), getX(), getY(), getZ(), Spells.FIREBOMB.property(DefaultProperties.EFFECT_RADIUS));
+        List<LivingEntity> livingEntities = EntityUtil.getLivingEntitiesInRange(level(), getX(), getY(), getZ(), Spells.FIREBOMB.property(DefaultProperties.EFFECT_RADIUS) * blastMultiplier);
 
         for (LivingEntity entity : livingEntities) {
             if (!isValidTarget(entity)) continue;
-            MagicDamageSource.causeMagicDamage(this, entity, Spells.FIREBOMB.property(DefaultProperties.SPLASH_DAMAGE) * blastMultiplier, EBDamageSources.FIRE);
+            MagicDamageSource.causeMagicDamage(this, entity, Spells.FIREBOMB.property(DefaultProperties.SPLASH_DAMAGE) * damageMultiplier, EBDamageSources.FIRE);
             entity.setSecondsOnFire(Spells.FIREBOMB.property(DefaultProperties.EFFECT_DURATION));
         }
     }

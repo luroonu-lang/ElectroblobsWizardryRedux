@@ -39,30 +39,25 @@ public class SparkBombEntity extends BombEntity {
     protected void splashEffect() {
         if (level().isClientSide) return;
 
-        double range = Spells.SPARK_BOMB.property(DefaultProperties.EFFECT_RADIUS);
-        List<LivingEntity> targets = EntityUtil.getLivingWithinRadius(range, getX(), getY(), getZ(), level());
-
-        for(int i = 0; i < Math.min(targets.size(), Spells.SPARK_BOMB.property(DefaultProperties.MAX_TARGETS)); i++){
-            if (!this.isValidTarget(targets.get(i))) continue;
-
-            LivingEntity target = targets.get(i);
-
+        for (LivingEntity target : getChainTargets()) {
             target.playSound(EBSounds.ENTITY_SPARK_BOMB_CHAIN.get(), 1.0F, random.nextFloat() * 0.4F + 1.5F);
-            MagicDamageSource.causeMagicDamage(this, target, Spells.SPARK_BOMB.property(DefaultProperties.SPLASH_DAMAGE), EBDamageSources.SHOCK);
+            MagicDamageSource.causeMagicDamage(this, target, Spells.SPARK_BOMB.property(DefaultProperties.SPLASH_DAMAGE) * damageMultiplier, EBDamageSources.SHOCK);
         }
     }
 
     private void spawnChainParticles() {
-        double range = Spells.SPARK_BOMB.property(DefaultProperties.EFFECT_RADIUS);
-        List<LivingEntity> targets = EntityUtil.getLivingWithinRadius(range, getX(), getY(), getZ(), level());
-
-        for (int i = 0; i < Math.min(targets.size(), Spells.SPARK_BOMB.property(DefaultProperties.MAX_TARGETS)); i++) {
-            LivingEntity target = targets.get(i);
-            if (!this.isValidTarget(target)) continue;
-
+        for (LivingEntity target : getChainTargets()) {
             ParticleBuilder.create(EBParticles.LIGHTNING)
                     .pos(this.position()).target(target).time(1).spawn(level());
         }
+    }
+
+    private List<LivingEntity> getChainTargets() {
+        double range = Spells.SPARK_BOMB.property(DefaultProperties.EFFECT_RADIUS) * blastMultiplier;
+        return EntityUtil.getLivingWithinRadius(range, getX(), getY(), getZ(), level()).stream()
+                .filter(this::isValidTarget)
+                .limit(Spells.SPARK_BOMB.property(DefaultProperties.MAX_TARGETS))
+                .toList();
     }
 
     @Override

@@ -10,8 +10,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class TooltipElementUpgradeList extends TooltipElementText {
 
-    public TooltipElementUpgradeList(ArcaneWorkbenchScreen menu, int spaceAfter) {
-        super(I18n.get("container." + WizardryMainMod.MOD_ID + ".arcane_workbench.upgrades"), Style.EMPTY.withColor(ChatFormatting.WHITE), spaceAfter, new TooltipElementUpgrades(menu, 0));
+    public TooltipElementUpgradeList(int spaceAfter) {
+        super(I18n.get("container." + WizardryMainMod.MOD_ID + ".arcane_workbench.upgrades"), Style.EMPTY.withColor(ChatFormatting.WHITE), spaceAfter, new TooltipElementUpgrades(0));
     }
 
     @Override

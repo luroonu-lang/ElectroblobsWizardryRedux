@@ -6,6 +6,7 @@ import com.binaris.wizardry.content.spell.fire.Flamecatcher;
 import com.binaris.wizardry.core.platform.Services;
 import com.binaris.wizardry.setup.registries.EBSounds;
 import com.binaris.wizardry.setup.registries.Spells;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -18,6 +19,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 public class FlameCatcherItem extends BowItem {
+    private static final String SHOTS_LEFT_TAG = "ShotsLeft";
+
     public FlameCatcherItem() {
         super(new Properties().durability(1200).rarity(Rarity.EPIC));
     }
@@ -37,26 +40,8 @@ public class FlameCatcherItem extends BowItem {
         int charge = this.getUseDuration(stack) - timeLeft;
         if (charge < 0) return;
 
-        // Check shots (in case the flamecatcher is from the spell)
-        ConjureData data = Services.OBJECT_DATA.getConjureData(stack);
-        if (data != null && data.isSummoned()) {
-            int count = Spells.FLAMECATCHER.property(Flamecatcher.SHOT_COUNT);
-            if (!stack.hasTag()) stack.getOrCreateTag();
-            if (!stack.getTag().contains("ShotsLeft")) stack.getTag().putInt("ShotsLeft", count);
-
-            int shotsLeft = stack.getOrCreateTag().getInt("ShotsLeft");
-
-            if (shotsLeft <= 0) {
-                data.setSummoned(false);
-                stack.shrink(1);
-                return; // Don't continue processing an expired item
-            }
-            stack.getOrCreateTag().putInt("ShotsLeft", shotsLeft - 1);
-        }
-
-        // Arrow!!
         float velocity = getPowerForTime(charge);
-        if ((double) velocity < 0.1D) return;
+        if (velocity < 0.1f) return;
 
         FlamecatcherArrow arrow = new FlamecatcherArrow(level);
         arrow.aim(player, FlamecatcherArrow.SPEED * velocity);
@@ -64,10 +49,23 @@ public class FlameCatcherItem extends BowItem {
         level.playSound(null, player.getX(), player.getY(), player.getZ(), EBSounds.ITEM_FLAMECATCHER_SHOOT.get(), SoundSource.PLAYERS, 1, 1);
         level.playSound(null, player.getX(), player.getY(), player.getZ(), EBSounds.ITEM_FLAMECATCHER_FLAME.get(), SoundSource.PLAYERS, 1, 1);
 
+        // Flamecatchers conjured by the spell only have a few shots
+        ConjureData data = Services.OBJECT_DATA.getConjureData(stack);
+        if (data != null && data.isSummoned()) {
+            CompoundTag tag = stack.getOrCreateTag();
+            int shotsLeft = tag.contains(SHOTS_LEFT_TAG) ? tag.getInt(SHOTS_LEFT_TAG) : Spells.FLAMECATCHER.property(Flamecatcher.SHOT_COUNT);
+
+            if (shotsLeft <= 1) {
+                data.setSummoned(false);
+                stack.shrink(1);
+                return;
+            }
+            tag.putInt(SHOTS_LEFT_TAG, shotsLeft - 1);
+        }
+
         stack.hurtAndBreak(this.getUseDuration(stack) - timeLeft, player, (p) ->
                 p.broadcastBreakEvent(p.getUsedItemHand()));
     }
-
 
     @Override
     public boolean isValidRepairItem(@NotNull ItemStack stack, @NotNull ItemStack stack1) {

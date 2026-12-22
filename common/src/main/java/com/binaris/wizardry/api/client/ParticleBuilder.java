@@ -664,7 +664,7 @@ public final class ParticleBuilder {
         }
 
         if (!world.isClientSide()) {
-            EBLogger.error("ParticleBuilder.spawn(...) called on the server side! ParticleBuilder has prevented a server crash, but calling it on the server will do nothing. Consider adding a world.isClientSide() check or use .serverAllowed(true) to send particles to clients.");
+            EBLogger.error("ParticleBuilder.spawn(...) called on the server side! ParticleBuilder has prevented a server crash, but calling it on the server will do nothing. Consider adding a world.isClientSide() check or use .allowServer(true) to send particles to clients.");
             reset();
             return;
         }

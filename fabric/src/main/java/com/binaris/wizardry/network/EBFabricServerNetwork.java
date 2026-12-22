@@ -1,7 +1,6 @@
 package com.binaris.wizardry.network;
 
 import com.binaris.wizardry.core.networking.abst.Message;
-import com.binaris.wizardry.core.networking.c2s.BlockUsePacketC2S;
 import com.binaris.wizardry.core.networking.c2s.ControlInputPacketC2S;
 import com.binaris.wizardry.core.networking.c2s.LecternSpellPacketC2S;
 import com.binaris.wizardry.core.networking.c2s.RequestPlayerDataSyncC2S;
@@ -16,7 +15,6 @@ import java.util.function.Function;
 
 public class EBFabricServerNetwork {
     public static void registerC2SMessages() {
-        registerServerMessage(BlockUsePacketC2S.ID, BlockUsePacketC2S::new);
         registerServerMessage(ControlInputPacketC2S.ID, ControlInputPacketC2S::new);
         registerServerMessage(SpellAccessPacketC2S.ID, SpellAccessPacketC2S::new);
         registerServerMessage(RequestPlayerDataSyncC2S.ID, RequestPlayerDataSyncC2S::new);
@@ -30,7 +28,5 @@ public class EBFabricServerNetwork {
             T packet = decoder.apply(buf);
             server.execute(() -> packet.handleServer(server, player));
         }));
-
-
     }
 }

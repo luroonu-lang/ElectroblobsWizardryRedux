@@ -10,7 +10,6 @@ import java.util.function.Function;
 
 public class EBFabricClientNetwork {
     public static void registerS2CMessages() {
-        registerClientMessage(TestParticlePacketS2C.ID, TestParticlePacketS2C::new);
         registerClientMessage(SpellGlyphPacketS2C.ID, SpellGlyphPacketS2C::new);
         registerClientMessage(SpellPropertiesSyncS2C.ID, SpellPropertiesSyncS2C::new);
         registerClientMessage(NPCSpellCastS2C.ID, NPCSpellCastS2C::new);

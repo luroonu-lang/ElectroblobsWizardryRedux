@@ -45,7 +45,7 @@ public abstract class WizardArmorItemMixin extends ArmorItem {
             public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 HumanoidModel<?> model;
                 WizardArmorModel<?> wizardArmor = new WizardArmorModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(WizardArmorModel.LAYER_LOCATION));
-                RobeArmorModel<?> robeArmor = new RobeArmorModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(RobeArmorModel.LAYER_LOCATION), true);
+                RobeArmorModel<?> robeArmor = new RobeArmorModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(RobeArmorModel.LAYER_LOCATION));
 
                 if (wizardArmorItem.getEquipmentSlot() == EquipmentSlot.LEGS) {
                     return original;

@@ -48,7 +48,7 @@ public class ArrowSpell<T extends MagicArrowEntity> extends Spell {
     public boolean cast(PlayerCastContext ctx) {
         if (!ctx.world().isClientSide) {
             T arrow = arrowFactory.apply(ctx.world());
-            arrow.aim(ctx.caster(), calculateVelocity(ctx, arrow, ctx.caster().getEyeHeight()) - (float) MagicArrowEntity.LAUNCH_Y_OFFSET);
+            arrow.aim(ctx.caster(), calculateVelocity(ctx, arrow, ctx.caster().getEyeHeight() - (float) MagicArrowEntity.LAUNCH_Y_OFFSET));
             arrow.damageMultiplier = ctx.modifiers().getFactor(SpellModifiers.POTENCY);
             addArrowExtras(ctx, arrow);
             ctx.world().addFreshEntity(arrow);

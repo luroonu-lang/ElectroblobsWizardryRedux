@@ -30,7 +30,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -93,18 +92,6 @@ public final class ClientMessageHandler {
                 spellCaster.setSpellCounter(0);
             }
         }
-    }
-
-    public static void testParticle(TestParticlePacketS2C m) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Level level = minecraft.level;
-        Player player = minecraft.player;
-        if (level == null || player == null) return;
-
-        level.addParticle(ParticleTypes.EXPLOSION_EMITTER,
-                m.getPos().getX() + 0.5, m.getPos().getY() + 0.5, m.getPos().getZ() + 0.5,
-                0, 0, 0);
-        player.sendSystemMessage(Component.literal("Test particle at " + m.getPos() + " with color " + m.getColor()));
     }
 
     public static void spellGlyph(SpellGlyphPacketS2C m) {

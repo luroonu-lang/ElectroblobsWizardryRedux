@@ -4,6 +4,7 @@ import com.binaris.wizardry.WizardryMainMod;
 import com.binaris.wizardry.api.content.item.ICastItem;
 import com.binaris.wizardry.setup.registries.client.EBKeyBinding;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -12,6 +13,7 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.jetbrains.annotations.Nullable;
 
 @Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD, modid = WizardryMainMod.MOD_ID)
 public class ForgeModClientEvents {
@@ -22,56 +24,23 @@ public class ForgeModClientEvents {
         event.registerBelow(VanillaGuiOverlay.CROSSHAIR.id(), "charge_meter", (forgeGui, guiGraphics, partialTicks, width, height) -> {
             Player player = Minecraft.getInstance().player;
 
-            ItemStack wand = player.getMainHandItem();
-            boolean mainHand;
-
-            if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand))) {
-                wand = player.getOffhandItem();
-                mainHand = false;
-                if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand)))
-                    return;
-            } else {
-                mainHand = true;
-            }
-
-            ItemStack finalWand = wand;
-            SpellGUIDisplay.renderChargeMeter(guiGraphics, Minecraft.getInstance().player, finalWand, width, height, partialTicks);
+            InteractionHand hand = getSpellHudHand(player);
+            if (hand == null) return;
+            SpellGUIDisplay.renderChargeMeter(guiGraphics, player, player.getItemInHand(hand), width, height, partialTicks);
         });
         event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "spell_hud", (forgeGui, guiGraphics, partialTicks, width, height) -> {
             Player player = Minecraft.getInstance().player;
 
-            ItemStack wand = player.getMainHandItem();
-            boolean mainHand;
-
-            if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand))) {
-                wand = player.getOffhandItem();
-                mainHand = false;
-                if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand)))
-                    return;
-            } else {
-                mainHand = true;
-            }
-
-            ItemStack finalWand = wand;
-            SpellGUIDisplay.renderSpellHUD(guiGraphics, guiGraphics.pose(), Minecraft.getInstance().player, finalWand, mainHand, width, height, partialTicks, true);
+            InteractionHand hand = getSpellHudHand(player);
+            if (hand == null) return;
+            SpellGUIDisplay.renderSpellHUD(guiGraphics, guiGraphics.pose(), player, player.getItemInHand(hand), hand == InteractionHand.MAIN_HAND, width, height, partialTicks, true);
         });
         event.registerBelow(VanillaGuiOverlay.HOTBAR.id(), "spell_hud_text", (forgeGui, guiGraphics, partialTicks, width, height) -> {
             Player player = Minecraft.getInstance().player;
 
-            ItemStack wand = player.getMainHandItem();
-            boolean mainHand;
-
-            if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand))) {
-                wand = player.getOffhandItem();
-                mainHand = false;
-                if (!(wand.getItem() instanceof ICastItem castingItem && castingItem.showSpellHUD(player, wand)))
-                    return;
-            } else {
-                mainHand = true;
-            }
-
-            ItemStack finalWand = wand;
-            SpellGUIDisplay.renderSpellHUD(guiGraphics, guiGraphics.pose(), Minecraft.getInstance().player, finalWand, mainHand, width, height, partialTicks, false);
+            InteractionHand hand = getSpellHudHand(player);
+            if (hand == null) return;
+            SpellGUIDisplay.renderSpellHUD(guiGraphics, guiGraphics.pose(), player, player.getItemInHand(hand), hand == InteractionHand.MAIN_HAND, width, height, partialTicks, false);
         });
     }
 
@@ -82,5 +51,14 @@ public class ForgeModClientEvents {
         for (int i = 0; i < EBKeyBinding.SPELL_QUICK_ACCESS.length; i++) {
             event.register(EBKeyBinding.SPELL_QUICK_ACCESS[i]);
         }
+    }
+
+    /// Finds which hand holds the casting item whose spell HUD should be displayed, or null if neither does.
+    private static @Nullable InteractionHand getSpellHudHand(Player player) {
+        for (InteractionHand hand : InteractionHand.values()) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (stack.getItem() instanceof ICastItem castItem && castItem.showSpellHUD(player, stack)) return hand;
+        }
+        return null;
     }
 }

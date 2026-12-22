@@ -62,7 +62,6 @@ public final class EBEventHelper {
         onSpellPreCast(bus);
         onSpellPostCast(bus);
         onServerLevelLoad(bus);
-        onSpellTickCast(bus);
         onPlayerJoin(bus);
         onLivingDeathEvent(bus);
         onItemTossEvent(bus);
@@ -72,7 +71,6 @@ public final class EBEventHelper {
         onItemPlaceInContainer(bus);
         onPlayerUseBlock(bus);
         onPlayerBreakBlock(bus);
-        onServerLoad(bus);
         onItemPickup(bus);
         onPlayerItemPickup(bus);
     }
@@ -126,10 +124,6 @@ public final class EBEventHelper {
         });
     }
 
-    private static void onServerLoad(WizardryEventBus bus) {
-
-    }
-
     private static void onEntityJoinLevel(WizardryEventBus bus) {
         bus.register(EBEntityJoinLevelEvent.class, DataEvents::onMinionJoinLevel);
         bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onArrowJoinLevel);
@@ -167,9 +161,6 @@ public final class EBEventHelper {
         bus.register(SpellCastEvent.Post.class, Forfeit::onSpellCastPostEvent);
         bus.register(SpellCastEvent.Post.class, ArtifactItem::onSpellPostCast);
         bus.register(SpellCastEvent.Post.class, MagicMobEffect.EventCaller::callSpellPostCast);
-    }
-
-    private static void onSpellTickCast(WizardryEventBus bus) {
     }
 
     private static void onPlayerInteractEntity(WizardryEventBus bus) {

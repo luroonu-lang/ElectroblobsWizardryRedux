@@ -32,7 +32,7 @@ public class ZombieApocalypse extends ConstructSpell<ZombieSpawnerConstruct> {
 
     @Override
     protected boolean spawnConstruct(CastContext ctx, Vec3 vec3, @Nullable Direction side) {
-        Integer ceiling = BlockUtil.getNearestSurface(ctx.world(), new BlockPos((int) vec3.x, (int) (vec3.y + MIN_SPAWNER_HEIGHT), (int) vec3.z), Direction.UP, SPAWNER_HEIGHT - MIN_SPAWNER_HEIGHT, false, BlockUtil.SurfaceCriteria.COLLIDABLE.flip());
+        Integer ceiling = BlockUtil.getNearestSurface(ctx.world(), BlockPos.containing(vec3.x, vec3.y + MIN_SPAWNER_HEIGHT, vec3.z), Direction.UP, SPAWNER_HEIGHT - MIN_SPAWNER_HEIGHT, false, BlockUtil.SurfaceCriteria.COLLIDABLE.flip());
         if (ceiling == null) vec3 = vec3.add(0, SPAWNER_HEIGHT, 0);
         else vec3 = new Vec3(vec3.x, ceiling - 0.5, vec3.z);
 

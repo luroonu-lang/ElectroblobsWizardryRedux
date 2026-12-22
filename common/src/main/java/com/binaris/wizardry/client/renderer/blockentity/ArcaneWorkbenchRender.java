@@ -26,10 +26,8 @@ import org.jetbrains.annotations.NotNull;
 
 public class ArcaneWorkbenchRender implements BlockEntityRenderer<ArcaneWorkbenchBlockEntity> {
     private static final ResourceLocation RUNE_TEXTURE = new ResourceLocation(WizardryMainMod.MOD_ID, "textures/entity/arcane_workbench_rune.png");
-    public int time;
 
     public ArcaneWorkbenchRender(BlockEntityRendererProvider.Context context) {
-        super();
     }
 
     @Override
@@ -54,7 +52,6 @@ public class ArcaneWorkbenchRender implements BlockEntityRenderer<ArcaneWorkbenc
         poseStack.popPose();
         poseStack.popPose();
     }
-
 
     private void renderEffect(PoseStack poseStack, ArcaneWorkbenchBlockEntity entity, float partialTicks) {
         ItemStack stack = entity.getItem(ArcaneWorkbenchMenu.CENTRE_SLOT);

@@ -49,7 +49,7 @@ public final class SpellSmokeTestHandler {
     private static final int SIZE = 21;
     private static final int HEIGHT = 8;
     private static final Vec3 CASTER_POS = new Vec3(10.5, 2, 5.5);
-    private static final Vec3 TARGET_POS = new Vec3(10.5, 2, 10.5);
+    static final Vec3 TARGET_POS = new Vec3(10.5, 2, 10.5);
 
     /// How long a continuous spell is held for.
     private static final int CAST_TICKS = 30;
@@ -212,7 +212,7 @@ public final class SpellSmokeTestHandler {
         }
     }
 
-    private static void resetArena(GameTestHelper helper) {
+    static void resetArena(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         level.getEntities((Entity) null, arenaBounds(helper), entity -> !(entity instanceof Player)).forEach(Entity::discard);
 
@@ -230,7 +230,7 @@ public final class SpellSmokeTestHandler {
         level.setWeatherParameters(6000, 0, false, false);
     }
 
-    private static AABB arenaBounds(GameTestHelper helper) {
+    static AABB arenaBounds(GameTestHelper helper) {
         return new AABB(helper.absolutePos(BlockPos.ZERO), helper.absolutePos(new BlockPos(SIZE, HEIGHT + 2, SIZE))).inflate(4);
     }
 

@@ -16,6 +16,7 @@ import com.binaris.wizardry.setup.registries.EBDamageSources;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,11 +34,13 @@ public class RayOfPurification extends RaySpell {
         if (!(entityHit.getEntity() instanceof LivingEntity target)) return false;
 
         if (ctx.castingTicks() % 10 != 0) return true;
-        float damage = ctx.modifiers().get(SpellModifiers.POTENCY, property(UNDEAD_DAMAGE_MULTIPLIER));
+        float damage = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE));
         if (target.isInvertedHealAndHarm()) damage *= property(UNDEAD_DAMAGE_MULTIPLIER);
 
-        EntityUtil.attackEntityWithoutKnockback(target,
-                MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.RADIANT), damage);
+        DamageSource source = ctx.caster() != null
+                ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.RADIANT)
+                : target.damageSources().magic();
+        EntityUtil.attackEntityWithoutKnockback(target, source, damage);
 
         if (!ctx.world().isClientSide) {
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,

@@ -35,9 +35,7 @@ public class IceSpikeConstruct extends ScaledConstructEntity {
 
         if (lifetime - this.tickCount < 15) {
             extensionSpeed = -0.01 * (this.tickCount - (lifetime - 15));
-        } else if (lifetime - this.tickCount < 25) {
-            extensionSpeed = 0;
-        } else if (lifetime - this.tickCount < 28) {
+        } else if (lifetime - this.tickCount >= 25 && lifetime - this.tickCount < 28) {
             extensionSpeed = 0.25;
         }
 

@@ -20,6 +20,7 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -42,8 +43,10 @@ public class GuardianBeam extends RaySpell {
         if (entityHit.getEntity() instanceof LivingEntity livingEntity) {
 
             if (ctx.castingTicks() % 50 == 1) {
-                EntityUtil.attackEntityWithoutKnockback(livingEntity,
-                        MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.MAGIC),
+                DamageSource source = ctx.caster() != null
+                        ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.MAGIC)
+                        : livingEntity.damageSources().magic();
+                EntityUtil.attackEntityWithoutKnockback(livingEntity, source,
                         property(DefaultProperties.DAMAGE) * ctx.modifiers().getFactor(SpellModifiers.POTENCY));
 
                 if (!livingEntity.canBreatheUnderwater() && !livingEntity.hasEffect(MobEffects.WATER_BREATHING)) {

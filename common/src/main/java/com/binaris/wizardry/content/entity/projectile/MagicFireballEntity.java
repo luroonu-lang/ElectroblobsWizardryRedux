@@ -2,6 +2,7 @@ package com.binaris.wizardry.content.entity.projectile;
 
 import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.content.entity.projectile.MagicProjectileEntity;
+import com.binaris.wizardry.api.content.util.BlockUtil;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.setup.registries.EBDamageSources;
 import com.binaris.wizardry.setup.registries.EBEntities;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
@@ -52,7 +54,9 @@ public class MagicFireballEntity extends MagicProjectileEntity {
         super.onHitBlock(result);
         if (!this.level().isClientSide) {
             BlockPos pos = result.getBlockPos().relative(result.getDirection());
-            this.level().setBlock(pos, Blocks.FIRE.defaultBlockState(), 3);
+            if (this.level().isEmptyBlock(pos) && this.getOwner() instanceof LivingEntity owner && BlockUtil.canPlaceBlock(owner, this.level(), pos)) {
+                this.level().setBlock(pos, Blocks.FIRE.defaultBlockState(), 3);
+            }
         }
     }
 

@@ -6,15 +6,18 @@ import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.CastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
+import com.binaris.wizardry.api.content.util.MagicDamageSource;
 import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.content.spell.abstr.AreaEffectSpell;
 import com.binaris.wizardry.content.spell.abstr.BuffSpell;
+import com.binaris.wizardry.setup.registries.EBDamageSources;
 import com.binaris.wizardry.setup.registries.Elements;
 import com.binaris.wizardry.setup.registries.SpellTiers;
 import com.binaris.wizardry.setup.registries.client.EBParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,7 +36,10 @@ public class PlagueOfDarkness extends AreaEffectSpell {
     @Override
     protected boolean affectEntity(CastContext ctx, Vec3 origin, LivingEntity target, int targetCount) {
         if (ctx.world().isClientSide) return true;
-        target.hurt(target.damageSources().wither(), ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE)));
+        DamageSource source = ctx.caster() != null
+                ? MagicDamageSource.causeDirectMagicDamage(ctx.caster(), EBDamageSources.WITHER)
+                : target.damageSources().wither();
+        target.hurt(source, ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.DAMAGE)));
         target.addEffect(new MobEffectInstance(MobEffects.WITHER,
                 (int) (ctx.modifiers().get(SpellModifiers.DURATION, property(DefaultProperties.EFFECT_DURATION))),
                 property(DefaultProperties.EFFECT_STRENGTH) + BuffSpell.getStandardBonusAmplifier(ctx.modifiers().getFactor(SpellModifiers.POTENCY))));
@@ -59,7 +65,7 @@ public class PlagueOfDarkness extends AreaEffectSpell {
             particleX = origin.x - 1.0d + 2 * ctx.world().random.nextDouble();
             particleZ = origin.z - 1.0d + 2 * ctx.world().random.nextDouble();
 
-            BlockState state = ctx.world().getBlockState(new BlockPos((int) origin.x, (int) (origin.y - 0.5), (int) origin.z));
+            BlockState state = ctx.world().getBlockState(BlockPos.containing(origin.x, origin.y - 0.5, origin.z));
 
             if (state.getRenderShape() != RenderShape.INVISIBLE) {
                 ctx.world().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), particleX, origin.y, particleZ, particleX - origin.x, 0, particleZ - origin.z);

@@ -56,11 +56,11 @@ public class PoisonBombEntity extends BombEntity {
     }
 
     protected void splashEffect() {
-        double range = Spells.POISON_BOMB.property(DefaultProperties.EFFECT_RADIUS);
+        double range = Spells.POISON_BOMB.property(DefaultProperties.EFFECT_RADIUS) * blastMultiplier;
         List<LivingEntity> livingEntities = EntityUtil.getLivingEntitiesInRange(this.level(), this.getX(), this.getY(), this.getZ(), range);
         for (LivingEntity entity : livingEntities) {
             if (this.isValidTarget(entity)) {
-                MagicDamageSource.causeMagicDamage(this, entity, getDamage(null), EBDamageSources.POISON);
+                MagicDamageSource.causeMagicDamage(this, entity, Spells.POISON_BOMB.property(DefaultProperties.DAMAGE) * damageMultiplier, EBDamageSources.POISON);
                 entity.addEffect(new MobEffectInstance(MobEffects.POISON,
                         Spells.POISON_BOMB.property(DefaultProperties.EFFECT_DURATION),
                         Spells.POISON_BOMB.property(DefaultProperties.EFFECT_STRENGTH)));

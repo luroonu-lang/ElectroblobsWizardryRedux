@@ -34,9 +34,7 @@ public class TooltipElementText extends TooltipElement {
 
     @Override
     protected void drawForeground(GuiGraphics guiGraphics, int x, int y, ItemStack stack, int mouseX, int mouseY) {
-        int color = getColour(stack);
-        if (color == 0) getText(stack).getStyle().getColor();
-        guiGraphics.drawString(getFontRenderer(stack), getText(stack).getString(), x, y, color, true);
+        guiGraphics.drawString(getFontRenderer(stack), getText(stack).getString(), x, y, getColour(stack), true);
     }
 
     protected Component getText(ItemStack stack) {

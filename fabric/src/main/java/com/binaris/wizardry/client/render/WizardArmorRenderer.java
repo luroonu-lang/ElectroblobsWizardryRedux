@@ -54,7 +54,7 @@ public class WizardArmorRenderer implements ArmorRenderer {
         wizardArmor.right_shoe.visible = slot == EquipmentSlot.FEET;
         wizardArmor.left_shoe.visible = slot == EquipmentSlot.FEET;
 
-        RobeArmorModel<?> robeArmor = new RobeArmorModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(RobeArmorModel.LAYER_LOCATION), true);
+        RobeArmorModel<?> robeArmor = new RobeArmorModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(RobeArmorModel.LAYER_LOCATION));
 
         robeArmor.armorHead.visible = slot == EquipmentSlot.HEAD;
         robeArmor.armorBody.visible = slot == EquipmentSlot.CHEST;

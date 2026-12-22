@@ -85,7 +85,7 @@ public class Whirlwind extends RaySpell {
 
             if (!EntityUtil.canEntityBeMoved(player, target)) {
                 player.displayClientMessage(Component.translatable("spell.resist", target.getName(),
-                        this.getDescriptionId()), true);
+                        this.getDescriptionFormatted()), true);
                 continue;
             }
 

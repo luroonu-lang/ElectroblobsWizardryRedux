@@ -145,7 +145,7 @@ public class RandomSpellFunction extends LootItemConditionalFunction {
                 SpellManagerData data = Services.OBJECT_DATA.getSpellManagerData(player);
                 int discoveredCount = (int) possibleSpells.stream().filter(data::hasSpellBeenDiscovered).count();
                 if (discoveredCount > 0 && discoveredCount < possibleSpells.size()) {
-                    boolean keepDiscovered = random.nextFloat() > 0.5f + 0.5f * undiscoveredBias;
+                    boolean keepDiscovered = random.nextFloat() > 0.5f + 0.5f * bias;
                     possibleSpells.removeIf(s -> keepDiscovered != data.hasSpellBeenDiscovered(s));
                 }
             }

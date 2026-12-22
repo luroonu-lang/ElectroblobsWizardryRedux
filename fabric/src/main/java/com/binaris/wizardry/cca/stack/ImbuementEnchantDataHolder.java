@@ -30,13 +30,8 @@ public class ImbuementEnchantDataHolder extends ItemComponent implements Imbueme
         if (getRootTag() == null) return result;
 
         this.getRootTag().getAllKeys().forEach(key -> {
-            try {
-                ResourceLocation enchantId = ResourceLocation.tryParse(key);
-                long expireTime = this.getLong(key);
-                result.put(enchantId, expireTime);
-            } catch (Exception e) {
-                // Ignore invalid keys
-            }
+            ResourceLocation enchantId = ResourceLocation.tryParse(key);
+            if (enchantId != null) result.put(enchantId, this.getLong(key));
         });
 
         return result;

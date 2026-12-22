@@ -17,9 +17,6 @@ public abstract class ConfigOption<T> {
     private final Codec<T> codec;
     private final ConfigOptionType type;
 
-    protected String translationNameKey;
-    protected String translationDescriptionKey;
-
     public ConfigOption(String key, T defaultValue, Codec<T> codec, ConfigOptionType type) {
         this.key = key;
         this.defaultValue = defaultValue;
@@ -56,13 +53,5 @@ public abstract class ConfigOption<T> {
 
     public ConfigOptionType getType() {
         return type;
-    }
-
-    public String getRawDescription() {
-        return translationDescriptionKey;
-    }
-
-    public String getRawName() {
-        return translationNameKey;
     }
 }

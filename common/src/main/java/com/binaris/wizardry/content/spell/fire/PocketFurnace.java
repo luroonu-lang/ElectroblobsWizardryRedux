@@ -74,7 +74,6 @@ public class PocketFurnace extends Spell {
                 Optional<SmeltingRecipe> optionalSmeltingRecipe = ctx.world().getRecipeManager().getRecipeFor(RecipeType.SMELTING, dummyInv, ctx.caster().level());
                 if (optionalSmeltingRecipe.isEmpty()) continue;
 
-                optionalSmeltingRecipe.get().assemble(dummyInv, null);
                 result = optionalSmeltingRecipe.get().getResultItem(null);
                 if (result.isEmpty() || stack.getItem() instanceof TieredItem || stack.getItem() instanceof ArmorItem)
                     continue;

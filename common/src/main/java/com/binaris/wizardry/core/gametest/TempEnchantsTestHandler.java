@@ -19,10 +19,9 @@ public final class TempEnchantsTestHandler {
 
     static void simpleEnchantTest(GameTestHelper helper, Item itemToEnchant, Enchantment tempEnchant) {
         // The check is done in setupTest
-        TestContext ctx = setupTest(helper, itemToEnchant.getDefaultInstance(), tempEnchant);
+        setupTest(helper, itemToEnchant.getDefaultInstance(), tempEnchant);
         helper.succeed();
     }
-
 
     static void simpleEnchantCompanyTest(GameTestHelper helper, Item itemToEnchant, Enchantment tempEnchant, Enchantment normalEnchant) {
         TestContext ctx = setupTest(helper, itemToEnchant.getDefaultInstance(), tempEnchant);

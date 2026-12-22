@@ -1,7 +1,6 @@
 package com.binaris.wizardry.client.gui.elements;
 
 import com.binaris.wizardry.api.content.util.CastItemDataHelper;
-import com.binaris.wizardry.client.gui.screens.ArcaneWorkbenchScreen;
 import com.binaris.wizardry.setup.registries.WandUpgrades;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -14,11 +13,9 @@ import static com.binaris.wizardry.client.gui.screens.ArcaneWorkbenchScreen.TOOL
 class TooltipElementUpgrades extends TooltipElement {
     private static final int ITEM_SIZE = 16;
     private static final int ITEM_SPACING = 2;
-    public final ArcaneWorkbenchScreen screen;
 
-    public TooltipElementUpgrades(ArcaneWorkbenchScreen screen, int spaceAfter) {
+    public TooltipElementUpgrades(int spaceAfter) {
         super(spaceAfter);
-        this.screen = screen;
     }
 
     @Override
@@ -56,28 +53,6 @@ class TooltipElementUpgrades extends TooltipElement {
 
     @Override
     protected void drawForeground(GuiGraphics guiGraphics, int x, int y, ItemStack stack, int mouseX, int mouseY) {
-        int x1 = 0;
-
-        for (Item item : WandUpgrades.getSpecialUpgrades()) {
-            int level = CastItemDataHelper.getUpgradeLevel(stack, item);
-            if (level < 0) continue;
-
-            // FIXME upgrades tooltip item on arcane workbench
-//            if (screen.isHovering(x + x1, y, ITEM_SIZE, ITEM_SIZE, mouseX, mouseY)) {
-//                ItemStack upgrade = new ItemStack(item.get(), level);
-//
-//                if(upgrade.isEmpty()) continue;
-//                // upgrade
-//                guiGraphics.renderTooltip(Minecraft.getInstance().font, Screen.getTooltipFromItem(Minecraft.getInstance(), upgrade),
-//                        upgrade.getTooltipImage(), mouseX - screen.getLeftPos(), mouseY - screen.getTopPos());
-//            }
-//            x1 += ITEM_SIZE + ITEM_SPACING;
-//
-//            if (TOOLTIP_BORDER * 2 + x1 + ITEM_SIZE > TOOLTIP_WIDTH) {
-//                x1 = 0;
-//                y += ITEM_SIZE + ITEM_SPACING;
-//            }
-
-        }
+        // TODO show the name of the upgrade under the mouse
     }
 }

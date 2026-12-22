@@ -36,7 +36,6 @@ public class FireBoltEntity extends MagicProjectileEntity {
         if (!level().isClientSide || this.tickCount <= 1) return;
         ParticleBuilder.create(EBParticles.MAGIC_FIRE, this).time(14).spawn(level());
 
-        if (this.tickCount <= 1) return;
         double x = xo - getDeltaMovement().x / 2 + random.nextFloat() * 0.2 - 0.1;
         double y = yo + getBbHeight() / 2 - getDeltaMovement().y / 2 + random.nextFloat() * 0.2 - 0.1;
         double z = zo - getDeltaMovement().z / 2 + random.nextFloat() * 0.2 - 0.1;

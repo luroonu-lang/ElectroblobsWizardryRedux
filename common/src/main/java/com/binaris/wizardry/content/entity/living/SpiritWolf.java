@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -67,7 +68,7 @@ public class SpiritWolf extends Wolf {
     }
 
     /// Sparkle burst shown when a spirit creature appears.
-    static void spawnAppearParticles(net.minecraft.world.entity.Entity entity) {
+    static void spawnAppearParticles(Entity entity) {
         for (int i = 0; i < 15; i++) {
             double x = entity.getX() - entity.getBbWidth() / 2 + entity.level().random.nextFloat() * entity.getBbWidth();
             double y = entity.getY() + entity.getBbHeight() * entity.level().random.nextFloat() + 0.2f;

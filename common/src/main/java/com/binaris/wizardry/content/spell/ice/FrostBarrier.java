@@ -60,7 +60,7 @@ public class FrostBarrier extends Spell {
 
     @Override
     public boolean cast(EntityCastContext ctx) {
-        if (ctx.caster().onGround()) {
+        if (ctx.target() != null && ctx.caster().onGround()) {
             if (!createBarriers(ctx.world(), ctx.caster().position(), ctx.target().position().subtract(ctx.caster().position()), ctx.caster(), ctx.modifiers()))
                 return false;
             this.playSound(ctx.world(), ctx.caster(), ctx.castingTicks(), -1);
@@ -106,7 +106,6 @@ public class FrostBarrier extends Spell {
 
         return true;
     }
-
 
     private @Nullable IceBarrierConstruct createBarrier(Level world, Vec3 centre, Vec3 direction, @Nullable LivingEntity caster, SpellModifiers modifiers, int barrierCount, int index) {
         Vec3 position = centre.add(direction.scale(BARRIER_ARC_RADIUS));

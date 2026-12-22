@@ -113,7 +113,7 @@ public final class CastItemUtils {
                 progressionModifier *= 1.2f;
             }
 
-            if (!wizardData.hasReachedTier(tierValue.getTier(stack).next())) progressionModifier *= SECOND_TIME_PROGRESSION_MODIFIER;
+            if (wizardData.hasReachedTier(tierValue.getTier(stack).next())) progressionModifier *= SECOND_TIME_PROGRESSION_MODIFIER;
         }
 
         if (!data.hasSpellBeenDiscovered(spell)) progressionModifier *= 5f;

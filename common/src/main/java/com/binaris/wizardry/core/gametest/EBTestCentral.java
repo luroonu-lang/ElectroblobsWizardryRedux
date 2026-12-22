@@ -176,6 +176,43 @@ public final class EBTestCentral {
         }
     }
 
+    public static class GameplayRules {
+        /** Reaching a tier also counts as reaching the ones below it. */
+        public static void reachedTiersIncludeLowerOnes(GameTestHelper helper) {
+            GameplayRulesTestHandler.reachedTiersIncludeLowerOnes(helper);
+        }
+
+        /** Only players that were added as allies are allies, and they can be removed again. */
+        public static void alliesCanBeToggled(GameTestHelper helper) {
+            GameplayRulesTestHandler.alliesCanBeToggled(helper);
+        }
+
+        /** Wild wolves can be attacked with magic, and a player's own wolves can't. */
+        public static void onlyTamedWolvesAreProtected(GameTestHelper helper) {
+            GameplayRulesTestHandler.onlyTamedWolvesAreProtected(helper);
+        }
+
+        /** Arcane Lock covers both halves of a double chest, and only its owner can unlock it. */
+        public static void arcaneLockCoversDoubleChests(GameTestHelper helper) {
+            GameplayRulesTestHandler.arcaneLockCoversDoubleChests(helper);
+        }
+
+        /** The healing aura is as wide as its radius says. */
+        public static void healingAuraMatchesItsRadius(GameTestHelper helper) {
+            GameplayRulesTestHandler.healingAuraMatchesItsRadius(helper);
+        }
+
+        /** A firebomb that hits a creature directly hurts it more than its splash would. */
+        public static void firebombDirectHitHurtsMore(GameTestHelper helper) {
+            GameplayRulesTestHandler.firebombDirectHitHurtsMore(helper);
+        }
+
+        /** Every spell that can be cast without a caster can be cast that way without crashing. */
+        public static void spellsCastWithoutCaster(GameTestHelper helper) {
+            GameplayRulesTestHandler.spellsCastWithoutCaster(helper);
+        }
+    }
+
     public static class WindSpells {
         /** An enemy arrow bounces back off the front of a wind barrier. */
         public static void barrierDeflectsArrow(GameTestHelper helper) {
