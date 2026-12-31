@@ -2,12 +2,12 @@ package com.binaris.wizardry.content.effect;
 
 import com.binaris.wizardry.api.client.ParticleBuilder;
 import com.binaris.wizardry.api.content.effect.MagicMobEffect;
-import com.binaris.wizardry.setup.registries.client.EBParticles;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.Level;
+import com.binaris.wizardry.setup.registries.client.EBParticles;
 
 public class FrostMobEffect extends MagicMobEffect {
     public FrostMobEffect() {
@@ -19,18 +19,14 @@ public class FrostMobEffect extends MagicMobEffect {
     @Override
     public void applyEffectTick(LivingEntity livingEntity, int i) {
         if (livingEntity.isOnFire()) {
-            if (livingEntity.hasEffect(this)) {
-                livingEntity.removeEffect(this);
-                livingEntity.setSecondsOnFire(0);
-            }
+            livingEntity.removeEffect(this);
+            livingEntity.setSecondsOnFire(0);
+            livingEntity.setIsInPowderSnow(false);
+            livingEntity.setTicksFrozen(0);
+            return;
         }
 
         livingEntity.setIsInPowderSnow(true);
-
-        // need to check the -1, being the infinite duration case
-        if (livingEntity.hasEffect(this) && livingEntity.getEffect(this).getDuration() <= 1 && livingEntity.getEffect(this).getDuration() != -1) {
-            livingEntity.setIsInPowderSnow(false);
-        }
         super.applyEffectTick(livingEntity, i);
     }
 

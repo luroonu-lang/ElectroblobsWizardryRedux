@@ -30,4 +30,29 @@ public class NewSpellsTest {
     public static void soulSiphonRefillsWand(GameTestHelper helper) {
         EBTestCentral.NewSpells.soulSiphonRefillsWand(helper);
     }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void imbuementsWorkOnEveryWeapon(GameTestHelper helper) {
+        EBTestCentral.NewSpells.imbuementsWorkOnEveryWeapon(helper);
+    }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void imbuedCrossbowImprovesArrows(GameTestHelper helper) {
+        EBTestCentral.NewSpells.imbuedCrossbowImprovesArrows(helper);
+    }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void frostLimitsJumps(GameTestHelper helper) {
+        EBTestCentral.NewSpells.frostLimitsJumps(helper);
+    }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void followingLightCleansUp(GameTestHelper helper) {
+        EBTestCentral.NewSpells.followingLightCleansUp(helper);
+    }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void hammerThrowIsCharged(GameTestHelper helper) {
+        EBTestCentral.NewSpells.hammerThrowIsCharged(helper);
+    }
 }

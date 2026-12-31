@@ -1,9 +1,9 @@
 package com.binaris.wizardry.core.mixin;
 
 import com.binaris.wizardry.api.content.event.EBItemTossEvent;
+import com.binaris.wizardry.api.content.event.EBPlayerAttackEvent;
 import com.binaris.wizardry.content.effect.MuffleMobEffect;
 import com.binaris.wizardry.content.effect.WindWingsMobEffect;
-import com.binaris.wizardry.content.item.LightningHammerItem;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.binaris.wizardry.core.event.WizardryEventBus;
 import net.minecraft.sounds.SoundEvent;
@@ -49,11 +49,10 @@ public abstract class PlayerMixin {
         if (possessee != null) cir.setReturnValue(possessee.getEyeHeight());
     }
 
-    /// The lightning hammer's knockback and chaining need the attack meter, which `attack` resets before the target
-    /// is hurt, so this runs first (on both sides, like 1.12's AttackEntityEvent).
-    @Inject(method = "attack", at = @At("HEAD"))
-    private void wizardry$lightningHammerAttack(Entity target, CallbackInfo ci) {
-        LightningHammerItem.onPlayerAttack((Player) (Object) this, target);
+    /// Runs before `attack` resets the attack meter, on both sides (like 1.12's AttackEntityEvent).
+    @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
+    private void EBWIZARDRY$playerAttack(Entity target, CallbackInfo ci) {
+        if (WizardryEventBus.fireEvent(new EBPlayerAttackEvent((Player) (Object) this, target))) ci.cancel();
     }
 
     /// Lets wind wings stand in for an elytra when the player starts gliding, see [WindWingsMobEffect].

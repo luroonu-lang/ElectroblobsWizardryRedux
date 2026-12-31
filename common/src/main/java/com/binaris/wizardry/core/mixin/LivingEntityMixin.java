@@ -89,15 +89,18 @@ public abstract class LivingEntityMixin {
     }
 
 
-    @Inject(at = @At("HEAD"), method = "jumpFromGround")
-    public void EBWIZARDRY$LivingEntityJump(CallbackInfo ci) {
-        if (livingEntity.hasEffect(EBMobEffects.FROST.get())) {
-            if (livingEntity.getEffect(EBMobEffects.FROST.get()).getAmplifier() == 0) {
-                livingEntity.setDeltaMovement(livingEntity.getDeltaMovement().x, 0.5, livingEntity.getDeltaMovement().z);
-            } else {
-                livingEntity.setDeltaMovement(livingEntity.getDeltaMovement().x, 0, livingEntity.getDeltaMovement().y);
-            }
-        }
+    /// Frost halves the height of jumps and, from level 2, stops them. Has to run after vanilla sets the jump velocity.
+    @Inject(method = "jumpFromGround", at = @At("TAIL"))
+    private void EBWIZARDRY$frostJump(CallbackInfo ci) {
+        MobEffectInstance frost = livingEntity.getEffect(EBMobEffects.FROST.get());
+        if (frost == null) return;
+        livingEntity.setDeltaMovement(livingEntity.getDeltaMovement().multiply(1, frost.getAmplifier() == 0 ? 0.5 : 0, 1));
+    }
+
+    /// Frost already slows its victims, so the powder snow slowness it would cause isn't added on top.
+    @Inject(method = "tryAddFrost", at = @At("HEAD"), cancellable = true)
+    private void EBWIZARDRY$weakenFrostSlowdown(CallbackInfo ci) {
+        if (livingEntity.hasEffect(EBMobEffects.FROST.get())) ci.cancel();
     }
 
     @Inject(method = "die", at = @At("HEAD"))

@@ -21,8 +21,11 @@ import org.jetbrains.annotations.Nullable;
 public final class WindSpellsTestHandler {
     /// Bottom centre of the barrier, which faces +z (yaw 0).
     private static final Vec3 BARRIER_POS = new Vec3(1.5, 1, 1.5);
-    /// Where the test arrows start, in front of the barrier at mid height.
-    private static final Vec3 ARROW_POS = new Vec3(1.5, 2.5, 7.5);
+    /// Where the test arrows start, in front of the barrier at mid height. Any further away, and they could start inside
+    /// a block of the next test.
+    private static final Vec3 ARROW_POS = new Vec3(1.5, 2.5, 4.5);
+    /// Long enough for the arrows to reach the barrier, but not to reach the next test.
+    private static final int ARROW_FLIGHT_TICKS = 6;
     /// High enough above the floor for the player to be in mid-air.
     private static final Vec3 AIR_POS = new Vec3(1.5, 6, 1.5);
 
@@ -34,7 +37,7 @@ public final class WindSpellsTestHandler {
         spawnBarrier(helper, null);
         Arrow arrow = spawnArrowTowardsBarrier(helper, null);
 
-        helper.runAtTickTime(15, () -> {
+        helper.runAtTickTime(ARROW_FLIGHT_TICKS, () -> {
             GST.assertTrue(helper, "The arrow should be moving away from the barrier, but its velocity is " + arrow.getDeltaMovement(),
                     arrow.getDeltaMovement().z > 0);
             GST.assertTrue(helper, "The arrow should still be in front of the barrier, but it is at " + helper.relativeVec(arrow.position()),
@@ -50,7 +53,7 @@ public final class WindSpellsTestHandler {
         spawnBarrier(helper, caster);
         Arrow arrow = spawnArrowTowardsBarrier(helper, caster);
 
-        helper.runAtTickTime(15, () -> {
+        helper.runAtTickTime(ARROW_FLIGHT_TICKS, () -> {
             GST.assertTrue(helper, "The caster's arrow should have gone through the barrier, but it is at " + helper.relativeVec(arrow.position()),
                     helper.relativeVec(arrow.position()).z < BARRIER_POS.z);
             helper.succeed();

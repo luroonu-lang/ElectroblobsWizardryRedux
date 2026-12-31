@@ -289,7 +289,7 @@ public final class EBItems {
     public static final DeferredObject<Item> CHARM_BLACK_HOLE = charmArtifact("charm_black_hole", Rarity.EPIC, null);
     public static final DeferredObject<Item> CHARM_EXPERIENCE_TOME = charmArtifact("charm_experience_tome", Rarity.EPIC, changeModifiers(SpellModifiers.PROGRESSION, 1.5F, SpellModifiers.Operation.MULTIPLY_TOTAL));
     public static final DeferredObject<Item> CHARM_FEEDING = charmArtifact("charm_feeding", Rarity.UNCOMMON, new FeedingCharmEffect());
-    public static final DeferredObject<Item> CHARM_FLIGHT = charmArtifact("charm_flight", Rarity.RARE, changeModifiersIfCasting(() -> Spells.FLIGHT, SpellModifiers.POTENCY, 1.5f, SpellModifiers.Operation.MULTIPLY_TOTAL));
+    public static final DeferredObject<Item> CHARM_FLIGHT = charmArtifact("charm_flight", Rarity.RARE, changeModifiersIfCasting(SpellModifiers.POTENCY, 1.5f, SpellModifiers.Operation.MULTIPLY_TOTAL, () -> Spells.FLIGHT, () -> Spells.GLIDE));
     public static final DeferredObject<Item> CHARM_GROWTH = charmArtifact("charm_growth", Rarity.UNCOMMON, null);
     public static final DeferredObject<Item> CHARM_HAGGLER = charmArtifact("charm_haggler", Rarity.RARE, null);
     public static final DeferredObject<Item> CHARM_HUNGER_CASTING = charmArtifact("charm_hunger_casting", Rarity.RARE, new HungerCastingCharmEffect());
@@ -333,7 +333,7 @@ public final class EBItems {
     public static final DeferredObject<Item> RING_CONJURER = ringArtifact("ring_conjurer", Rarity.RARE, new ConjurerRingEffect());
     public static final DeferredObject<Item> RING_ARCANE_FROST = ringArtifact("ring_arcane_frost", Rarity.EPIC, new ArcaneFrostRingEffect());
     public static final DeferredObject<Item> RING_BATTLEMAGE = ringArtifact("ring_battlemage", Rarity.UNCOMMON, new BattlemageRingEffect());
-    public static final DeferredObject<Item> RING_BLOCKWRANGLER = ringArtifact("ring_blockwrangler", Rarity.RARE, changeModifiersIfCasting(() -> Spells.GREATER_TELEKINESIS, SpellModifiers.POTENCY, 2.0f, SpellModifiers.Operation.MULTIPLY_TOTAL));
+    public static final DeferredObject<Item> RING_BLOCKWRANGLER = ringArtifact("ring_blockwrangler", Rarity.RARE, changeModifiersIfCasting(SpellModifiers.POTENCY, 2.0f, SpellModifiers.Operation.MULTIPLY_TOTAL, () -> Spells.GREATER_TELEKINESIS));
     public static final DeferredObject<Item> RING_COMBUSTION = ringArtifact("ring_combustion", Rarity.EPIC, new CombustionRingEffect());
     public static final DeferredObject<Item> RING_CONDENSING = ringArtifact("ring_condensing", Rarity.RARE, new CondensingRingEffect());
     public static final DeferredObject<Item> RING_DEFENDER = ringArtifact("ring_defender", Rarity.RARE, null);

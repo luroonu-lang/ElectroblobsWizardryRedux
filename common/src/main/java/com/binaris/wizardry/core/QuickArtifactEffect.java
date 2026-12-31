@@ -42,18 +42,24 @@ public class QuickArtifactEffect implements IArtifactEffect {
         };
     }
 
-    /// Used for artifacts that changes [SpellModifiers] when the player cast a specific spell.
+    /// Used for artifacts that change [SpellModifiers] when the player casts any of the given spells.
     ///
-    /// @param spell       The spell to check.
     /// @param modifierKey The key of the modifier to modify.
     /// @param value       The value to add or multiply to the modifier.
     /// @param operation   The operation to apply to the modifier.
+    /// @param spells      The spells to check.
     /// @return An instance of [IArtifactEffect] (used to be registered with the [com.binaris.wizardry.api.content.item.ArtifactItem]
-    public static IArtifactEffect changeModifiersIfCasting(Supplier<Spell> spell, String modifierKey, float value, SpellModifiers.Operation operation) {
+    @SafeVarargs
+    public static IArtifactEffect changeModifiersIfCasting(String modifierKey, float value, SpellModifiers.Operation operation, Supplier<Spell>... spells) {
         return new QuickArtifactEffect() {
             @Override
             public void onSpellPreCast(SpellCastEvent.Pre event, ArtifactEffectContext context) {
-                if (event.getSpell() == spell.get()) event.getModifiers().operate(modifierKey, value, operation);
+                for (Supplier<Spell> spell : spells) {
+                    if (event.getSpell() == spell.get()) {
+                        event.getModifiers().operate(modifierKey, value, operation);
+                        return;
+                    }
+                }
             }
         };
     }

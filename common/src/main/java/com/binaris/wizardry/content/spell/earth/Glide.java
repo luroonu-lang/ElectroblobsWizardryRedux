@@ -7,7 +7,7 @@ import com.binaris.wizardry.api.content.spell.SpellTypes;
 import com.binaris.wizardry.api.content.spell.internal.PlayerCastContext;
 import com.binaris.wizardry.api.content.spell.internal.SpellModifiers;
 import com.binaris.wizardry.api.content.spell.properties.SpellProperties;
-import com.binaris.wizardry.api.content.spell.properties.SpellProperty;
+import com.binaris.wizardry.content.spell.DefaultProperties;
 import com.binaris.wizardry.core.config.EBServerConfig;
 import com.binaris.wizardry.setup.registries.EBSounds;
 import com.binaris.wizardry.setup.registries.Elements;
@@ -21,15 +21,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-/// While channelled, slows the caster's fall to [#FALL_SPEED] and lets them glide in the direction they're looking.
+/// While channelled, slows the caster's fall to [DefaultProperties#FALL_SPEED] and lets them glide in the direction they're looking.
 ///
 /// Ported from the 1.12.2 version of Electroblob's Wizardry.
 public class Glide extends Spell {
-    /// Maximum horizontal speed the spell accelerates the caster to.
-    public static final SpellProperty<Float> SPEED = SpellProperty.floatProperty("speed", 0.4F);
-    public static final SpellProperty<Float> FALL_SPEED = SpellProperty.floatProperty("fall_speed", 0.1F);
-    public static final SpellProperty<Float> ACCELERATION = SpellProperty.floatProperty("acceleration", 0.1F);
-
     @Override
     public boolean isInstantCast() {
         return false;
@@ -42,11 +37,11 @@ public class Glide extends Spell {
 
         if (caster.getDeltaMovement().y < -0.1 && !caster.isInWater()) {
             // Potency has to apply to the acceleration as well as the speed, otherwise vanilla's drag would cancel it
-            float speed = ctx.modifiers().get(SpellModifiers.POTENCY, property(SPEED));
-            float acceleration = ctx.modifiers().get(SpellModifiers.POTENCY, property(ACCELERATION));
+            float speed = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.SPEED));
+            float acceleration = ctx.modifiers().get(SpellModifiers.POTENCY, property(DefaultProperties.ACCELERATION));
 
             Vec3 motion = caster.getDeltaMovement();
-            caster.setDeltaMovement(motion.x, -property(FALL_SPEED), motion.z);
+            caster.setDeltaMovement(motion.x, -property(DefaultProperties.FALL_SPEED), motion.z);
 
             if (Math.abs(motion.x) < speed && Math.abs(motion.z) < speed) {
                 Vec3 look = caster.getLookAngle();
@@ -92,9 +87,9 @@ public class Glide extends Spell {
     protected @NotNull SpellProperties properties() {
         return SpellProperties.builder()
                 .assignBaseProperties(SpellTiers.ADVANCED, Elements.EARTH, SpellTypes.UTILITY, SpellAction.POINT_DOWN, 5, 0, 0)
-                .add(SPEED, 0.4F)
-                .add(FALL_SPEED, 0.1F)
-                .add(ACCELERATION, 0.1F)
+                .add(DefaultProperties.SPEED, 0.4F)
+                .add(DefaultProperties.FALL_SPEED, 0.1F)
+                .add(DefaultProperties.ACCELERATION, 0.1F)
                 .build();
     }
 }

@@ -14,6 +14,7 @@ import com.binaris.wizardry.content.effect.DisintegrationMobEffect;
 import com.binaris.wizardry.content.effect.TransienceMobEffect;
 import com.binaris.wizardry.content.entity.construct.BubbleConstruct;
 import com.binaris.wizardry.content.entity.construct.ForcefieldConstruct;
+import com.binaris.wizardry.content.item.LightningHammerItem;
 import com.binaris.wizardry.content.item.RandomSpellBookItem;
 import com.binaris.wizardry.content.item.WandUpgradeItem;
 import com.binaris.wizardry.content.item.armor.WizardArmorItem;
@@ -58,6 +59,7 @@ public final class EBEventHelper {
     public static void register() {
         WizardryEventBus bus = WizardryEventBus.getInstance();
         onLivingHurtEvent(bus);
+        onPlayerAttackEvent(bus);
         onLivingTickEvent(bus);
         onSpellPreCast(bus);
         onSpellPostCast(bus);
@@ -90,6 +92,10 @@ public final class EBEventHelper {
         bus.register(EBLivingHurtEvent.class, AllyDesignation::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, WandUpgradeItem::onLivingHurt);
         bus.register(EBLivingHurtEvent.class, Possession::onLivingHurt);
+    }
+
+    private static void onPlayerAttackEvent(WizardryEventBus bus) {
+        bus.register(EBPlayerAttackEvent.class, LightningHammerItem::onPlayerAttack);
     }
 
     private static void onLivingTickEvent(WizardryEventBus bus) {
@@ -126,7 +132,7 @@ public final class EBEventHelper {
 
     private static void onEntityJoinLevel(WizardryEventBus bus) {
         bus.register(EBEntityJoinLevelEvent.class, DataEvents::onMinionJoinLevel);
-        bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onArrowJoinLevel);
+        bus.register(EBEntityJoinLevelEvent.class, ImbueWeapon::onProjectileJoinLevel);
     }
 
     private static void onItemTossEvent(WizardryEventBus bus) {

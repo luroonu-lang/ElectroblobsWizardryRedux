@@ -23,7 +23,7 @@ import java.util.Random;
 /// Draws the magic light: a flare that always faces the camera plus a ball of slowly turning rays. Port of the 1.12.2
 /// `RenderMagicLight`; the per-ray random values now come from the block position instead of being saved to NBT.
 public class MagicLightRenderer implements BlockEntityRenderer<MagicLightBlockEntity> {
-    private static final ResourceLocation FLARE_TEXTURE = WizardryMainMod.location("textures/entity/light/flare.png");
+    public static final ResourceLocation FLARE_TEXTURE = WizardryMainMod.location("textures/entity/light/flare.png");
     private static final int RAY_COUNT = 30;
     private static final float RAY_LENGTH = 0.5f;
     private static final float FLARE_SIZE = 0.6f;
@@ -36,17 +36,24 @@ public class MagicLightRenderer implements BlockEntityRenderer<MagicLightBlockEn
                        int packedLight, int packedOverlay) {
         poseStack.pushPose();
         poseStack.translate(0.5, 0.5, 0.5);
-
-        float s = ClientUtils.smoothScaleFactor(light.getLifetime() > 0 ? light.getLifetime() : -1, light.timer, partialTick, 10, 10);
-        poseStack.scale(s, s, s);
-
-        renderFlare(poseStack, buffers);
-        renderRays(light, partialTick, poseStack, buffers);
-
+        float scale = ClientUtils.smoothScaleFactor(light.getLifetime() > 0 ? light.getLifetime() : -1, light.timer, partialTick, 10, 10);
+        renderLight(poseStack, buffers, light.timer + partialTick, scale, light.getBlockPos().asLong());
         poseStack.popPose();
     }
 
-    private void renderFlare(PoseStack poseStack, MultiBufferSource buffers) {
+    /// Draws a magic light at the origin of the given pose stack.
+    ///
+    /// @param age  the age of the light in ticks, which turns its rays
+    /// @param seed decides how the rays are arranged
+    public static void renderLight(PoseStack poseStack, MultiBufferSource buffers, float age, float scale, long seed) {
+        poseStack.pushPose();
+        poseStack.scale(scale, scale, scale);
+        renderFlare(poseStack, buffers);
+        renderRays(poseStack, buffers, age, seed);
+        poseStack.popPose();
+    }
+
+    private static void renderFlare(PoseStack poseStack, MultiBufferSource buffers) {
         poseStack.pushPose();
         poseStack.mulPose(Minecraft.getInstance().gameRenderer.getMainCamera().rotation());
 
@@ -67,9 +74,8 @@ public class MagicLightRenderer implements BlockEntityRenderer<MagicLightBlockEn
                 .uv2(LightTexture.FULL_BRIGHT).normal(normal, 0, 0, 1).endVertex();
     }
 
-    private void renderRays(MagicLightBlockEntity light, float partialTick, PoseStack poseStack, MultiBufferSource buffers) {
-        float t = light.timer + partialTick;
-        Random random = new Random(light.getBlockPos().asLong());
+    private static void renderRays(PoseStack poseStack, MultiBufferSource buffers, float age, long seed) {
+        Random random = new Random(seed);
         VertexConsumer buffer = buffers.getBuffer(RenderType.lightning());
 
         for (int j = 0; j < RAY_COUNT; j++) {
@@ -82,10 +88,10 @@ public class MagicLightRenderer implements BlockEntityRenderer<MagicLightBlockEn
             poseStack.mulPose(Axis.ZP.rotationDegrees(31 * n));
             Matrix4f matrix = poseStack.last().pose();
 
-            float x1 = RAY_LENGTH * Mth.sin((t + 40 * j) * Mth.DEG_TO_RAD);
-            float z1 = RAY_LENGTH * Mth.cos((t + 40 * j) * Mth.DEG_TO_RAD);
-            float x2 = RAY_LENGTH * Mth.sin((t + 40 * j - sliceAngle) * Mth.DEG_TO_RAD);
-            float z2 = RAY_LENGTH * Mth.cos((t + 40 * j - sliceAngle) * Mth.DEG_TO_RAD);
+            float x1 = RAY_LENGTH * Mth.sin((age + 40 * j) * Mth.DEG_TO_RAD);
+            float z1 = RAY_LENGTH * Mth.cos((age + 40 * j) * Mth.DEG_TO_RAD);
+            float x2 = RAY_LENGTH * Mth.sin((age + 40 * j - sliceAngle) * Mth.DEG_TO_RAD);
+            float z2 = RAY_LENGTH * Mth.cos((age + 40 * j - sliceAngle) * Mth.DEG_TO_RAD);
 
             // Bright at the centre, fading out towards the tips
             buffer.vertex(matrix, 0, 0, 0).color(255, 255, 240, 160).endVertex();

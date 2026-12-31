@@ -174,6 +174,31 @@ public final class EBTestCentral {
         public static void soulSiphonRefillsWand(GameTestHelper helper) {
             NewSpellsTestHandler.soulSiphonRefillsWand(helper);
         }
+
+        /** The imbuement spells work on every kind of weapon, but not on mining tools. */
+        public static void imbuementsWorkOnEveryWeapon(GameTestHelper helper) {
+            NewSpellsTestHandler.imbuementsWorkOnEveryWeapon(helper);
+        }
+
+        /** Arrows carry the imbuements of the crossbow that fired them. */
+        public static void imbuedCrossbowImprovesArrows(GameTestHelper helper) {
+            NewSpellsTestHandler.imbuedCrossbowImprovesArrows(helper);
+        }
+
+        /** Frost halves jumps, and stops them from level 2. */
+        public static void frostLimitsJumps(GameTestHelper helper) {
+            NewSpellsTestHandler.frostLimitsJumps(helper);
+        }
+
+        /** A light cast while sneaking places a light block and takes it away when it goes. */
+        public static void followingLightCleansUp(GameTestHelper helper) {
+            NewSpellsTestHandler.followingLightCleansUp(helper);
+        }
+
+        /** The lightning hammer flies faster the longer its throw is charged. */
+        public static void hammerThrowIsCharged(GameTestHelper helper) {
+            NewSpellsTestHandler.hammerThrowIsCharged(helper);
+        }
     }
 
     public static class GameplayRules {

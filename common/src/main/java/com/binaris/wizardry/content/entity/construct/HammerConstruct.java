@@ -23,6 +23,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,6 +37,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
@@ -48,6 +50,14 @@ import java.util.List;
 /// [LightningHammerItem] that lasts for the rest of the hammer's lifetime.
 public class HammerConstruct extends MagicConstructEntity {
     private static final EntityDataAccessor<Boolean> SPIN = SynchedEntityData.defineId(HammerConstruct.class, EntityDataSerializers.BOOLEAN);
+
+    private static final float SPIN_SPEED = 24;
+    /// How much of the way back to upright a landed hammer turns each tick.
+    private static final float SPIN_SETTLE_FACTOR = 0.35f;
+
+    // Client-side only
+    private float spinAngle;
+    private float spinAngleO;
 
     public HammerConstruct(EntityType<?> type, Level world) {
         super(type, world);
@@ -73,6 +83,11 @@ public class HammerConstruct extends MagicConstructEntity {
         entityData.set(SPIN, spin);
     }
 
+    /// The angle in degrees to draw the hammer at, on top of its pitch.
+    public float getSpinAngle(float partialTicks) {
+        return Mth.lerp(partialTicks, spinAngleO, spinAngle);
+    }
+
     @Override
     public void tick() {
         // MagicConstructEntity discards without calling despawn(), which plays the explosion here
@@ -94,6 +109,8 @@ public class HammerConstruct extends MagicConstructEntity {
         move(MoverType.SELF, getDeltaMovement());
         setDeltaMovement(getDeltaMovement().scale(0.98));
 
+        if (level().isClientSide) updateSpin();
+
         if (onGround()) {
             setDeltaMovement(getDeltaMovement().multiply(0.7, -0.5, 0.7));
             setXRot(0);
@@ -103,7 +120,6 @@ public class HammerConstruct extends MagicConstructEntity {
             if (!level().isClientSide) attackNearby();
 
         } else {
-            if (isSpinning()) setXRot(getXRot() + 15);
 
             if (!level().isClientSide) {
                 float damage = Spells.LIGHTNING_HAMMER.property(DefaultProperties.DIRECT_DAMAGE) * damageMultiplier;
@@ -112,6 +128,18 @@ public class HammerConstruct extends MagicConstructEntity {
                     entity.hurt(MagicDamageSource.causeIndirectMagicDamage(this, getCaster(), EBDamageSources.SHOCK), damage);
                 }
             }
+        }
+    }
+
+    /// Spins the hammer while it's flying, then finishes the turn smoothly once it lands instead of snapping upright.
+    private void updateSpin() {
+        spinAngleO = spinAngle;
+        if (isSpinning()) {
+            spinAngle += SPIN_SPEED;
+        } else if (spinAngle > 0) {
+            float remaining = Mth.ceil(spinAngle / 360) * 360 - spinAngle;
+            spinAngle = remaining > 0.1f ? spinAngle + remaining * SPIN_SETTLE_FACTOR : 0;
+            if (spinAngle == 0) spinAngleO = 0;
         }
     }
 
@@ -168,11 +196,28 @@ public class HammerConstruct extends MagicConstructEntity {
                     bolt.moveTo(getX(), getY(), getZ());
                     level().addFreshEntity(bolt);
                 }
-                ScreenShakeHelper.sendScreenShakeNear(level(), position(), 10, 6F, 6);
+                spawnAmbientLightning();
+                ScreenShakeHelper.sendScreenShakeNear(level(), position(), 20, 6F, 6);
             }
             playSound(EBSounds.ENTITY_HAMMER_LAND.get(), 1, 0.6f);
         }
         return false;
+    }
+
+    /// A ring of lightning around the landing point, just for show: these bolts don't hurt anything or start fires.
+    private void spawnAmbientLightning() {
+        int count = 6 + random.nextInt(3);
+        for (int i = 0; i < count; i++) {
+            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level());
+            if (bolt == null) return;
+            double angle = Mth.TWO_PI / count * i + random.nextDouble();
+            double radius = 4 + random.nextDouble() * 4;
+            double x = getX() + Math.cos(angle) * radius;
+            double z = getZ() + Math.sin(angle) * radius;
+            bolt.moveTo(x, level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z)), z);
+            bolt.setVisualOnly(true);
+            level().addFreshEntity(bolt);
+        }
     }
 
     @Override

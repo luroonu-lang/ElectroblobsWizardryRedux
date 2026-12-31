@@ -67,6 +67,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<ZombieSpawnerConstruct>> ZOMBIE_SPAWNER = entity(ZombieSpawnerConstruct::new, "zombie_spawner", MobCategory.MISC, 4f, 2f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<IceBarrierConstruct>> ICE_BARRIER = entity(IceBarrierConstruct::new, "ice_barrier", MobCategory.MISC, 1.8f, 1.05f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<CombustionRuneConstruct>> COMBUSTION_RUNE = entity(CombustionRuneConstruct::new, "combustion_rune", MobCategory.MISC, 2, 0.2F, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<MagicLightConstruct>> MAGIC_LIGHT = entity("magic_light", EntityType.Builder.<MagicLightConstruct>of(MagicLightConstruct::new, MobCategory.MISC).sized(0.5f, 0.5f).fireImmune().updateInterval(MagicLightConstruct.UPDATE_INTERVAL).clientTrackingRange(10));
     public static final DeferredObject<EntityType<BubbleConstruct>> BUBBLE = entity("bubble", EntityType.Builder.<BubbleConstruct>of(BubbleConstruct::new, MobCategory.MISC).sized(0.6f, 1.8f).updateInterval(3).clientTrackingRange(160));
     public static final DeferredObject<EntityType<HailstormConstruct>> HAILSTORM = entity(HailstormConstruct::new, "hailstorm", MobCategory.MISC, 5, 5, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<DecayConstruct>> DECAY = entity(DecayConstruct::new, "decay", MobCategory.MISC, 2f, 0.2f, MagicType.CONSTRUCT);
@@ -75,7 +76,7 @@ public final class EBEntities {
     public static final DeferredObject<EntityType<StormcloudConstruct>> STORMCLOUD = entity(StormcloudConstruct::new, "stormcloud", MobCategory.MISC, 6.0f, 2.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<WitheringTotemConstruct>> WITHERING_TOTEM = entity(WitheringTotemConstruct::new, "withering_totem", MobCategory.MISC, 1.0f, 1.0f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<RadiantTotemConstruct>> RADIANT_TOTEM = entity(RadiantTotemConstruct::new, "radiant_totem", MobCategory.MISC, 1.0f, 1.0f, MagicType.CONSTRUCT);
-    public static final DeferredObject<EntityType<HammerConstruct>> LIGHTNING_HAMMER = entity(HammerConstruct::new, "lightning_hammer", MobCategory.MISC, 1.0f, 1.9f, MagicType.CONSTRUCT);
+    public static final DeferredObject<EntityType<HammerConstruct>> LIGHTNING_HAMMER = entityFireImmune(HammerConstruct::new, "lightning_hammer", MobCategory.MISC, 1.0f, 1.9f, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<LevitatingBlockEntity>> LEVITATING_BLOCK = entity("levitating_block", EntityType.Builder.<LevitatingBlockEntity>of(LevitatingBlockEntity::new, MobCategory.MISC).sized(0.98f, 0.98f).clientTrackingRange(10).updateInterval(1));
     public static final DeferredObject<EntityType<WindBarrierConstruct>> WIND_BARRIER = entity(WindBarrierConstruct::new, "wind_barrier", MobCategory.MISC, WindBarrierConstruct.WIDTH, WindBarrierConstruct.HEIGHT, MagicType.CONSTRUCT);
     public static final DeferredObject<EntityType<SanctuaryConstruct>> SANCTUARY = entity(SanctuaryConstruct::new, "sanctuary", MobCategory.MISC, 8.0f, 3.0f, MagicType.CONSTRUCT);

@@ -30,7 +30,7 @@ public class HammerRenderer extends EntityRenderer<HammerConstruct> {
         poseStack.translate(0, 1.5, 0);
         poseStack.mulPose(Axis.ZP.rotationDegrees(180));
         poseStack.mulPose(Axis.YP.rotationDegrees(Mth.lerp(partialTicks, entity.yRotO, entity.getYRot())));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot())));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.lerp(partialTicks, entity.xRotO, entity.getXRot()) + entity.getSpinAngle(partialTicks)));
         // Same transform as 1.12: ModelPart draws in 1/16 block units with no flip, so the 180 degree turn puts the head at the bottom
         model.renderToBuffer(poseStack, buffers.getBuffer(model.renderType(TEXTURE)), packedLight, OverlayTexture.NO_OVERLAY,
                 1, 1, 1, 1);
