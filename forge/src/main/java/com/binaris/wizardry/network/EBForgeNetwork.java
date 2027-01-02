@@ -21,7 +21,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.function.Function;
 
 public class EBForgeNetwork {
-    private static final String version = "1.1";
+    private static final String version = "1.2";
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
             WizardryMainMod.location("main_channel"), () -> version, version::equals, version::equals);
 

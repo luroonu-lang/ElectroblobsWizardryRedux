@@ -147,6 +147,11 @@ public final class EBTestCentral {
         public static void slimeJumpsHigherAndIgnoresFalls(GameTestHelper helper) {
             PossessionTestHandler.slimeJumpsHigherAndIgnoresFalls(helper);
         }
+
+        /** Every possessed creature can hit, even the ones that never attack on their own. */
+        public static void everyCreatureCanHit(GameTestHelper helper) {
+            PossessionTestHandler.everyCreatureCanHit(helper);
+        }
     }
 
     public static class NewSpells {

@@ -58,6 +58,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -187,7 +188,6 @@ public class Possession extends RaySpell {
         });
         addAbility(Chicken.class, (chicken, player) -> {
             if (!player.onGround() && player.getDeltaMovement().y < 0) player.setDeltaMovement(player.getDeltaMovement().multiply(1, 0.6, 1));
-            if (player.level().isClientSide) flapWings(chicken, player.onGround());
         });
         // A bat possessed while hanging from the ceiling would be drawn upside down all the time
         addAbility(Bat.class, (bat, player) -> {
@@ -507,6 +507,9 @@ public class Possession extends RaySpell {
             return null;
         }
 
+        // The player can also have started possessing something else while they were out of this client's sight
+        if (mob != null && tag.hasUUID(Entity.UUID_TAG) && !mob.getUUID().equals(tag.getUUID(Entity.UUID_TAG))) mob = null;
+
         if (mob != null && mob.level() != player.level()) {
             // The player changed dimension: the body is made again in the new one from its saved data (which is kept
             // up to date), so anything it drops ends up where the player is
@@ -562,22 +565,15 @@ public class Possession extends RaySpell {
         Mob possessee = getPossessee(player);
         if (possessee == null) return 0;
 
-        // Updating these won't move the player, but some mob logic and the renderer rely on them
+        performAbilities(possessee, player);
+        // The server does the counting, and the client moves and animates the body itself (see PossessionClientHandler)
+        if (player.level().isClientSide) return timer;
+
+        // Updating these won't move the player, but some mob logic relies on them
         possessee.setPos(player.getX(), player.getY(), player.getZ());
         possessee.setDeltaMovement(player.getDeltaMovement());
         possessee.setOnGround(player.onGround());
         possessee.tickCount++;
-
-        performAbilities(possessee, player);
-
-        if (player.level().isClientSide) {
-            // This runs at the start of the player's tick, when xo already equals x, so the distance walked can't be
-            // measured here (the body never moved its legs). The game has already worked out the player's own walk
-            // animation, for this and other players alike, so the body copies that.
-            possessee.walkAnimation.update(player.walkAnimation.speed(), 1);
-            ParticleBuilder.create(EBParticles.DARK_MAGIC, player).color(0.1f, 0, 0.3f).spawn(player.level());
-            return timer; // The server does the counting
-        }
 
         if (timer <= 0 || player.isShiftKeyDown() || possessee.getHealth() <= 0) {
             endPossession(player);
@@ -613,16 +609,6 @@ public class Possession extends RaySpell {
         if (possessee == null) return 1;
         Float multiplier = findFor(JUMP_MULTIPLIERS, possessee);
         return multiplier == null ? 1 : multiplier;
-    }
-
-    /// The same as [Chicken#aiStep()] does to flap the wings, which the body never runs since it doesn't tick on its own.
-    private static void flapWings(Chicken chicken, boolean onGround) {
-        chicken.oFlap = chicken.flap;
-        chicken.oFlapSpeed = chicken.flapSpeed;
-        chicken.flapSpeed = Mth.clamp(chicken.flapSpeed + (onGround ? -1 : 4) * 0.3f, 0, 1);
-        if (!onGround && chicken.flapping < 1) chicken.flapping = 1;
-        chicken.flapping *= 0.9f;
-        chicken.flap += chicken.flapping * 2;
     }
 
     /// Whether the given mob would still want to attack a player disguised as the given creature.
@@ -715,7 +701,7 @@ public class Possession extends RaySpell {
         return true;
     }
 
-    /// Called on the client when the player starts or keeps attacking: blocks can't be broken while possessing.
+    /// Called on the client when the player attacks or holds the attack key: blocks can't be broken while possessing.
     public static boolean isBlockBreakingBlocked(Player player) {
         return getLivePossessee(player) != null;
     }
@@ -744,7 +730,10 @@ public class Possession extends RaySpell {
         }
 
         Function<Player, ? extends Projectile> factory = findFor(PROJECTILES, possessee);
-        if (factory != null) player.level().addFreshEntity(factory.apply(player));
+        if (factory != null) {
+            player.level().addFreshEntity(factory.apply(player));
+            player.swing(InteractionHand.MAIN_HAND, true); // So everyone, the player included, sees the body attack
+        }
     }
 
     // ================================================ Events ================================================
@@ -758,12 +747,10 @@ public class Possession extends RaySpell {
         if (source.getDirectEntity() instanceof Player attacker && source.getEntity() == attacker && source.is(DamageTypes.PLAYER_ATTACK)) {
             Mob possessee = getPossessee(attacker);
             if (possessee != null) {
+                // Creatures that never attack (cows, for example) still hit as hard as a bare hand
                 AttributeInstance attackDamage = possessee.getAttribute(Attributes.ATTACK_DAMAGE);
-                if (possessee instanceof Creeper || attackDamage == null) {
-                    event.setCanceled(true); // Can't melee as a creature that doesn't attack that way
-                    return;
-                }
-                event.setAmount((float) attackDamage.getValue());
+                double bareHand = attacker.getAttributeBaseValue(Attributes.ATTACK_DAMAGE);
+                event.setAmount((float) (attackDamage == null ? bareHand : Math.max(bareHand, attackDamage.getValue())));
                 BiConsumer<Player, LivingEntity> meleeEffect = findFor(MELEE_EFFECTS, possessee);
                 if (meleeEffect != null) meleeEffect.accept(attacker, event.getDamagedEntity());
             }

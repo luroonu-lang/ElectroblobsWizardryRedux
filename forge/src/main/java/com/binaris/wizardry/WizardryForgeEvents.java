@@ -18,6 +18,7 @@ import com.binaris.wizardry.mixin.LootPoolAccessor;
 import com.binaris.wizardry.mixin.LootTableAccessor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -184,6 +185,12 @@ public class WizardryForgeEvents {
             if (RegistryUtils.isSafelyEnchantable(stack.getItem())) {
                 event.addCapability(ImbuementEnchantDataHolder.LOCATION, new ImbuementEnchantDataHolder.Provider(stack));
             }
+        }
+
+        @SubscribeEvent
+        public static void onStartTracking(PlayerEvent.StartTracking event) {
+            if (!(event.getEntity() instanceof ServerPlayer observer) || !(event.getTarget() instanceof ServerPlayer target)) return;
+            target.getCapability(SpellManagerDataHolder.INSTANCE).ifPresent(data -> data.syncTo(observer));
         }
 
         @SubscribeEvent

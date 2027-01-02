@@ -9,6 +9,8 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
 /// Tests for the abilities a player gets from the creature they possess.
 public final class PossessionTestHandler {
     private static final Vec3 POS = new Vec3(1.5, 1, 1.5);
@@ -45,6 +47,22 @@ public final class PossessionTestHandler {
         GST.assertTrue(helper, "Ending the possession should release the slime", released instanceof Slime);
         GST.assertTrue(helper, "The jump bonus should end with the possession", Possession.getJumpMultiplier(player) == 1);
         discard(released);
+        helper.succeed();
+    }
+
+    /// Every possessed creature can hit, even the ones that never attack on their own.
+    static void everyCreatureCanHit(GameTestHelper helper) {
+        Player player = GST.mockPlayer(helper, POS);
+        for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.CREEPER, EntityType.ZOMBIE)) {
+            GST.assertTrue(helper, "The player should be able to possess " + type,
+                    Possession.possess(player, helper.spawnWithNoFreeWill(type, POS), 200));
+            Mob target = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, POS);
+            float health = target.getHealth();
+            target.hurt(player.damageSources().playerAttack(player), 1);
+            GST.assertTrue(helper, "A player possessing " + type + " should be able to hit", target.getHealth() < health);
+            target.discard();
+            discard(Possession.endPossession(player));
+        }
         helper.succeed();
     }
 

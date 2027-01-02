@@ -54,11 +54,20 @@ public class SpellManagerDataHolder implements INBTSerializable<CompoundTag>, Sp
     public void sync() {
         // Only real players on the server have a connection to send it to (not the game test mock player)
         if (this.provider instanceof ServerPlayer serverPlayer) {
-            CompoundTag tag = this.serializeNBT();
-
-            PlayerCapabilitySyncPacketS2C packet = new PlayerCapabilitySyncPacketS2C(PlayerCapabilitySyncPacketS2C.CapabilityType.SPELL_MANAGER, tag);
+            PlayerCapabilitySyncPacketS2C packet = createSyncPacket();
             Services.NETWORK_HELPER.sendTo(serverPlayer, packet);
+            // The players who can see this one need it too, to draw the creature they're possessing
+            Services.NETWORK_HELPER.sendToTracking(serverPlayer, packet);
         }
+    }
+
+    /// Sends this player's data to someone who has just started seeing them.
+    public void syncTo(ServerPlayer observer) {
+        Services.NETWORK_HELPER.sendTo(observer, createSyncPacket());
+    }
+
+    private PlayerCapabilitySyncPacketS2C createSyncPacket() {
+        return new PlayerCapabilitySyncPacketS2C(provider.getId(), PlayerCapabilitySyncPacketS2C.CapabilityType.SPELL_MANAGER, this.serializeNBT());
     }
 
     @Override

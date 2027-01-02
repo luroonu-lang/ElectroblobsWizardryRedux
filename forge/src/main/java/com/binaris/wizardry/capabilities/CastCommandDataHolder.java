@@ -49,7 +49,7 @@ public class CastCommandDataHolder implements INBTSerializable<CompoundTag>, Cas
         if (this.provider instanceof ServerPlayer serverPlayer) {
             CompoundTag tag = this.serializeNBT();
 
-            PlayerCapabilitySyncPacketS2C packet = new PlayerCapabilitySyncPacketS2C(PlayerCapabilitySyncPacketS2C.CapabilityType.CAST_COMMAND, tag);
+            PlayerCapabilitySyncPacketS2C packet = new PlayerCapabilitySyncPacketS2C(serverPlayer.getId(), PlayerCapabilitySyncPacketS2C.CapabilityType.CAST_COMMAND, tag);
             Services.NETWORK_HELPER.sendTo(serverPlayer, packet);
         }
     }

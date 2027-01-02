@@ -9,21 +9,25 @@ import net.minecraft.resources.ResourceLocation;
 public class PlayerCapabilitySyncPacketS2C implements Message {
     public static final ResourceLocation ID = WizardryMainMod.location("player_capability_sync");
 
+    private final int entityId;
     private final CapabilityType type;
     private final CompoundTag data;
 
-    public PlayerCapabilitySyncPacketS2C(CapabilityType type, CompoundTag data) {
+    public PlayerCapabilitySyncPacketS2C(int entityId, CapabilityType type, CompoundTag data) {
+        this.entityId = entityId;
         this.type = type;
         this.data = data;
     }
 
     public PlayerCapabilitySyncPacketS2C(FriendlyByteBuf buf) {
+        this.entityId = buf.readInt();
         this.type = buf.readEnum(CapabilityType.class);
         this.data = buf.readNbt();
     }
 
     @Override
     public void encode(FriendlyByteBuf buf) {
+        buf.writeInt(entityId);
         buf.writeEnum(type);
         buf.writeNbt(data);
     }
@@ -36,6 +40,11 @@ public class PlayerCapabilitySyncPacketS2C implements Message {
     @Override
     public ResourceLocation getId() {
         return ID;
+    }
+
+    /// The player the data belongs to, who isn't always the one receiving it.
+    public int getEntityId() {
+        return entityId;
     }
 
     public CompoundTag getData() {

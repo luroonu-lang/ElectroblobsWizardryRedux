@@ -57,11 +57,13 @@ public final class ClientMessageHandlerForge {
 
     public static void playerCapabilitySync(PlayerCapabilitySyncPacketS2C m) {
         Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
-        if (player == null) {
+        if (minecraft.player == null || minecraft.level == null) {
             EBLogger.warn("Received {} sync before the local player existed; dropping it.", m.getType());
             return;
         }
+
+        boolean isLocalPlayer = m.getEntityId() == minecraft.player.getId();
+        if (!((isLocalPlayer ? minecraft.player : minecraft.level.getEntity(m.getEntityId())) instanceof Player player)) return;
 
         switch (m.getType()) {
             case CAST_COMMAND -> player.getCapability(CastCommandDataHolder.INSTANCE)

@@ -10,4 +10,9 @@ public class PossessionTest {
     public static void slimeJumpsHigherAndIgnoresFalls(GameTestHelper helper) {
         EBTestCentral.Possession.slimeJumpsHigherAndIgnoresFalls(helper);
     }
+
+    @GameTest(template = "ebwizardry:empty_3x3x3")
+    public static void everyCreatureCanHit(GameTestHelper helper) {
+        EBTestCentral.Possession.everyCreatureCanHit(helper);
+    }
 }

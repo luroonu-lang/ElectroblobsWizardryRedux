@@ -1,5 +1,6 @@
 package com.binaris.wizardry.client.effect;
 
+import com.binaris.wizardry.client.PossessionClientHandler;
 import com.binaris.wizardry.content.spell.necromancy.Possession;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -19,28 +20,13 @@ public final class PossessedPlayerRender {
         Mob possessee = Possession.getLivePossessee(player);
         if (possessee == null) return false;
 
-        // The creature's renderer interpolates these, so copy both the current and previous values from the player
-        possessee.setPosRaw(player.getX(), player.getY(), player.getZ());
-        possessee.xo = player.xo;
-        possessee.yo = player.yo;
-        possessee.zo = player.zo;
-        possessee.setYRot(player.getYRot());
-        possessee.yRotO = player.yRotO;
-        possessee.setXRot(player.getXRot());
-        possessee.xRotO = player.xRotO;
-        possessee.yBodyRot = player.yBodyRot;
-        possessee.yBodyRotO = player.yBodyRotO;
-        possessee.yHeadRot = player.yHeadRot;
-        possessee.yHeadRotO = player.yHeadRotO;
+        PossessionClientHandler.copyMovement(player, possessee);
         possessee.hurtTime = player.hurtTime;
-        possessee.setOnGround(player.onGround());
-        // So the body swings its arms (or whatever it attacks with) when the player attacks; zombies and illagers also
-        // raise their arms while aggressive
+        // So the body swings its arms (or whatever it attacks with) when the player attacks
         possessee.swinging = player.swinging;
         possessee.swingTime = player.swingTime;
         possessee.attackAnim = player.attackAnim;
         possessee.oAttackAnim = player.oAttackAnim;
-        possessee.setAggressive(player.swinging);
 
         EntityRenderer<? super Mob> renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(possessee);
         renderer.render(possessee, yaw, partialTicks, poseStack, buffers, light);
